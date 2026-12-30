@@ -7,12 +7,12 @@
 <style>
 :root {
   --bg: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
-  --accent: #6639ba; --accent-soft: #f3eefc; --code: #eff1f3;
+  --accent: #6639ba; --accent-soft: #f3eefc; --code: #eff1f3; --band: #5b34a6; --key: #f6f8fa; --key-line: #9aa4af; --mark: #f0a94b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #15131a; --text: #e6e3ec; --muted: #a8a2b3; --line: #39343f; --soft: #1e1b24;
-    --accent: #b99cf2; --accent-soft: #2a2236; --code: #26222c;
+    --accent: #b99cf2; --accent-soft: #2a2236; --code: #26222c; --band: #4c3a78; --key: #2b2633; --key-line: #6f667e; --mark: #c9853a;
   }
 }
 * { box-sizing: border-box; }
@@ -33,10 +33,29 @@ nav.toc a:hover { color: var(--accent); }
 nav.toc a.l3 { padding-left: 14px; font-size: 13px; }
 main { padding: 28px 40px 80px; min-width: 0; }
 h1 { font-size: 30px; margin: 0 0 8px; color: var(--accent); }
-h2 { font-size: 23px; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
-h3 { font-size: 19px; margin: 32px 0 8px; }
-h4 { font-size: 16px; margin: 24px 0 6px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 17px; margin: 28px 0 6px; }
+/* 操作説明書だけ: 章・節・小見出しを、帯・縦線・色で見分ける */
+.manual h2 { padding: 8px 16px; border: none; border-radius: 6px; background: var(--band); color: #fff; }
+.manual h3 { padding: 2px 0 2px 12px; border-left: 6px solid var(--accent); }
+.manual h4 { color: var(--accent); padding-bottom: 2px; border-bottom: 1px dashed var(--line); }
+/* 画面に出る名前（ボタン・項目・機能） */
+kbd {
+  font-family: inherit; font-size: 0.92em; font-weight: 500; line-height: 1.5; padding: 1px 6px; margin: 0 2px;
+  border: 1px solid var(--key-line); border-radius: 5px; background: var(--key); display: inline-block; max-width: 100%;
+}
+/* 狭い画面でも名前がはみ出さないよう、枠の中では折り返す */
+.nb { white-space: nowrap; }
+.nb kbd { white-space: normal; }
+/* 文中の強調 */
+strong.em { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 p, ul, ol { margin: 8px 0; }
+.local {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); font-size: 12px; font-weight: 700; line-height: 20px; vertical-align: 2px; white-space: nowrap;
+}
+.local svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 ul, ol { padding-left: 1.6em; }
 li { margin: 2px 0; }
 a { color: var(--accent); }
@@ -48,6 +67,7 @@ blockquote { margin: 12px 0; padding: 8px 16px; background: var(--accent-soft); 
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 th { background: var(--soft); }
+tr > :first-child { min-width: 5.2em; }
 figure { margin: 16px 0 20px; }
 figure img, p img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
 figcaption { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
@@ -60,7 +80,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
   h1 { font-size: 24px; }
 }
 @media print {
-  :root { --bg: #fff; --text: #000; --muted: #444; --line: #ccc; --soft: #f4f4f4; --accent: #4b2a91; --accent-soft: #f3eefc; --code: #eee; }
+  :root { --bg: #fff; --text: #000; --muted: #444; --line: #ccc; --soft: #f4f4f4; --accent: #4b2a91; --accent-soft: #f3eefc; --code: #eee; --band: #4b2a91; --key: #f6f6f6; --key-line: #888; --mark: #e09a3a; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 16mm 14mm; }
   body { font-size: 11pt; line-height: 1.65; }
   .layout { display: block; }
@@ -76,6 +97,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
   figure img { max-height: 100mm; width: auto; max-width: 100%; }
   a { color: #000; text-decoration: none; }
 }
+.preparing { margin: 0 0 24px; padding: 12px 16px; border: 2px solid var(--mark); border-radius: 10px; background: var(--soft); color: var(--text); }
 </style>
 </head>
 <body>
@@ -89,22 +111,25 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l3" href="#22-画面の並び">2.2 画面の並び</a>
 <a class="l3" href="#23-画面右上のボタン">2.3 画面右上のボタン</a>
 <a class="l3" href="#24-画像の読み込み">2.4 画像の読み込み</a>
-<a class="l3" href="#25-生成結果の操作">2.5 生成結果の操作</a>
+<a class="l3" href="#25-生成と結果の操作">2.5 生成と結果の操作</a>
+<a class="l3" href="#26-キャラを保存して次に続きから作る">2.6 キャラを保存して、次に続きから作る</a>
 <a class="l2" href="#3-おすすめの作り方">3. おすすめの作り方</a>
 <a class="l3" href="#31-キャラクターのスプライト一式を作る">3.1 キャラクターのスプライト一式を作る</a>
 <a class="l3" href="#32-ツクールウディタwolf-rpgエディター用の歩行グラフィックを作る">3.2 ツクール・ウディタ（WOLF RPGエディター）用の歩行グラフィックを作る</a>
 <a class="l3" href="#33-衣装違いの素材を作る">3.3 衣装違いの素材を作る</a>
+<a class="l3" href="#34-apiキーなしで絵を切り抜いて重ねる-">3.4 APIキーなしで、絵を切り抜いて重ねる</a>
 <a class="l2" href="#4-各機能の使い方">4. 各機能の使い方</a>
-<a class="l3" href="#41-キャラクター生成">4.1 キャラクター生成</a>
-<a class="l3" href="#42-設定画正面背面">4.2 設定画（正面・背面）</a>
-<a class="l3" href="#43-ピクセルアート化">4.3 ピクセルアート化</a>
-<a class="l3" href="#44-4方向直立画像">4.4 4方向直立画像</a>
-<a class="l3" href="#45-歩行スプライト">4.5 歩行スプライト</a>
-<a class="l3" href="#46-定型行動スプライト">4.6 定型行動スプライト</a>
-<a class="l3" href="#47-自由行動スプライト">4.7 自由行動スプライト</a>
-<a class="l3" href="#48-イベント画像生成">4.8 イベント画像生成</a>
-<a class="l3" href="#49-分割透明化aiなし">4.9 分割・透明化（AIなし）</a>
-<a class="l3" href="#410-ツクール形式に変換aiなし">4.10 ツクール形式に変換（AIなし）</a>
+<a class="l3" href="#41-イラスト合成-">4.1 イラスト合成</a>
+<a class="l3" href="#42-コマ分け書き出し-">4.2 コマ分け・書き出し</a>
+<a class="l3" href="#43-ドット化-">4.3 ドット化</a>
+<a class="l3" href="#44-キャラクター生成">4.4 キャラクター生成</a>
+<a class="l3" href="#45-設定画正面背面">4.5 設定画（正面・背面）</a>
+<a class="l3" href="#46-画風アレンジ">4.6 画風アレンジ</a>
+<a class="l3" href="#47-4方向直立画像">4.7 4方向直立画像</a>
+<a class="l3" href="#48-歩行スプライト">4.8 歩行スプライト</a>
+<a class="l3" href="#49-行動スプライト">4.9 行動スプライト</a>
+<a class="l3" href="#410-イベント画像生成">4.10 イベント画像生成</a>
+<a class="l3" href="#411-顔グラ表情差分">4.11 顔グラ（表情差分）</a>
 <a class="l2" href="#5-どの画面にもある設定">5. どの画面にもある設定</a>
 <a class="l3" href="#51-スタイル画風">5.1 スタイル（画風）</a>
 <a class="l3" href="#52-オプション">5.2 オプション</a>
@@ -112,6 +137,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l3" href="#54-やり直しの追加の指示">5.4 やり直しの追加の指示</a>
 <a class="l3" href="#55-拡大表示での見比べ">5.5 拡大表示での見比べ</a>
 <a class="l3" href="#56-画風見本">5.6 画風見本</a>
+<a class="l3" href="#57-持ち物武器杖鞄など">5.7 持ち物（武器・杖・鞄など）</a>
+<a class="l3" href="#58-動きの再生と-gif-保存">5.8 動きの再生と GIF 保存</a>
 <a class="l2" href="#6-設定画面">6. 設定画面</a>
 <a class="l2" href="#7-無料版について">7. 無料版について</a>
 <a class="l2" href="#8-安全のための仕組みと報告">8. 安全のための仕組みと報告</a>
@@ -121,17 +148,31 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l2" href="#付録-apiキーの取得">付録. APIキーの取得</a>
 <a class="l3" href="#apiキーとは">APIキーとは</a>
 <a class="l3" href="#取得の手順">取得の手順</a>
-<a class="l3" href="#無料枠と有料枠">無料枠と有料枠</a>
+<a class="l3" href="#料金について">料金について</a>
 <a class="l3" href="#注意">注意</a>
 <a class="l3" href="#うまくいかないとき">うまくいかないとき</a>
 </nav>
-<main>
+<main class="manual">
+<p class="preparing"><strong>バージョン 1.1 は公開の準備中です。</strong>現在 Microsoft Store と BOOTH で配布しているのは 1.0.0 で、このサイトで紹介している「イラスト合成」「顔グラ」「ドット化」など、1.1 の機能はまだ入っていません。1.0.0 をお使いの方は、<a href="../manual/CharaRig_操作説明書_1.0.0.pdf">1.0.0 の操作説明書（PDF）</a>をご覧ください。</p>
 <h1>CharaRig 操作説明書</h1>
-<p><strong>マネキンでポーズを決める、自作キャラのゲーム素材工房</strong></p>
-<p>自作キャラのイラストから、ゲーム用の素材（設定画・4方向の立ち絵・歩行・行動モーション・イベント画像）を段階的に作るツールです。 手足の位置や向きは、文章ではなく<strong>マネキン（灰色の人形）</strong>で指定します。 画像の生成には Google の画像生成AI（Gemini）を使います。生成結果は「手直し前提の下書き」として使ってください。</p>
+<p>マネキンでポーズを決める、自作キャラのゲーム素材工房</p>
+<p>自作キャラの絵を、ゲームの素材に仕上げるツールです。できることは、大きく2つあります。</p>
 <ul>
-<li>対象バージョン: 1.0.0</li>
-<li>対応: Windows 10 / 11（64bit）。インターネット接続が必要です</li>
+<li><strong class="term">仕上げる</strong>: 絵からキャラを切り抜き、背景に重ねて、色と影を合わせます。スプライトシートを分けて、動かして確かめることもできます（<span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span> の印の機能）</li>
+<li><strong class="term">作る</strong>: イラストから、設定画・4方向の立ち絵・歩行・行動モーション・イベント画像を作ります。手足の位置や向きは、文章ではなく<strong class="em">マネキン（灰色の人形）</strong>で指定します。Google の画像生成AI（Gemini）を使うので、APIキーと Google の料金が必要です。生成結果は「手直し前提の下書き」として使ってください</li>
+</ul>
+<blockquote><p><span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span> <strong class="em">の印が見出しに付いた機能は、お使いのパソコンの中で処理します。</strong> クラウドの AI を使わないので、使うたびの料金はかからず、APIキーも要らず、画像も送りません。無料版でも、回数の制限なく使えます。</p></blockquote>
+<p>この説明書の文字の見分け方:</p>
+<ul>
+<li><kbd>保存</kbd> のような枠付きの文字: 画面に出ているボタン・項目・機能の名前</li>
+<li><strong class="em">下線付きの太字</strong> の文字: 注意や、大事なところ</li>
+<li>太字のあとに「:」が続く文字: その項目の題名</li>
+<li>「」: 画面に出るメッセージ、入力の例、この説明書の中の見出し</li>
+</ul>
+<p>「仕上げる」だけを使うなら、<a href="#34-apiキーなしで絵を切り抜いて重ねる-">APIキーなしで、絵を切り抜いて重ねる</a> から始めてください。</p>
+<ul>
+<li>対象バージョン: 1.1</li>
+<li>対応: Windows 10 / 11（64bit）。画像の生成と、一部の機能の初めての準備には、インターネット接続が必要です</li>
 <li>対象: 18歳以上の方</li>
 <li>無料版との違いは「<a href="#7-無料版について">無料版について</a>」を参照してください</li>
 </ul>
@@ -144,22 +185,25 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l3" href="#22-画面の並び">2.2 画面の並び</a>
 <a class="l3" href="#23-画面右上のボタン">2.3 画面右上のボタン</a>
 <a class="l3" href="#24-画像の読み込み">2.4 画像の読み込み</a>
-<a class="l3" href="#25-生成結果の操作">2.5 生成結果の操作</a>
+<a class="l3" href="#25-生成と結果の操作">2.5 生成と結果の操作</a>
+<a class="l3" href="#26-キャラを保存して次に続きから作る">2.6 キャラを保存して、次に続きから作る</a>
 <a class="l2" href="#3-おすすめの作り方">3. おすすめの作り方</a>
 <a class="l3" href="#31-キャラクターのスプライト一式を作る">3.1 キャラクターのスプライト一式を作る</a>
 <a class="l3" href="#32-ツクールウディタwolf-rpgエディター用の歩行グラフィックを作る">3.2 ツクール・ウディタ（WOLF RPGエディター）用の歩行グラフィックを作る</a>
 <a class="l3" href="#33-衣装違いの素材を作る">3.3 衣装違いの素材を作る</a>
+<a class="l3" href="#34-apiキーなしで絵を切り抜いて重ねる-">3.4 APIキーなしで、絵を切り抜いて重ねる</a>
 <a class="l2" href="#4-各機能の使い方">4. 各機能の使い方</a>
-<a class="l3" href="#41-キャラクター生成">4.1 キャラクター生成</a>
-<a class="l3" href="#42-設定画正面背面">4.2 設定画（正面・背面）</a>
-<a class="l3" href="#43-ピクセルアート化">4.3 ピクセルアート化</a>
-<a class="l3" href="#44-4方向直立画像">4.4 4方向直立画像</a>
-<a class="l3" href="#45-歩行スプライト">4.5 歩行スプライト</a>
-<a class="l3" href="#46-定型行動スプライト">4.6 定型行動スプライト</a>
-<a class="l3" href="#47-自由行動スプライト">4.7 自由行動スプライト</a>
-<a class="l3" href="#48-イベント画像生成">4.8 イベント画像生成</a>
-<a class="l3" href="#49-分割透明化aiなし">4.9 分割・透明化（AIなし）</a>
-<a class="l3" href="#410-ツクール形式に変換aiなし">4.10 ツクール形式に変換（AIなし）</a>
+<a class="l3" href="#41-イラスト合成-">4.1 イラスト合成</a>
+<a class="l3" href="#42-コマ分け書き出し-">4.2 コマ分け・書き出し</a>
+<a class="l3" href="#43-ドット化-">4.3 ドット化</a>
+<a class="l3" href="#44-キャラクター生成">4.4 キャラクター生成</a>
+<a class="l3" href="#45-設定画正面背面">4.5 設定画（正面・背面）</a>
+<a class="l3" href="#46-画風アレンジ">4.6 画風アレンジ</a>
+<a class="l3" href="#47-4方向直立画像">4.7 4方向直立画像</a>
+<a class="l3" href="#48-歩行スプライト">4.8 歩行スプライト</a>
+<a class="l3" href="#49-行動スプライト">4.9 行動スプライト</a>
+<a class="l3" href="#410-イベント画像生成">4.10 イベント画像生成</a>
+<a class="l3" href="#411-顔グラ表情差分">4.11 顔グラ（表情差分）</a>
 <a class="l2" href="#5-どの画面にもある設定">5. どの画面にもある設定</a>
 <a class="l3" href="#51-スタイル画風">5.1 スタイル（画風）</a>
 <a class="l3" href="#52-オプション">5.2 オプション</a>
@@ -167,6 +211,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l3" href="#54-やり直しの追加の指示">5.4 やり直しの追加の指示</a>
 <a class="l3" href="#55-拡大表示での見比べ">5.5 拡大表示での見比べ</a>
 <a class="l3" href="#56-画風見本">5.6 画風見本</a>
+<a class="l3" href="#57-持ち物武器杖鞄など">5.7 持ち物（武器・杖・鞄など）</a>
+<a class="l3" href="#58-動きの再生と-gif-保存">5.8 動きの再生と GIF 保存</a>
 <a class="l2" href="#6-設定画面">6. 設定画面</a>
 <a class="l2" href="#7-無料版について">7. 無料版について</a>
 <a class="l2" href="#8-安全のための仕組みと報告">8. 安全のための仕組みと報告</a>
@@ -176,325 +222,808 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <a class="l2" href="#付録-apiキーの取得">付録. APIキーの取得</a>
 <a class="l3" href="#apiキーとは">APIキーとは</a>
 <a class="l3" href="#取得の手順">取得の手順</a>
-<a class="l3" href="#無料枠と有料枠">無料枠と有料枠</a>
+<a class="l3" href="#料金について">料金について</a>
 <a class="l3" href="#注意">注意</a>
 <a class="l3" href="#うまくいかないとき">うまくいかないとき</a>
 </nav>
 <h2 id="1-はじめに初回起動とapiキーの設定">1. はじめに（初回起動とAPIキーの設定）</h2>
 <h3 id="11-ご利用にあたっての同意">1.1 ご利用にあたっての同意</h3>
-<p>初めて起動すると「ご利用にあたって」が表示されます。内容を確認し、「18歳以上であり、上記および利用規約に同意します」にチェックを入れて「同意して開始」を押してください。主な内容は次のとおりです。</p>
+<p>初めて起動すると<kbd>ご利用にあたって</kbd>が表示されます。内容を確認し、<kbd>18歳以上であり、上記および利用規約に同意します</kbd>にチェックを入れて<kbd>同意して開始</kbd>を押してください。主な内容は次のとおりです。</p>
 <ul>
 <li>生成には、ご自身で取得した Google AI Studio の APIキー（または Vertex AI の設定）が必要です</li>
-<li><strong>無料枠のAPIキーでは、送ったプロンプトと画像がGoogleのサービス改善に使われ、人が確認することがあります</strong>（有料枠・Vertex AI では使われません）</li>
+<li><strong class="em">無料枠のAPIキーでは、送ったプロンプトと画像がGoogleのサービス改善に使われ、人が確認することがあります</strong>（有料枠・Vertex AI では使われません）</li>
 <li>入力する写真・イラストは、ご自身が権利を持つもの、または使用の許可を得たものに限ってください</li>
-<li>性的・暴力的・差別的な内容や、実在の人物を偽る内容の生成は禁止されています。不適切な生成を繰り返すと、<strong>ご自身のAPIキーやGoogleアカウントが制限される</strong>ことがあります</li>
+<li>性的・暴力的・差別的な内容や、実在の人物を偽る内容の生成は禁止されています。不適切な生成を繰り返すと、<strong class="em">ご自身のAPIキーやGoogleアカウントが制限される</strong>ことがあります</li>
 </ul>
 <figure><a href="images/01_agreement.png" target="_blank" rel="noopener"><img src="images/01_agreement.png" alt="初回起動時の「ご利用にあたって」" loading="lazy"></a><figcaption>初回起動時の「ご利用にあたって」</figcaption></figure>
-<p>同じ内容は、あとから設定画面の「利用上の注意」でも確認できます。</p>
+<p>同じ内容は、あとから設定画面の<kbd>利用上の注意</kbd>でも確認できます。</p>
 <h3 id="12-apiキーの設定">1.2 APIキーの設定</h3>
+<p>初回は、同意の後に<kbd>APIキーの設定</kbd>が開きます。</p>
+<blockquote><p><strong class="em">APIキーなしでも使えます。</strong> イラスト合成、コマ分け・書き出し、ドット化だけを使うなら、<kbd>APIキーなしで始める</kbd>を押して進んでください（<a href="#34-apiキーなしで絵を切り抜いて重ねる-">3.4</a>）。キーが要るのは、AIで画像を生成するとき（合成の<kbd>AIで分ける</kbd>を含む）だけです。</p></blockquote>
+<p>AIで画像を生成するときは、次の順に設定します。</p>
 <ol>
-<li>Google AI Studio（https://aistudio.google.com/apikey）でAPIキーを取得します（無料・約5分。手順は「<a href="#付録-apiキーの取得">付録. APIキーの取得</a>」）</li>
-<li>ホーム画面右上の ⚙️ で設定画面を開きます（APIキーが未設定なら、起動時に「設定へ」の案内も出ます）</li>
-<li>「接続先」が <strong>Gemini API (AI Studio)</strong> になっていることを確認し、「APIキー」欄に貼り付けます</li>
-<li>右上の「保存」を押します</li>
+<li>Google AI Studio（https://aistudio.google.com/apikey）でAPIキーを取得し、<strong class="em">課金（Billing）を設定</strong>します（約10分。手順は「<a href="#付録-apiキーの取得">付録. APIキーの取得</a>」）。Gemini API の画像生成には無料枠がないため、課金の設定が必要です</li>
+<li><kbd>APIキー</kbd>欄に貼り付けて<kbd>保存して接続テスト</kbd>を押します。接続できたら<kbd>はじめる</kbd>で始められます</li>
+<li>後から設定するときや、キーを変えるときは、右上の ⚙️ で設定画面を開き、<kbd>APIキー</kbd>欄に貼り付けて右上の<kbd>保存</kbd>を押します。未設定の間は、ホーム画面の<kbd>APIキーを設定</kbd>や、生成の画面の<kbd>設定を開く</kbd>からも開けます</li>
 </ol>
-<figure><a href="images/02_settings_apikey.png" target="_blank" rel="noopener"><img src="images/02_settings_apikey.png" alt="設定画面の接続先とAPIキー欄（キーは伏せ字で表示されます）" loading="lazy"></a><figcaption>設定画面の接続先とAPIキー欄（キーは伏せ字で表示されます）</figcaption></figure>
-<p>ベースURL・モデル名は、通常は変更不要です。</p>
-<blockquote><p>欧州（EEA）・英国・スイスでは、Gemini の無料枠が使えません。有料のAPIキーを用意してください。</p></blockquote>
+<p><kbd>接続テスト</kbd>では、キーが使えるか、課金が設定されているかを確かめられます。画像は作らず、文字だけのごく短い問い合わせを送ります（料金がかかる場合も、ごくわずかです）。</p>
+<figure><a href="images/02_settings_apikey.png" target="_blank" rel="noopener"><img src="images/02_settings_apikey.png" alt="設定画面のAPIキー欄と接続テスト（キーは伏せ字で表示されます）" loading="lazy"></a><figcaption>設定画面のAPIキー欄と接続テスト（キーは伏せ字で表示されます）</figcaption></figure>
+<blockquote><p>画像の生成は従量課金です。料金の目安は「<a href="#料金について">料金について</a>」をご覧ください。</p></blockquote>
 <hr>
 <h2 id="2-画面の基本操作">2. 画面の基本操作</h2>
 <h3 id="21-ホーム画面">2.1 ホーム画面</h3>
-<p>10個の機能が並んでいます。クリックするとその機能の画面が開きます。</p>
+<p>11個の機能が、2つの見出しに分かれて並んでいます。クリックするとその機能の画面が開きます。</p>
 <figure><a href="images/03_home.png" target="_blank" rel="noopener"><img src="images/03_home.png" alt="ホーム画面" loading="lazy"></a><figcaption>ホーム画面</figcaption></figure>
-<div class="table"><table><thead><tr><th>番号</th><th>機能</th><th>AI</th></tr></thead><tbody><tr><td>1</td><td>キャラクター生成</td><td>使う</td></tr><tr><td>2</td><td>設定画（正面・背面）</td><td>使う</td></tr><tr><td>3</td><td>ピクセルアート化</td><td>使う</td></tr><tr><td>4</td><td>4方向直立画像</td><td>使う</td></tr><tr><td>5</td><td>歩行スプライト</td><td>使う</td></tr><tr><td>6</td><td>定型行動スプライト</td><td>使う</td></tr><tr><td>7</td><td>自由行動スプライト</td><td>使う</td></tr><tr><td>8</td><td>イベント画像生成</td><td>使う</td></tr><tr><td>9</td><td>分割・透明化</td><td>使わない</td></tr><tr><td>10</td><td>ツクール形式に変換</td><td>使わない</td></tr></tbody></table></div>
+<p><kbd>手元の PC で仕上げる</kbd>（料金なし・APIキー不要）</p>
+<div class="table"><table><thead><tr><th>番号</th><th>機能</th><th>できること</th></tr></thead><tbody><tr><td>1</td><td><kbd>イラスト合成</kbd></td><td>キャラや物を切り抜いて、背景に重ねる<span class="nb">（<kbd>AIで分ける</kbd></span>だけは APIキーと料金が必要）</td></tr><tr><td>2</td><td><kbd>コマ分け・書き出し</kbd></td><td>スプライトシートをコマに分けて背景を透明にし、コマ・シート・GIF・ツクール／ウディタ形式で保存する</td></tr><tr><td>3</td><td><kbd>ドット化</kbd></td><td>手持ちの絵やシートを、ドットの大きさと色数のそろったドット絵にする</td></tr></tbody></table></div>
+<p><kbd>AIで画像を生成する</kbd>（APIキーと料金が必要）</p>
+<div class="table"><table><thead><tr><th>番号</th><th>機能</th></tr></thead><tbody><tr><td>4</td><td><kbd>キャラクター生成</kbd></td></tr><tr><td>5</td><td><kbd>設定画（正面・背面）</kbd></td></tr><tr><td>6</td><td><kbd>画風アレンジ</kbd></td></tr><tr><td>7</td><td><kbd>4方向直立画像</kbd></td></tr><tr><td>8</td><td><kbd>歩行スプライト</kbd></td></tr><tr><td>9</td><td><kbd>行動スプライト</kbd></td></tr><tr><td>10</td><td><kbd>イベント画像生成</kbd></td></tr><tr><td>11</td><td><kbd>顔グラ（表情差分）</kbd></td></tr></tbody></table></div>
+<p>APIキーを設定していない間は、<kbd>AIで画像を生成する</kbd>の見出しの右に<kbd>APIキーを設定</kbd>が出ます。右上の<kbd>キャラ</kbd>では、キャラを保存して、次に続きから作れます（<a href="#26-キャラを保存して次に続きから作る">2.6</a>）。</p>
 <h3 id="22-画面の並び">2.2 画面の並び</h3>
-<p>ウィンドウの幅が十分にあると（横 1100 以上）、各機能の画面は <strong>左に入力（設定と生成ボタン）、右に結果</strong> の2列になり、それぞれ別にスクロールします。ウィンドウを狭くすると、入力の下に結果が並ぶ1列になります。起動時のウィンドウは 1440×900（画面が小さければ画面に収まる大きさ）です。</p>
+<p>ウィンドウの幅が十分にあると（横 1100 以上）、各機能の画面は <strong class="em">左に入力（設定と生成ボタン）、右に結果</strong> の2列になり、それぞれ別にスクロールします。ウィンドウを狭くすると、入力の下に結果が並ぶ1列になります。起動時のウィンドウは 1440×900（画面が小さければ画面に収まる大きさ）です。</p>
 <h3 id="23-画面右上のボタン">2.3 画面右上のボタン</h3>
-<div class="table"><table><thead><tr><th>ボタン</th><th>内容</th></tr></thead><tbody><tr><td>🏠 ホーム</td><td>ホーム画面に戻ります（未保存の結果があれば確認が出ます）</td></tr><tr><td>⚙️ 設定</td><td>設定画面を開きます</td></tr><tr><td>通常／高品質</td><td>画像生成に「高品質モデル」を使うかを切り替えます（設定画面で高品質モデルを指定したときだけ使えます。料金は高めです）</td></tr><tr><td>接続先の切り替え</td><td>Gemini API と Vertex AI の両方を設定したときだけ表示されます</td></tr><tr><td>スタイル</td><td>画風（<a href="#51-スタイル画風">5.1</a>）を切り替えます。設定画・4方向・歩行・定型行動・自由行動・イベント画像の画面にあります</td></tr></tbody></table></div>
-<figure><a href="images/04_appbar.png" target="_blank" rel="noopener"><img src="images/04_appbar.png" alt="画面右上のボタン（左から 接続先・通常／高品質・スタイル・ホーム・設定）" loading="lazy"></a><figcaption>画面右上のボタン（左から 接続先・通常／高品質・スタイル・ホーム・設定）</figcaption></figure>
+<div class="table"><table><thead><tr><th>ボタン</th><th>内容</th></tr></thead><tbody><tr><td>🏠 <kbd>ホーム</kbd></td><td>ホーム画面に戻ります（未保存の結果があれば確認が出ます）</td></tr><tr><td>⚙️ <kbd>設定</kbd></td><td>設定画面を開きます</td></tr><tr><td><span class="nb"><kbd>通常</kbd>／</span><kbd>高品質</kbd></td><td>画像生成に「高品質モデル」を使うかを切り替えます（設定画面で高品質モデルを指定したときだけ使えます。料金は高めです）</td></tr><tr><td><kbd>接続先（Gemini／Vertex）</kbd></td><td>今の接続先を表示します。Gemini API と Vertex AI の両方を設定すると、ここで切り替えられます（生成中は切り替えられません）</td></tr><tr><td><kbd>スタイル</kbd></td><td>画風（<a href="#51-スタイル画風">5.1</a>）を切り替えます。設定画・4方向・歩行・行動・イベント画像の画面にあります</td></tr></tbody></table></div>
+<figure><a href="images/04_appbar.png" target="_blank" rel="noopener"><img src="images/04_appbar.png" alt="画面右上のボタン（左から スタイル・接続先・通常／高品質・ホーム・設定）" loading="lazy"></a><figcaption>画面右上のボタン（左から スタイル・接続先・通常／高品質・ホーム・設定）</figcaption></figure>
 <h3 id="24-画像の読み込み">2.4 画像の読み込み</h3>
-<p>画像の欄（「元絵」など）には、次のどれかで画像を入れます。</p>
+<p>画像の欄<span class="nb">（<kbd>元絵</kbd></span>など）には、次のどれかで画像を入れます。</p>
 <ul>
 <li>欄をクリックしてファイルを選ぶ</li>
 <li>画像ファイルを欄にドラッグ＆ドロップする（欄以外の場所に落とすと、その画面の元絵の欄に入ります）</li>
-<li>画像をコピーしてから「クリップボードから貼り付け」、または Ctrl+V</li>
+<li>画像をコピーしてから<span class="nb"><kbd>クリップボードから貼り付け</kbd>、</span>または Ctrl+V</li>
 </ul>
+<p>写真に付いている撮影場所（GPS）・カメラの機種・撮影日時などの情報は、AIに送る前にアプリが取り除きます（バージョン 1.1 以降）。写っているものはそのまま送られます。使える画像は PNG・JPEG・WebP です。</p>
 <figure><a href="images/05_image_picker.png" target="_blank" rel="noopener"><img src="images/05_image_picker.png" alt="画像の欄（上: 画像を入れた状態、下: 未選択の状態）" loading="lazy"></a><figcaption>画像の欄（上: 画像を入れた状態、下: 未選択の状態）</figcaption></figure>
-<h3 id="25-生成結果の操作">2.5 生成結果の操作</h3>
+<h3 id="25-生成と結果の操作">2.5 生成と結果の操作</h3>
+<p>生成ボタンの上に、AI で画像を作る回数が出ます。足りない入力があるときは、ボタンが押せず、理由が出ます。APIキーが未設定なら、「生成するには、APIキー（または Vertex AI）の設定が必要です」と<kbd>設定を開く</kbd>が出ます。</p>
 <p>生成が終わると、結果の下に次のボタンが出ます。</p>
 <figure><a href="images/06_result_buttons.png" target="_blank" rel="noopener"><img src="images/06_result_buttons.png" alt="生成結果の下のボタン" loading="lazy"></a><figcaption>生成結果の下のボタン</figcaption></figure>
-<div class="table"><table><thead><tr><th>ボタン</th><th>内容</th></tr></thead><tbody><tr><td>保存</td><td>保存先フォルダに保存します（ファイル名の先頭に日時が付きます）。保存すると「保存済み」になります</td></tr><tr><td>共有</td><td>他のアプリに画像を渡します</td></tr><tr><td>拡大</td><td>大きく表示します</td></tr><tr><td>報告</td><td>不適切な結果を開発者に報告します（<a href="#82-不適切な結果の報告">8.2</a>）</td></tr><tr><td>この画像で次のステップへ</td><td>結果を自動で保存してから、選んだ機能の画面に画像を引き継ぎます</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>ボタン</th><th>内容</th></tr></thead><tbody><tr><td><kbd>保存</kbd></td><td>保存先フォルダに保存します（「歩行_日時.png」のように、先頭に種類が付きます）。保存すると<kbd>保存済み</kbd>になります</td></tr><tr><td><kbd>キャラ名を付けて保存</kbd></td><td>キャラ名を入れて保存し直します。同じキャラの画像が、1つのフォルダにまとまります</td></tr><tr><td><kbd>透過PNGで保存</kbd></td><td>生成したときの背景色を抜いて保存します。コマのあるシートでは、シート1枚か、コマ別かを選べます</td></tr><tr><td><kbd>動きを再生</kbd></td><td>歩行・行動の結果を動かして確かめます。<kbd>コマ分け・書き出し</kbd>で分けたコマも動かせます（<a href="#58-動きの再生と-gif-保存">5.8</a>）</td></tr><tr><td><kbd>共有</kbd></td><td>他のアプリに画像を渡します</td></tr><tr><td><kbd>拡大</kbd></td><td>大きく表示します</td></tr><tr><td><kbd>報告</kbd></td><td>不適切な結果を開発者に報告します（<a href="#82-不適切な結果の報告">8.2</a>）</td></tr><tr><td><kbd>この画像で次のステップへ</kbd></td><td>結果を自動で保存してから、選んだ機能の画面に画像を引き継ぎます。設定画・4方向のように次に進む画面が決まっている結果では、その画面へのボタンが上に並び、ここは<kbd>ほかの画面へ</kbd>になります</td></tr></tbody></table></div>
 <ul>
-<li>未保存の結果があるまま生成し直したり画面を離れたりすると、「保存して実行／保存せず実行／キャンセル」の確認が出ます</li>
-<li>生成中は「キャンセル」で止められます</li>
+<li>未保存の結果があるまま生成し直したり画面を離れたりすると、確認が出ます。画面を離れるときは「保存して移動／保存せず移動／キャンセル」、生成し直すときは「保存して続ける／保存せず続ける／キャンセル」です</li>
+<li>生成中は<kbd>キャンセル</kbd>で止められます</li>
+<li>失敗したときは、理由といっしょに、次にできることのボタンが出ます。<kbd>もう一度</kbd>は、失敗した操作だけをやり直します（1コマのやり直しに失敗したなら、そのコマだけ。料金は1回分かかります）。ほかに<kbd>設定を開く</kbd>（キーの問題）、<kbd>課金（Billing）の設定方法</kbd>（利用制限）、<kbd>困ったときは</kbd>（安全のための仕組みで止まったとき）があります</li>
 <li>保存先の既定は「ピクチャ\CharaRig」です（設定画面で変更できます）</li>
+</ul>
+<h4 id="キャラごとにまとめて保存する">キャラごとにまとめて保存する</h4>
+<p>設定画の欄の下（設定画の画面・キャラクター生成の画面では入力欄の中）にある<kbd>キャラ名</kbd>に名前を付けると、そのキャラの画像を同じフォルダにまとめて保存します。</p>
+<pre><code>CharaRig\
+  主人公\
+    設定画_20261222_074500.png
+    歩行_20261222_075000.png
+    行動_ギター演奏_20261222_081000.png
+    コマ\
+      歩行_20261222_075010\
+        歩行_20261222_075010_正面_01.png
+        歩行_20261222_075010_正面_02.png
+      行動_ギター演奏_20261222_081030\
+        行動_ギター演奏_20261222_081030_01.png</code></pre>
+<ul>
+<li>生成結果の<kbd>キャラ名を付けて保存</kbd>を押すと、その場で名前を決めて保存できます。保存した後でも、名前を付けて（変えて）保存し直せます。前に保存したファイルは残るので、要らなければ消してください</li>
+<li>名前はどの画面でも共通で、アプリを閉じるまで使われます。右のフォルダのボタンで、これまでのキャラから選べます</li>
+<li>キャラのフォルダの設定画を選ぶと、キャラ名も自動で入ります。設定画を使わないときは、元絵のフォルダに合わせます</li>
+<li><kbd>手持ちのコマから中割り</kbd>で、キャラのフォルダに保存したシートやコマを読み込んだときも、キャラ名が自動で入り、できあがりは同じフォルダに保存されます</li>
+<li>ほかの場所の画像に入れ替えたときや設定画を外したときは、別のキャラのフォルダに混ざらないよう名前が空に戻ります。続けて同じキャラを作るなら、もう一度付けてください</li>
+<li>1コマずつの画像は「コマ」フォルダに入ります。<kbd>すべて保存</kbd>などでまとめて保存したコマは、保存1回ごとに別のフォルダに分かれるので、作り直した分と混ざりません。1コマだけ保存したときは「コマ」の直下に入ります</li>
+<li>名前を付けなければ、保存先フォルダにそのまま保存します（1コマずつの画像は、その中の「コマ」に入ります）</li>
+<li>これまでに保存した画像は、移動も名前の変更もしません</li>
+</ul>
+<h3 id="26-キャラを保存して次に続きから作る">2.6 キャラを保存して、次に続きから作る</h3>
+<p>元絵・設定画・持ち物などを、キャラごとに1つにまとめて保存できます。次にアプリを開いたとき、選び直さずに続きから作れます。</p>
+<ol>
+<li>キャラ名を付けて、欄の下の<kbd>キャラを保存</kbd>を押す（ホーム右上の<kbd>キャラ</kbd>からも保存できます）</li>
+<li>次に使うときは、ホーム右上の<kbd>キャラ</kbd>→<kbd>保存したキャラを開く…</kbd>で選ぶ</li>
+</ol>
+<ul>
+<li>保存するもの: 元絵・設定画（何枚でも）・持ち物の設定画・持ち手・画風・画風見本・背景色。保存先の「キャラ名」のフォルダに入ります。APIキーは入りません</li>
+<li>保存した後に変えると「未保存の変更あり」と出ます。自動では保存しないので、残すときは<kbd>キャラを上書き保存</kbd>を押してください</li>
+<li>別のキャラを始めるときは、<kbd>キャラ</kbd>→<span class="nb"><kbd>新しいキャラにする</kbd>。</span>前のキャラの元絵・設定画・持ち物を外し、画風・画風見本・背景色はそのまま残します</li>
+<li>「これまでのキャラから選ぶ」で、保存したキャラを選ぶと、開くか、名前だけ使うかを選べます</li>
+<li>キャラのフォルダにある <code>キャラ設定.json</code> と、いっしょに入っている画像は、消したり名前を変えたりしないでください。見つからない画像があるときは、読めた分だけで開いて知らせます</li>
+<li>別のパソコンへ移すときは、キャラのフォルダごと、保存先フォルダへコピーします</li>
+<li>無料版でも使えます</li>
 </ul>
 <hr>
 <h2 id="3-おすすめの作り方">3. おすすめの作り方</h2>
 <h3 id="31-キャラクターのスプライト一式を作る">3.1 キャラクターのスプライト一式を作る</h3>
-<pre><code>（1. キャラクター生成 または 手持ちのイラスト）
-  → 2. 設定画（正面・背面）
-  → 4. 4方向直立画像
-  → 5. 歩行スプライト
-  → 6. 定型行動 / 7. 自由行動</code></pre>
+<pre><code>（4. キャラクター生成 または 手持ちのイラスト）
+  → 5. 設定画（正面・背面）
+  → 7. 4方向直立画像
+  → 8. 歩行スプライト
+  → 9. 行動スプライト / 11. 顔グラ</code></pre>
 <ul>
-<li><strong>設定画を先に作るのがおすすめです。</strong> 設定画は角度のない正面・背面の絵で、これを使うと元絵の角度やポーズに引っ張られにくくなります</li>
-<li>作った設定画は、アプリを閉じるまで、4方向・歩行・ピクセルアート化・行動・イベント画像の各画面で自動的に使われます</li>
+<li><strong class="em">設定画を先に作るのがおすすめです。</strong> 設定画は角度のない正面・背面の絵で、これを使うと元絵の角度やポーズに引っ張られにくくなります</li>
+<li>作った設定画は、アプリを閉じるまで、画風アレンジ・4方向・歩行・行動・イベント画像・顔グラの各画面で自動的に使われます。何枚か作って切り替えることもできます（<a href="#45-設定画正面背面">4.5</a>）</li>
 </ul>
 <h3 id="32-ツクールウディタwolf-rpgエディター用の歩行グラフィックを作る">3.2 ツクール・ウディタ（WOLF RPGエディター）用の歩行グラフィックを作る</h3>
 <ol>
-<li>4方向直立画像または歩行スプライトの画面で、「向き」を <strong>正面・左右・背面（ツクール向け）</strong> にする（両画面で共通の設定です）</li>
+<li>4方向直立画像または歩行スプライトの画面で、「向き」を <kbd>正面・左右・背面（ツクール向け）</kbd> にする（両画面で共通の設定です）</li>
 <li>歩行スプライトを生成する</li>
-<li>結果の下の「<strong>ツクール形式で書き出し</strong>」を押し、1コマの大きさを選んで保存する</li>
-<li>ツクールのプロジェクトの <code>img/characters</code> フォルダに保存する</li>
-</ol>
-<ul>
-<li><strong>ウディタ（WOLF RPGエディター）で使うとき:</strong> 書き出した画像は、ウディタの標準のキャラチップと同じ横3コマ × 縦4方向（下・左・右・上）の並びです。プロジェクトの <code>Data/CharaChip</code> フォルダに置いて使えます（ファイル名の先頭の <code>$</code> はツクール用の印なので、ウディタでは消してもかまいません）。1コマの大きさは、ゲームの設定に合わせて選んでください</li>
-</ul>
-<p>詳しくは <a href="#45-歩行スプライト">4.5</a> と <a href="#410-ツクール形式に変換aiなし">4.10</a> を参照してください。</p>
-<h3 id="33-衣装違いの素材を作る">3.3 衣装違いの素材を作る</h3>
-<p>同じキャラクターの衣装違い（制服・私服・季節の衣装など）は、<strong>衣装を着せた立ち絵を1枚作り、そこから設定画を作り直す</strong>と、4方向・歩行・行動などの素材を一式そろえられます。</p>
-<ol>
-<li>今の設定画を保存しておく（設定画の画面の「保存」）。あとで元の衣装に戻すときは「設定画ファイルを読み込む」で読み込みます</li>
-<li>「8. イベント画像生成」を開き、次のように設定して「イベント画像を生成」を押す<ul>
-<li><strong>設定画</strong>: 今のキャラクターの設定画（入っていれば、そのまま）</li>
-<li><strong>元絵</strong>: 着せたい衣装の画像（別の人物の絵でかまいません）</li>
-<li><strong>衣装のみ参考にする</strong>: オン（設定画のキャラクターに、元絵の衣装だけを着せます）</li>
-<li><strong>寄り</strong>: 全身　<strong>体の向き</strong>: 正面　<strong>単色背景</strong>: オン</li>
-<li><strong>ポーズの説明</strong>: 例「まっすぐ立っている。両腕は体の横に自然に下ろす。正面を向く」</li>
+<li>結果の下の<kbd>ツクール／ウディタ形式で書き出し</kbd>を押し、書き出し先（RPGツクール／ウディタ）と1コマの大きさを選んで保存する</li>
+<li>できた画像を、ゲームのフォルダに置く<ul>
+<li><strong class="term">ツクール</strong>: プロジェクトの <code>img/characters</code>（VX Ace は <code>Graphics/Characters</code>）</li>
+<li><strong class="term">ウディタ</strong>: ゲームの Data フォルダの中の <code>CharaChip</code>。ゲームの基本設定は、キャラチップを「3パターン」「4方向」にします</li>
 </ul></li>
 </ol>
-<figure><a href="images/c33_outfit_illustration.png" target="_blank" rel="noopener"><img src="images/c33_outfit_illustration.png" alt="衣装を着せた立ち絵（設定画のキャラクターに、元絵のセーラー服を着せた）" loading="lazy"></a><figcaption>衣装を着せた立ち絵（設定画のキャラクターに、元絵のセーラー服を着せた）</figcaption></figure>
+<p>会話の場面で使う顔の画像は、<kbd>11. 顔グラ（表情差分）</kbd>で作れます。</p>
+<p>詳しくは <a href="#48-歩行スプライト">4.8</a>・<a href="#42-コマ分け書き出し-">4.2</a>・<a href="#411-顔グラ表情差分">4.11</a> を参照してください。</p>
+<h3 id="33-衣装違いの素材を作る">3.3 衣装違いの素材を作る</h3>
+<p>同じキャラクターの衣装違い（制服・私服・季節の衣装など）は、<strong class="em">衣装を着せた立ち絵を1枚作り、そこから設定画を作り直す</strong>と、4方向・歩行・行動などの素材を一式そろえられます。</p>
 <ol>
-<li>結果の「この画像で次のステップへ」→「設定画（正面・背面）」を選び、「設定画を生成」を押す</li>
-</ol>
-<figure><a href="images/c33_outfit_design_sheet.png" target="_blank" rel="noopener"><img src="images/c33_outfit_design_sheet.png" alt="衣装を着せた立ち絵から作った設定画" loading="lazy"></a><figcaption>衣装を着せた立ち絵から作った設定画</figcaption></figure>
-<ol>
+<li>今の設定画を保存しておく（設定画の画面の<span class="nb"><kbd>保存</kbd>）。</span>アプリを閉じるまでは、<kbd>設定画の切り替え</kbd>でいつでも元の衣装に戻せます。次に起動したときは<kbd>設定画ファイルを読み込む</kbd>で読み込みます</li>
+<li><kbd>10. イベント画像生成</kbd>を開き、次のように設定して<kbd>イベント画像を生成</kbd>を押す<ul>
+<li><strong class="term">設定画</strong>: 今のキャラクターの設定画（入っていれば、そのまま）</li>
+<li><strong class="term">服装参考</strong>: 着せたい衣装の画像（別の人物の絵でかまいません）。すぐ下の<kbd>着せる範囲</kbd>で、<span class="nb"><kbd>全身</kbd>／</span><span class="nb"><kbd>上半身だけ</kbd>／</span><kbd>下半身だけ</kbd>を選べます</li>
+<li><span class="nb"><kbd>寄り</kbd>:</span> 全身　<span class="nb"><kbd>体の向き</kbd>:</span> 正面　<span class="nb"><kbd>背景</kbd>:</span> 単色</li>
+<li><span class="nb"><kbd>ポーズの説明</kbd>:</span> 例「まっすぐ立っている。両腕は体の横に自然に下ろす。正面を向く」</li>
+</ul><figure><a href="images/c33_outfit_illustration.png" target="_blank" rel="noopener"><img src="images/c33_outfit_illustration.png" alt="衣装を着せた立ち絵（設定画のキャラクターに、服装参考の洋服を着せた）" loading="lazy"></a><figcaption>衣装を着せた立ち絵（設定画のキャラクターに、服装参考の洋服を着せた）</figcaption></figure></li>
+<li>結果の<kbd>この画像で次のステップへ</kbd>→<kbd>設定画（正面・背面）</kbd>を選び、<kbd>設定画を生成</kbd>を押す<figure><a href="images/c33_outfit_design_sheet.png" target="_blank" rel="noopener"><img src="images/c33_outfit_design_sheet.png" alt="衣装を着せた立ち絵から作った設定画" loading="lazy"></a><figcaption>衣装を着せた立ち絵から作った設定画</figcaption></figure></li>
 <li>あとは <a href="#31-キャラクターのスプライト一式を作る">3.1</a> と同じ流れで、4方向・歩行・行動などを作る（新しい設定画が自動で使われます）</li>
 </ol>
 <ul>
-<li>顔・髪型・髪や目の色・体型は設定画から、衣装（服・靴・身に着けた装飾品）は元絵から取ります。元絵の人物そのものは描かれません</li>
+<li>顔・髪型・髪や目の色・体型は設定画から、衣装（服・靴・身に着けた装飾品）は服装参考から取ります。服装参考の人物そのものは描かれません</li>
+<li><kbd>上半身だけ</kbd>は上着・袖・手袋・首や腕の装飾品、<kbd>下半身だけ</kbd>はスカートやズボン・ベルト・靴下・靴を服装参考から取り、残りは設定画の服のままにします。上着は制服のまま、スカートだけ替えるといった使い方ができます。ワンピースや着物のように上下がつながった服では、結果がぶれやすくなります</li>
 <li>立ち絵は設定画の材料になるので、全身・単色背景・まっすぐ立つポーズで作るのがこつです</li>
 <li>露出の多い衣装は、安全フィルタで生成が止められることがあります</li>
 <li>衣装の画像も、ご自身が権利を持つもの、または使用の許可を得たものに限ってください</li>
 </ul>
+<h3 id="34-apiキーなしで絵を切り抜いて重ねる-">3.4 APIキーなしで、絵を切り抜いて重ねる <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h3>
+<p>手持ちの絵からキャラを切り抜き、別の背景に重ねて1枚の絵にします。</p>
+<ol>
+<li>初めて起動したら<kbd>ご利用にあたって</kbd>に同意し、次の<kbd>APIキーの設定</kbd>で<kbd>APIキーなしで始める</kbd>を押す</li>
+<li>ホーム画面の先頭の<kbd>1. イラスト合成</kbd>を開く</li>
+<li><kbd>背景</kbd>の<kbd>選ぶ</kbd>で、背景にする絵を入れる</li>
+<li><kbd>追加</kbd>で、キャラの描かれた絵を入れる。その絵をクリックし、上の道具の<kbd>キャラを切り抜く</kbd>を押す。残った背景や欠けた所は<kbd>透明化</kbd>で直せます</li>
+<li>ドラッグで位置を、四隅の四角で大きさを決める</li>
+<li><kbd>なじませる</kbd>を押して背景の色と光に合わせ、左の欄の<kbd>影</kbd>で<kbd>足元だけ</kbd>か<kbd>体の形</kbd>を選ぶ</li>
+<li><kbd>1枚にして保存</kbd>を押す。後から続きを直すなら<kbd>編集内容を保存</kbd>も押しておく</li>
+</ol>
+<ul>
+<li>背景の机や壁の後ろに立たせるときは、背景をクリックして<kbd>物を手前に</kbd>を使います</li>
+<li>切り抜き・拡大は、インターネットにつながっていなくても使えます。<kbd>ていねいに切り抜く</kbd>と<kbd>輪郭を自動で合わせる</kbd>は、初めて使うときだけ、約224MBのファイルをダウンロードします（メモリ16GB以上のパソコン向け）</li>
+<li><kbd>AIで分ける</kbd>は Google の AI を使うので、APIキーと料金が必要です</li>
+<li>手持ちのスプライトシートを分けて、動かして確かめ、GIF にすることも、APIキーなしでできます（<a href="#42-コマ分け書き出し-">4.2</a> の<span class="nb"><kbd>動きを再生</kbd>）</span></li>
+</ul>
+<p>くわしい使い方は <a href="#41-イラスト合成-">4.1</a> を参照してください。</p>
 <hr>
 <h2 id="4-各機能の使い方">4. 各機能の使い方</h2>
-<h3 id="41-キャラクター生成">4.1 キャラクター生成</h3>
-<p>文章からキャラクターの画像を作ります。</p>
+<h3 id="41-イラスト合成-">4.1 イラスト合成 <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h3>
+<p>背景の上にキャラクターや小物を並べて、1枚の絵にします。絵は描き直されないので、元の線と色のままです。背景の描かれた絵から、キャラクターを切り抜くこともできます。</p>
+<p>この画面は、<strong class="em">APIキーがなくても使えます</strong><span class="nb">（<kbd>AIで分ける</kbd></span>を除く）。始め方は <a href="#34-apiキーなしで絵を切り抜いて重ねる-">3.4</a> にあります。</p>
 <ol>
-<li>「キャラクターの説明」を入力（例: 青い髪の女性エルフ、魔法使いの衣装、杖を持っている）</li>
-<li>「生成」を押す</li>
-</ol>
-<figure><a href="images/c01_character.png" target="_blank" rel="noopener"><img src="images/c01_character.png" alt="キャラクター生成（左に入力、右に結果）" loading="lazy"></a><figcaption>キャラクター生成（左に入力、右に結果）</figcaption></figure>
-<h3 id="42-設定画正面背面">4.2 設定画（正面・背面）</h3>
-<p>元絵から、角度のない真正面・真後ろの設定画（左=正面、右=背面の1枚）を作ります。</p>
-<ol>
-<li>「元絵（必須）」を入れる。背中の作りが分かる画像があれば「背面参照画像（任意）」にも入れる</li>
-<li>必要なら「画風見本」（<a href="#56-画風見本">5.6</a>）や解像度（標準 / 2K / 4K）を選ぶ</li>
-<li>「設定画を生成」を押す</li>
-</ol>
-<figure><a href="images/07_design_sheet.png" target="_blank" rel="noopener"><img src="images/07_design_sheet.png" alt="設定画の結果と「正面・背面ごとにやり直す・保存」" loading="lazy"></a><figcaption>設定画の結果と「正面・背面ごとにやり直す・保存」</figcaption></figure>
-<ul>
-<li>「正面・背面ごとにやり直す・保存」で、片側だけを追加の指示付きで作り直せます（例: リボンを左側に / 背中の編み上げを描く）</li>
-<li>「この設定画で4方向直立画像へ」「この設定画で歩行スプライトへ」で次の画面に進めます</li>
-<li>保存済みの設定画は「設定画ファイルを読み込む」で読み込めます</li>
-</ul>
-<h3 id="43-ピクセルアート化">4.3 ピクセルアート化</h3>
-<p>画像をクォータービューのドット絵に変換します。元絵か設定画を入れて「ピクセルアート化」を押します。</p>
-<figure><a href="images/c03_pixel_art.png" target="_blank" rel="noopener"><img src="images/c03_pixel_art.png" alt="ピクセルアート化の結果" loading="lazy"></a><figcaption>ピクセルアート化の結果</figcaption></figure>
-<p>生成結果の下の <strong>「ドット化（AIを使わない仕上げ）」</strong> で、本物のドット絵に描き直せます。AIは使わないので、何度変えても料金や無料版の回数はかかりません。</p>
-<ul>
-<li><strong>細かさ</strong>: キャラの高さのドット数（32 / 48 / 64 / 96 / 128 / 256 / 512）。等身のある絵柄なら 64〜128、デフォルメなら 32〜64 が目安です。512 はほぼ元の絵のままの細かさです</li>
-<li><strong>色数</strong>: 16 / 32 / 64 / 制限なし。少ない色数でも、肌や目など面積の小さい色が残るようにまとめます</li>
-<li><strong>輪郭</strong>: なし／弱／強 から選びます。<ul>
-<li>弱: キャラの外側に、元の色を暗くした1ドットの輪郭を付けます（柔らかい仕上がり）</li>
-<li>強: 外側の輪郭を黒に近い色にし、元の絵の線（目・髪・服の線など）を消さずに縮めます（ドット絵らしく締まった仕上がり）</li>
+<li>背景とキャラの画像を、まとめて画面にドロップする<span class="nb">（<kbd>追加</kbd></span>からも選べます）。背景がまだなければ、場面の描かれた絵が背景になります。背景だけを選ぶときは、背景の欄を使います</li>
+<li>完成図の上で並べる<ul>
+<li><strong class="term">動かす</strong>: 画像をドラッグします。矢印キーで1ドットずつ、Shift を押しながらで10ドットずつ動きます</li>
+<li><strong class="term">大きさを変える</strong>: 四隅の四角をドラッグします</li>
+<li><strong class="term">回す</strong>: 枠の上の丸をドラッグします。Shift を押しながらだと15度ずつ回ります</li>
+<li>位置・大きさ・角度は、左の欄に数字でも入れられます</li>
 </ul></li>
-<li><strong>保存の倍率</strong>: 等倍（ドット数そのまま。ゲームエンジン用）か、2 / 4 / 8倍（確認・掲載用。ドットの角はぼかしません）。背景は透明で保存されます</li>
-</ul>
-<figure><a href="images/07b_dot_convert.png" target="_blank" rel="noopener"><img src="images/07b_dot_convert.png" alt="ドット化（64ドット・32色・輪郭 強）。透明な部分が分かるよう、緑の上に表示されます" loading="lazy"></a><figcaption>ドット化（64ドット・32色・輪郭 強）。透明な部分が分かるよう、緑の上に表示されます</figcaption></figure>
-<h3 id="44-4方向直立画像">4.4 4方向直立画像</h3>
-<p>4方向の立ち絵を作ります。マネキン（灰色の人形）をキャラクターとして描き直すので、向きが崩れにくくなっています。</p>
-<ol>
-<li>設定画を使うか、「正面画像」を入れる。必要なら「背面参照画像（任意）」も入れる</li>
-<li>「向き」を選ぶ: <strong>斜め4方向</strong>（クォータービュー）／<strong>正面・左右・背面（ツクール向け）</strong></li>
-<li>「生成方式」を選ぶ<ul>
-<li><strong>1方向ずつ（4回）</strong>: 向きごとに作ります。崩れた向きだけやり直せます。「生成する向き」で一部の向きだけ作ることもできます</li>
-<li><strong>一括（1回）</strong>: 4方向をまとめて作ります。4方向の色が揃います</li>
-</ul></li>
-<li>「4方向直立画像を生成」を押す</li>
+<li><kbd>1枚にして保存</kbd>を押す</li>
 </ol>
+<p>完成図の上に、選んでいるものの道具が並びます。<strong class="em">絵の道具</strong>を出すには、絵をクリックします。<strong class="em">背景の道具</strong>を出すには、完成図の背景か、左の背景の欄をクリックします。ボタンにマウスを載せると、説明が出ます。</p>
+<figure><a href="images/18b_compose.png" target="_blank" rel="noopener"><img src="images/18b_compose.png" alt="イラスト合成（背景の上に、2枚の絵を並べたところ）" loading="lazy"></a><figcaption>イラスト合成（背景の上に、2枚の絵を並べたところ）</figcaption></figure>
 <ul>
-<li>「向きごとの調整」で、向きごとに「やり直す」（追加の指示付き）、「反転で代用」（反対の向きを左右反転して使う。左右対称なキャラ向け）、保存ができます</li>
-<li>「この4方向を基準画像にして歩行スプライトへ」で、結果を歩行スプライトの基準画像として引き継げます</li>
-<li>「自動チェック」がオンだと、向き・顔の有無をAIで判定し、不合格なら自動でやり直します（その分の呼び出しが増えます）</li>
+<li><span class="nb"><kbd>背景</kbd>:</span> できあがりの大きさは、背景の画像と同じになります（トリミングすれば、残した範囲の大きさ）。背景を選ばなければ、決めた大きさの透明な画像になります</li>
+<li><strong class="term">重なりの順</strong>: 左の一覧は、上にあるものほど手前です。矢印のボタンで入れ替え、目のボタンで隠せます（隠した画像は保存にも入りません）</li>
+<li><span class="nb"><kbd>単色の背景を抜く</kbd>:</span> 白や緑など、背景が1色の絵は、端からつながった背景を自動で抜いて置きます。脚の間や腕と体の間に背景が残ったときは<kbd>囲まれた所の背景も抜く</kbd>をオンにします。髪の間などの狭いすき間も、背景と同じ平らな色なら一緒に抜きます。抜け残りや、白い服の抜けすぎがあれば、上の道具の<kbd>透明化</kbd>でクリックして直します。黒い背景では、服の影と見分けられないので、狭いすき間は残ります</li>
+<li><span class="nb"><kbd>トリミング</kbd>:</span> 絵の要らない所を切り落とします。使い方は、下の<kbd>トリミング</kbd>にあります</li>
+<li><span class="nb"><kbd>回転</kbd>:</span> 絵の中心で回ります。左の欄の<kbd>回転</kbd>のつまみと数字でも回せ（時計回りが正）、右端のボタンで0に戻せます。影は回した形で水平な地面に落ち、光の向きも画面に対して変わりません。<kbd>左右反転</kbd>では、傾きも逆になります。回した絵は、0に戻すまで<kbd>背景にする</kbd>を使えません。背景は回せません<figure><a href="images/18n_compose_rotate.png" target="_blank" rel="noopener"><img src="images/18n_compose_rotate.png" alt="剣士を回して、跳びかかる勢いを付けたところ" loading="lazy"></a><figcaption>剣士を回して、跳びかかる勢いを付けたところ</figcaption></figure></li>
+<li><span class="nb"><kbd>差し替え</kbd>:</span> 位置と大きさを保ったまま、別の絵に替えます。表情や衣装だけが違う絵を、同じ場所に置いて何枚も作れます</li>
+<li><span class="nb"><kbd>影</kbd>:</span> 地面に影を落とし、そこに立っているように見せます。<kbd>足元だけ</kbd>と<kbd>体の形</kbd>があります（下の「体の形の影を落とす」）</li>
+<li><span class="nb"><kbd>奥行きのぼけ</kbd>:</span> 見せたいキャラだけをくっきり残し、手前や奥の絵をぼかします（下の「ピントを合わせて、手前と奥をぼかす」）</li>
+<li><span class="nb"><kbd>ぼかさずに拡大する</kbd>:</span> ドット絵向きです。小さな絵では、はじめからオンになります。ドット絵でない絵を大きくするときは、下の「高画質で拡大する」を使います</li>
+<li><span class="nb"><kbd>背景を除いて保存（透過）</kbd>:</span> 置いた画像だけを、背景と同じ大きさの透過PNGにします。ゲーム側で背景に重ねると、ここで決めた位置に出ます</li>
+<li><span class="nb"><kbd>範囲を選ぶ</kbd>:</span> 絵の一部だけを保存します。使い方は、下の「範囲を選んで保存する」にあります</li>
+<li><span class="nb"><kbd>背景だけ保存</kbd>:</span> 背景の道具です。<kbd>AIで分ける</kbd><kbd>トリミング</kbd><kbd>拡大</kbd>の後に押せるようになり、キャラの後ろまで描き足した背景や、トリミング・拡大した背景だけを保存します</li>
+<li>背景と同じ大きさの画像<span class="nb">（<kbd>背景とキャラに分ける</kbd></span>で作ったキャラなど）は、元の位置に重なるよう、ずらさずに置きます</li>
+<li><kbd>元に戻す</kbd>（Ctrl+Z）と<kbd>やり直す</kbd>（Ctrl+Y）が使えます</li>
+<li>色と光を背景に合わせるときは、下の「背景の色と光になじませる」を使います。影の付き方まで描き直したいときは、<a href="#410-イベント画像生成">4.10</a> の<kbd>背景画像</kbd>で、その場所にキャラクターを描かせてください</li>
 </ul>
-<figure><a href="images/08_directional.png" target="_blank" rel="noopener"><img src="images/08_directional.png" alt="4方向直立画像（正面・左右・背面）と「向きごとの調整」" loading="lazy"></a><figcaption>4方向直立画像（正面・左右・背面）と「向きごとの調整」</figcaption></figure>
-<h3 id="45-歩行スプライト">4.5 歩行スプライト</h3>
-<p>4方向 × 4コマの歩行アニメーションを作ります。</p>
+<h4 id="範囲を選んで保存する-">範囲を選んで保存する <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>全景が要らないときは、残したい範囲だけを保存できます。</p>
 <ol>
-<li>設定画を使うか、「元絵」を入れる（設定画を使わないときは「向き別の基準画像」に4方向立ち絵の結果を入れると向きが合いやすくなります）</li>
-<li>「向き」を選ぶ（4.4 と共通）</li>
-<li>「生成方式」を選ぶ<ul>
-<li><strong>1コマずつ（16回）</strong>: 1コマごとの完成度が最も高く、崩れたコマだけやり直せます</li>
-<li><strong>1方向ずつ（4回）</strong>: 向きごとに4コマをまとめて作ります。その向きの4コマの色が揃います</li>
-</ul></li>
-<li>「歩行スプライトを生成」を押す</li>
+<li><kbd>1枚にして保存</kbd>の右の<kbd>範囲を選ぶ</kbd>を押す</li>
+<li>完成図に出た枠の、角か辺の四角をドラッグして範囲を決める。枠の中をドラッグすると、大きさを変えずに枠だけが動きます。できあがりの大きさは、完成図の上に出ます</li>
+<li><kbd>この範囲を保存</kbd>を押す</li>
 </ol>
-<figure><a href="images/09_walking_settings.png" target="_blank" rel="noopener"><img src="images/09_walking_settings.png" alt="歩行スプライトの「向き」と「生成方式」" loading="lazy"></a><figcaption>歩行スプライトの「向き」と「生成方式」</figcaption></figure>
+<figure><a href="images/18l_compose_save_area.png" target="_blank" rel="noopener"><img src="images/18l_compose_save_area.png" alt="保存する範囲を選んでいるところ（暗い所は保存されません）" loading="lazy"></a><figcaption>保存する範囲を選んでいるところ（暗い所は保存されません）</figcaption></figure>
 <ul>
-<li>「向きごとの調整」「コマごとの一覧」で、向き・コマ単位でやり直せます。コマの一覧では、見本のマネキンと並べて見比べられます</li>
-<li>「自動チェック」がオンだと、各コマを判定し、不合格のコマだけ自動で作り直します</li>
+<li>並べた絵や背景は変わりません。枠を動かして、同じ場面から何枚でも保存できます</li>
+<li>背景を選んでいるときは<kbd>この範囲を、背景を除いて保存</kbd>で、同じ範囲を透過PNGにもできます</li>
+<li>全体の保存に戻すには、<kbd>範囲をやめる</kbd>か、Enter・Esc キーを押します。左の一覧で絵を選んでも戻ります。もう一度<kbd>範囲を選ぶ</kbd>を押すと、前の範囲から始まります</li>
+<li>範囲は<kbd>編集内容を保存</kbd>には入りません。できあがりの大きさをずっと変えておきたいときは、下の「背景のトリミング」を使います</li>
 </ul>
-<figure><a href="images/10_walking_result.png" target="_blank" rel="noopener"><img src="images/10_walking_result.png" alt="コマごとの一覧（見本のマネキンと並べた表示）" loading="lazy"></a><figcaption>コマごとの一覧（見本のマネキンと並べた表示）</figcaption></figure>
+<h4 id="トリミング-">トリミング <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>絵を選んで<kbd>トリミング</kbd>を押すと、完成図に枠が出ます（背景は、背景の道具の<kbd>トリミング</kbd>から）。重なりを見ながら、残す範囲を決められます。</p>
+<figure><a href="images/18e_compose_crop.png" target="_blank" rel="noopener"><img src="images/18e_compose_crop.png" alt="トリミング（切り落とす所は薄く見えます）" loading="lazy"></a><figcaption>トリミング（切り落とす所は薄く見えます）</figcaption></figure>
 <ul>
-<li><strong>ツクール形式で書き出し</strong>: 向きが「正面・左右・背面」で4方向そろうと、保存ボタンの並びに出ます<ul>
-<li>1コマの大きさ: MV/MZ 標準（48×48）・MV/MZ 縦長（48×64）・VX Ace 標準（32×32）・VX Ace 縦長（32×48）</li>
-<li>各向きの1〜3コマ目を使い、背景を透明にした横3コマ × 縦4方向の画像を作ります</li>
-<li>保存時のファイル名は、元絵（または設定画）のファイル名の先頭に <code>$</code> を付けたものになります。<strong>先頭の <code>$</code> は消さないでください</strong>（1キャラ用の画像として読み込まれます）</li>
-</ul></li>
+<li><strong class="term">範囲を変える</strong>: 枠の角か辺の四角をドラッグします。枠の中をドラッグすると、大きさを変えずに枠だけが動きます</li>
+<li><strong class="term">終える</strong>: <kbd>完了</kbd>か、Enter・Esc キーを押します。絵の外を押しても終わります</li>
+<li><strong class="term">広げ直す</strong>: 元の絵は残っているので、もう一度<kbd>トリミング</kbd>を押せば枠を広げられます。<kbd>全体に戻す</kbd>で、切る前に戻ります</li>
+<li>残した所の位置と大きさは変わりません。同じ大きさの絵に差し替えると、切り方も引き継ぎます</li>
+<li>トリミングした絵を<kbd>背景にする</kbd>と、残した範囲だけが背景になります</li>
+<li><strong class="term">背景のトリミング</strong>: 背景の道具の<kbd>トリミング</kbd>を押します。できあがりは、残した範囲の大きさになります。置いた絵は、背景に対する位置のまま動きません</li>
 </ul>
-<figure><a href="images/11_rpgmaker_export.png" target="_blank" rel="noopener"><img src="images/11_rpgmaker_export.png" alt="ツクール形式で書き出し（1コマの大きさとプレビュー）" loading="lazy"></a><figcaption>ツクール形式で書き出し（1コマの大きさとプレビュー）</figcaption></figure>
-<h3 id="46-定型行動スプライト">4.6 定型行動スプライト</h3>
-<p>用意された行動から選んで、4コマの動きを作ります（2×2 に並んだシートになります）。</p>
+<h4 id="背景の物を手前に出す-">背景の物を手前に出す <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>キャラを、背景に描かれた机・ソファ・壁などの後ろに立たせたいときに使います。</p>
 <ol>
-<li>設定画を使うか、「元絵」を入れる</li>
-<li>行動を選ぶ（7カテゴリ・91種）</li>
-<li>「定型行動スプライトを生成」を押す</li>
-<li>気になるコマは「<strong>コマごとの調整</strong>」で「やり直す」を押し、追加の指示（例: 剣の軌跡のエフェクトを消す）を入れて作り直せます</li>
+<li>背景の道具の<kbd>物を手前に</kbd>を押す</li>
+<li>手前に出したい物を囲む。ドラッグでなぞるか、角を順にクリックして、始めの点をクリックする（Enter でも閉じます）。ホイールで拡大できます</li>
+<li>椅子の脚の間など、後ろが見える所は<kbd>除く</kbd>で囲む。囲み足りない所は<kbd>囲む</kbd>で何度でも足せます</li>
+<li><kbd>切り出す</kbd>を押す。切り出した物が、元と同じ位置でいちばん手前に入り、置いてある絵はその後ろになります</li>
 </ol>
-<figure><a href="images/12_predefined.png" target="_blank" rel="noopener"><img src="images/12_predefined.png" alt="定型行動（剣で攻撃）の結果と「コマごとの調整」" loading="lazy"></a><figcaption>定型行動（剣で攻撃）の結果と「コマごとの調整」</figcaption></figure>
+<figure><a href="images/18f_compose_object.png" target="_blank" rel="noopener"><img src="images/18f_compose_object.png" alt="物を囲んでいるところ" loading="lazy"></a><figcaption>物を囲んでいるところ</figcaption></figure>
+<figure><a href="images/18g_compose_behind.png" target="_blank" rel="noopener"><img src="images/18g_compose_behind.png" alt="城壁のすき間から、人狼をのぞかせたところ" loading="lazy"></a><figcaption>城壁のすき間から、人狼をのぞかせたところ</figcaption></figure>
+<p><span class="nb"><kbd>輪郭を自動で合わせる</kbd>:</span> 物を大まかに囲んで<kbd>輪郭を自動で合わせる</kbd>を押すと、囲んだ中から物を見分けて、輪郭に合わせます。椅子の脚の間や、鉄格子のすき間も抜けます。消える所には、紫の色が付きます。</p>
 <ul>
-<li><strong>繰り返す動き</strong>: オンにすると、4コマ目から1コマ目へつながり、くり返し再生できる動きになります（飲む・待機など）。オフにすると始まりから終わりまで1回きりの動きになり、4コマ目が最後のポーズになります（攻撃・倒れるなど）。行動を選ぶと、その行動に合うほうに切り替わります（下の表の＊は1回きりが既定の行動）。変えることもできます</li>
-<li>行動ごとに4コマの動きの流れ（例: 剣で攻撃 = 構え → 振りかぶる → 振り抜く → 振り終わり）をAIに伝えています</li>
-<li>行動は画面の左向きで描きます。元絵が右向きのときは、オプションの「<strong>反対向きに反転元画像を使う</strong>」（自動／元画像は左向き／元画像は右向き／使わない）で、元絵を左右反転して渡し向きを揃えます（設定画を使うときは出ません）</li>
-<li>「コマごとの調整」の「<strong>左右反転</strong>」でそのコマだけ、「<strong>すべて左右反転</strong>」で全コマを反転できます（右向き版を作るとき。AIは使いません）</li>
+<li>物より少し大きめに囲んでください。囲みの外は残りません</li>
+<li>欠けた所は<kbd>囲む</kbd>で囲むと元の絵のまま戻り、余った所は<kbd>除く</kbd>で消せます。<kbd>囲んだ形に戻す</kbd>で、合わせる前に戻ります</li>
+<li>物がいくつかあるときは、別々に囲みます。1つずつ合わせるので、1個に10〜30秒ほどかかります</li>
+<li>囲みに人や別の物が入っていると、それも残ることがあります。囲むときに避けるか、<kbd>除く</kbd>で消します</li>
+<li><strong class="term">向いている物</strong>: 机・椅子・鉄格子・木の幹など、形のはっきりした物です</li>
+<li><strong class="term">苦手な物</strong>: 草むら・地面・長く続く壁など、境目のはっきりしない物です。形のはっきりした物でも、一部が欠けることがあります。見分けられなかったときは、囲んだ形のまま残ります</li>
+<li>使うファイルと、必要なメモリ（16GB以上のパソコン向け）は、<a href="#うまく切り抜けないときはていねいに切り抜く-">ていねいに切り抜く</a>と同じです。初めてのときは、追加のファイル（約224MB）をダウンロードするか確かめる画面が出ます</li>
+<li>縁の細かい直しは、切り出した物を選んで<kbd>透明化</kbd>でできます</li>
+<li>背景の絵はそのまま残ります。切り出した物を動かすと、元の場所にも同じ物が見えます</li>
+<li>物の前に立たせたいキャラは、左の一覧で<kbd>手前の物</kbd>より上に動かします</li>
 </ul>
-<div class="table"><table><thead><tr><th>カテゴリ</th><th>行動（＊は1回きりが既定）</th></tr></thead><tbody><tr><td>睡眠</td><td>睡眠 / ベッドで寝る / 布団で寝る / 居眠り / 寝袋で寝る / 目を覚ます＊ / あくび＊</td></tr><tr><td>食事</td><td>食事 / 座って食事 / 軽食 / ディナー / おにぎりを食べる / 麺をすする / 骨付き肉にかぶりつく / スープを飲む / 果物をかじる</td></tr><tr><td>飲む</td><td>コップで飲む / グラスで飲む / ビンで飲む / 盃で飲む / ジョッキで飲む / 樽ジョッキで飲む / 樽で飲む / ティーカップで飲む / 水筒で飲む / ポーションを飲む＊ / ストローで飲む</td></tr><tr><td>日常その他</td><td>会話 / 座る＊ / 手を振る / お辞儀＊ / 拍手 / 指さす＊ / 手招き / ジャンプ＊ / 読書 / ほうきで掃く / ストレッチ</td></tr><tr><td>戦闘</td><td>剣で攻撃＊ / 弓で攻撃＊ / 魔法詠唱 / 防御＊ / 被ダメージ＊ / 倒れる＊ / 槍で突く＊ / 斧を振り下ろす＊ / 殴る＊ / 蹴る＊ / 魔法を放つ＊ / 回復魔法 / 戦闘待機 / 力をためる / 回避＊ / 勝利ポーズ＊ / 拳銃を撃つ＊ / ライフルで狙う＊ / 連射する / 二丁拳銃＊ / リロード＊ / 銃を構えて待機 / 光線銃を撃つ＊ / 光の剣で斬る＊ / エネルギー砲を撃つ＊ / バリアを張る＊ / ジェットパックで浮く / サイバー端末を操作</td></tr><tr><td>育成</td><td>肉体トレーニング / 知的学習 / 美容トレーニング / 瞑想 / 素振り / 腕立て伏せ / ダンスの練習 / 歌の練習 / 楽器の練習 / 料理の練習</td></tr><tr><td>感情</td><td>笑う / 泣く / 喜ぶ / 悲しむ / 怒る / 驚く＊ / 照れる / 考え込む / うなずく / 首を横に振る / 困る / ほっとする＊ / 落ち込む / 得意げ / おびえる</td></tr></tbody></table></div>
-<h3 id="47-自由行動スプライト">4.7 自由行動スプライト</h3>
-<p>行動を文章で指定して動きを作ります。</p>
+<h4 id="服などの色だけを替える-">服などの色だけを替える <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>着物だけを赤にする、袴だけを紺にするなど、選んだ色の所だけを、陰影と線を残して別の色にします。元の絵は変わりません。</p>
 <ol>
-<li>設定画を使うか、「元絵」を入れる</li>
-<li>「行動の説明」を入力（例: 剣を振り下ろす攻撃モーション）</li>
-<li>「コマ数」（1〜32）と「WAVE数」（1〜10。続く動作を何枚のシートに分けるか）を入れる</li>
-<li>「自由行動スプライトを生成」を押す</li>
+<li>絵を選び、左の欄の<kbd>色替え</kbd>を開いて<kbd>替えたい色を絵から選ぶ</kbd>を押す</li>
+<li>完成図の上で、替えたい所をクリックする（虫めがねで大きく見えます）</li>
+<li>並んだ色から選ぶか、「色合い・鮮やかさ・明るさ」のつまみか色番号で、新しい色を決める</li>
 </ol>
+<figure><a href="images/18o_compose_recolor.png" target="_blank" rel="noopener"><img src="images/18o_compose_recolor.png" alt="剣士の着物だけを、青緑から紺に替えたところ" loading="lazy"></a><figcaption>剣士の着物だけを、青緑から紺に替えたところ</figcaption></figure>
 <ul>
-<li>コマは正方形のマスに並びます（4コマまでは2列、それより多いと4列）</li>
-<li>WAVE ごとに「コマごとの調整」でやり直せます</li>
-<li>向きの揃え方（反対向きに反転元画像を使う）と、コマの「左右反転」「すべて左右反転」は定型行動と同じです</li>
+<li><span class="nb"><kbd>範囲</kbd>:</span> 替わらない所が残るときは上げ、ほかの所まで替わるときは下げます</li>
+<li><span class="nb"><kbd>つながった所だけ</kbd>:</span> オンなら、クリックした所からつながった部分だけを替えます。離れた袖や、設定画の背面なども替えたいときはオフにします。オフでは、瞳・口・肌の線など、色の近い所も替わることがあります</li>
+<li>1枚の絵に6色まで重ねられます。行を押すと設定を開き、ごみ箱で取り除けます。<kbd>すべて外す</kbd>で元の色に戻ります</li>
+<li>色で見分けるので、色の近い物が隣り合っていると、いっしょに替わることがあります。特に黒・白・灰は、線や髪、武器などと見分けにくくなります</li>
+<li>キャラだけを保存するときは、<kbd>背景を除いて保存（透過）</kbd>を使います（背景を入れていなければ<span class="nb"><kbd>保存（背景は透明）</kbd>）</span></li>
 </ul>
-<figure><a href="images/14_custom.png" target="_blank" rel="noopener"><img src="images/14_custom.png" alt="自由行動（ほうきにまたがって空を飛ぶ・4コマ）" loading="lazy"></a><figcaption>自由行動（ほうきにまたがって空を飛ぶ・4コマ）</figcaption></figure>
-<h3 id="48-イベント画像生成">4.8 イベント画像生成</h3>
-<p>ゲームのイベントCG（スチル）を作ります。キャラクターのポーズをマネキンで指定し、画角・寄り・表情・背景を選びます。</p>
-<figure><a href="images/15_illustration.png" target="_blank" rel="noopener"><img src="images/15_illustration.png" alt="イベント画像（横長 16:9・膝上・ポーズ見本「剣を構える」・場面の背景）" loading="lazy"></a><figcaption>イベント画像（横長 16:9・膝上・ポーズ見本「剣を構える」・場面の背景）</figcaption></figure>
+<p><kbd>差し替え</kbd>で別の絵に替えても、色替えは残ります。要らなければ<kbd>すべて外す</kbd>を押してください。</p>
+<h4 id="背景の色と光になじませる-">背景の色と光になじませる <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>絵を選んで<kbd>なじませる</kbd>を押すと、背景の色と明るさに合わせ、明るいほうから光を当てます。元の絵は変わりません。</p>
+<figure><a href="images/18h_compose_tone.png" target="_blank" rel="noopener"><img src="images/18h_compose_tone.png" alt="夕焼けになじませたところ" loading="lazy"></a><figcaption>夕焼けになじませたところ</figcaption></figure>
+<p>左の欄の<kbd>色と光</kbd>で、強さを直せます。</p>
 <ul>
-<li><strong>画角</strong>: 「ポーズに合わせる」（縦長 4:5 / 横長 5:4。マネキンを使わなければ正方形）／<strong>横長 16:9</strong>（ノベル・ADV向け）／<strong>横長 4:3</strong>（ツクールMV/MZ の画面 816×624 に近い）</li>
-<li><strong>寄り</strong>: <strong>全身</strong>／<strong>膝上</strong>／<strong>バストアップ</strong>。マネキンを使うときは、マネキンもその寄りで下端を切って渡すので、プレビューのとおりの構図になります（上下反転したポーズでは全身になります）</li>
-<li><strong>参考画像</strong>: 元絵、または設定画。設定画があるときは「衣装のみ参考にする」で、設定画のキャラクターに元絵の衣装を着せることもできます（衣装違いの素材一式の作り方は <a href="#33-衣装違いの素材を作る">3.3</a>）</li>
-<li><strong>体の向き</strong>: 指定すると、元絵の向きより優先します</li>
-<li><strong>ポーズ見本（マネキン）</strong>: プリセットから選ぶか、「ポーズを作る（マネキンを動かす）」で自分で作れます。作ったポーズは保存して再利用できます<ul>
-<li>ポーズエディタの「体全体を回す」は、ボタン（15° / 45° / 90° ずつ）でもスライダー（前へ倒す・左へ倒す・左へ回る）でも回せます。スライダーは、つかんだときの姿勢から動かした角度だけ回り、離すと0に戻ります</li>
-<li>マネキンのすぐ下の「全体を表示」「左右を入れ替え」「直立に戻す」「最初に戻す」で、表示や姿勢を元に戻せます</li>
-</ul></li>
+<li><span class="nb"><kbd>なじませる</kbd>:</span> 背景の色と明るさに寄せる強さです</li>
+<li><kbd>明るさ</kbd>・<kbd>色温度</kbd>・<span class="nb"><kbd>鮮やかさ</kbd>:</span> 0 が元のままです。色温度は、上げると暖かい色、下げると冷たい色になります</li>
+<li><kbd>光</kbd>・<span class="nb"><kbd>光の向き</kbd>:</span> 光の側が明るくなり、輪郭に光の縁が付きます（黒い髪や服では控えめになります）。向きは背景の明るい所から決めますが、合わないときは丸を動かして直します</li>
+<li><span class="nb"><kbd>元の色に戻す</kbd>:</span> すべての補正をやめます</li>
 </ul>
-<figure><a href="images/16_pose_editor.png" target="_blank" rel="noopener"><img src="images/16_pose_editor.png" alt="ポーズエディタ（マネキンを動かしてポーズを作る）" loading="lazy"></a><figcaption>ポーズエディタ（マネキンを動かしてポーズを作る）</figcaption></figure>
+<p>影を付けていれば、影の向きと色もいっしょに合わせます。</p>
+<p>背景を替えたときは、もう一度<kbd>なじませる</kbd>を押すと、新しい背景に合わせ直します。顔や服に描かれた影の向きは変わりません。</p>
+<h4 id="体の形の影を落とす-">体の形の影を落とす <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>キャラや物を選び、左の欄の<kbd>影</kbd>で<kbd>体の形</kbd>を選ぶと、その形を地面に倒した影が付きます。</p>
+<figure><a href="images/18j_compose_shadow.png" target="_blank" rel="noopener"><img src="images/18j_compose_shadow.png" alt="体の形の影を付けたところ" loading="lazy"></a><figcaption>体の形の影を付けたところ</figcaption></figure>
 <ul>
-<li><strong>ポーズの説明・表情・追加プロンプト</strong>: 選択肢から選ぶか自由に入力します</li>
-<li><strong>背景</strong>: 「単色背景」か「シチュエーション（場面）を描写」を選びます</li>
-<li><strong>解像度</strong>: 標準 / 2K / 4K</li>
-<li>生成後、「このプロンプトを保存（画像と一緒に）」で、設定を「保存したプロンプト」から呼び出せます</li>
-<li>「画風見本」を指定していれば、「画風を合わせ直す」で結果を見本の画風に描き直せます</li>
+<li><strong class="term">向きと長さ</strong>: 完成図の黄色い丸をドラッグします。手前にも奥にも倒せます</li>
+<li><kbd>濃さ</kbd>・<span class="nb"><kbd>ぼかし</kbd>:</span> 左の欄のつまみで変えます。足元ははっきり、先へ行くほど薄くぼけます</li>
+<li><strong class="term">背景の光に合わせる</strong>: <kbd>なじませる</kbd>を押すと、光と反対の手前へ落ち、色も背景に合います。光が手前から来る絵では、丸を動かして奥へ倒してください</li>
+<li><kbd>足元だけ</kbd>は、足元に置く楕円の影です。宙に浮いた絵や、腰から上だけの絵では<kbd>なし</kbd>にします</li>
+<li>影は平らな地面に落ちるものとして描きます。壁や机に当たっても折れず、ほかのキャラの上にも掛かりません（奥にある絵の上には重なります）</li>
+<li>背景から切り出した物を元の位置のまま使うときは、影を付けないでください。背景に描かれた影と二重になります</li>
 </ul>
-<h3 id="49-分割透明化aiなし">4.9 分割・透明化（AIなし）</h3>
-<p>スプライトシートをコマに分け、背景を透明にします。</p>
+<h4 id="ピントを合わせて手前と奥をぼかす-">ピントを合わせて、手前と奥をぼかす <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>左の欄の<kbd>奥行きのぼけ</kbd>をオンにすると、ピントを合わせた絵はくっきり残り、距離が離れた絵ほどぼけます。カメラで撮ったような奥行きが出て、見せたいキャラが目立ちます。元の絵は変わりません。</p>
+<figure><a href="images/18m_compose_focus.png" target="_blank" rel="noopener"><img src="images/18m_compose_focus.png" alt="剣士と足元の石畳にピントを合わせ、手前の人狼と奥の街をぼかしたところ" loading="lazy"></a><figcaption>剣士と足元の石畳にピントを合わせ、手前の人狼と奥の街をぼかしたところ</figcaption></figure>
+<ul>
+<li><span class="nb"><kbd>ピント</kbd>:</span> 名前の左にある的の印を押すと、その絵にピントが合います。背景にも合わせられます。はじめは、いちばん手前の絵に合います</li>
+<li><span class="nb"><kbd>距離</kbd>:</span> 左が手前、右が奥です。はじめは重なりの順で決まります。<strong class="em">横に並んだキャラは、同じ距離にそろえてください</strong>（そろえないと、片方がぼけます）</li>
+<li><kbd>奥のぼかし</kbd>・<span class="nb"><kbd>手前のぼかし</kbd>:</span> 奥と手前の強さを別々に決めます。0 にすると、ぼかしません。奥を弱め、手前を強めにすると、見せたいキャラが切り抜きのように浮かず、場面になじみます</li>
+<li><kbd>足元の地面はぼかさない</kbd>（はじめはオン）: 背景のうち、ピントを合わせた絵の足元の高さをくっきり残し、上（奥）へ行くほどぼかします。空や壁だけの背景では、切ると全体を同じ強さでぼかせます</li>
+<li>まだ浮いて見えるときは、<kbd>なじませる</kbd>で背景の色に合わせ、<kbd>影</kbd>を付けてください</li>
+<li><span class="nb"><kbd>手前を暗く</kbd>:</span> ピントより手前の絵を暗くします。敵の背中越しに主人公を見せるような場面に向きます</li>
+<li>影も、絵といっしょにぼけます。ただし<kbd>足元だけ</kbd>の影は変わりません</li>
+<li>距離を変えても、重なりの順は変わりません。順番は、一覧の矢印のボタンで入れ替えます</li>
+<li><kbd>背景だけ保存</kbd>で保存する背景は、ぼかしません</li>
+</ul>
+<h4 id="高画質で拡大する-">高画質で拡大する <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>道具の<kbd>拡大</kbd>で、絵を2倍か4倍にします。ふつうに引き伸ばすより、線がくっきりします。</p>
+<figure><a href="images/18k_compose_upscale.png" target="_blank" rel="noopener"><img src="images/18k_compose_upscale.png" alt="倍率を選ぶところ" loading="lazy"></a><figcaption>倍率を選ぶところ</figcaption></figure>
+<ul>
+<li><strong class="term">上に置いた絵</strong>: 絵の細かさだけが増え、置いた大きさと位置は変わりません。大きく引き伸ばしてぼやけた絵に使います</li>
+<li><span class="nb"><kbd>背景</kbd>:</span> できあがりの大きさも同じ倍率になり、置いた絵も同じ見え方で大きくなります。置いた絵もくっきりさせるには、その絵も選んで<kbd>拡大</kbd>を押します。拡大した背景は<kbd>背景だけ保存</kbd>で保存できます</li>
+<li>1Kの絵で10秒ほど、2Kの絵で50秒ほどかかります（透明な絵は、輪郭も処理するのでもう少しかかります）。<kbd>中止</kbd>を押せば、何も変えずに戻ります</li>
+<li>できあがりの長辺は8192までです。大きな絵では、選べない倍率があります</li>
+<li><strong class="term">向いている絵</strong>: アニメ塗りの絵です。ドット絵には<kbd>ぼかさずに拡大する</kbd>を使ってください</li>
+<li>描かれていない細部は戻りません。小さくつぶれた顔や模様は、つぶれた形のままくっきりすることがあります。瞳の描き方などが少し変わることもあります</li>
+<li>単色の背景を抜いて置いた絵は、抜いた後の絵を拡大します。抜き方を変えるときは、拡大する前に変えてください。気に入らなければ<kbd>元に戻す</kbd>（Ctrl+Z）で戻せます</li>
+</ul>
+<h4 id="透明化手直し-">透明化・手直し <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>絵を選んで<kbd>透明化</kbd>を押すと、その絵だけを透明化し直せます。絵は描き直されません。</p>
+<figure><a href="images/18d_compose_cutout.png" target="_blank" rel="noopener"><img src="images/18d_compose_cutout.png" alt="透明化・手直し" loading="lazy"></a><figcaption>透明化・手直し</figcaption></figure>
+<ul>
+<li><span class="nb"><kbd>この設定で抜く</kbd>:</span> 左で選んだ色を、まとめて透明にします。1色の背景に向いています。許容範囲などの意味は <a href="#42-コマ分け書き出し-">4.2</a> と同じです</li>
+<li><kbd>抜く</kbd>・<span class="nb"><kbd>戻す</kbd>:</span> 残った背景や欠けた所をクリックして直します。使い方は <a href="#42-コマ分け書き出し-">4.2 の手直し</a> と同じです。色で抜き直しても、手直しした所は残ります</li>
+<li><span class="nb"><kbd>適用</kbd>:</span> 位置と大きさを保ったまま、置いた絵に反映します。もう一度開くと続きから直せます。<kbd>透明化した絵を使う</kbd>をオフにすると、透明化する前の絵に戻ります</li>
+<li><strong class="term">背景に置いた絵から切り出すとき</strong>: 背景の道具の<kbd>透明化</kbd>を押します。抜いた絵が同じ位置に置かれ、元の背景は外れます。隠れていた背景は描き足されないので、背景も残したいときは、下の<kbd>AIで分ける</kbd>を使います</li>
+</ul>
+<h4 id="背景の描かれた絵からキャラを切り抜く-">背景の描かれた絵から、キャラを切り抜く <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p><kbd>キャラを切り抜く</kbd>を押すと、背景の描かれた絵からキャラだけを切り抜きます。</p>
+<figure><a href="images/18i_compose_matte.png" target="_blank" rel="noopener"><img src="images/18i_compose_matte.png" alt="背景の絵からキャラを切り抜いて、別の背景に置いたところ" loading="lazy"></a><figcaption>背景の絵からキャラを切り抜いて、別の背景に置いたところ</figcaption></figure>
+<ul>
+<li><strong class="term">上に置いた絵</strong>: 絵を選んで<kbd>キャラを切り抜く</kbd>を押します。位置と大きさはそのままです</li>
+<li><strong class="term">背景に置いた絵</strong>: 背景の道具の<kbd>キャラを切り抜く</kbd>を押します。キャラが同じ位置に置かれ、元の背景は外れます。新しい背景は、背景の欄から入れます</li>
+<li>数秒かかります（大きな絵ほど長くかかります。4Kで10秒前後が目安です）。空いているメモリが約1.3GB必要です</li>
+<li>元の絵の線や色はそのままで、描き直しません。残った背景や欠けた所は<kbd>透明化</kbd>の<kbd>抜く</kbd><kbd>戻す</kbd>で直せます</li>
+<li><strong class="term">向いている絵</strong>: アニメ塗りの人物です。厚塗りの絵や、ドラゴンなど人以外の絵では、大きく欠けたり「キャラを見つけられませんでした」と出たりします。そのときは、下の<kbd>ていねいに切り抜く</kbd>を使います</li>
+<li><strong class="term">苦手な絵</strong>: ばらけた長い髪の間に背景が残る、暗い背景の黒い服や靴が欠ける、腕と体のすき間が半透明になる、キャラに重なったロゴが残る、座っている椅子などがいっしょに残る、手に持った物が消える、といったことがあります。まれに背景がほとんど残ることもあります。大きく崩れたときは、<kbd>元に戻す</kbd>（Ctrl+Z）で切り抜く前に戻せます</li>
+</ul>
+<h4 id="うまく切り抜けないときはていねいに切り抜く-">うまく切り抜けないときは「ていねいに切り抜く」 <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p><kbd>キャラを切り抜く</kbd>の右の▼から<kbd>ていねいに切り抜く</kbd>を選ぶと、時間をかけて切り抜きます。<strong class="em">厚塗りの絵や、ドラゴンなど人以外の絵</strong>は、こちらが向いています。ほかにも、手に持った物や椅子のひじ掛けが消えた、背景がほとんど残った、髪の間に背景が残った、といった絵で試してください。</p>
+<ul>
+<li>初めて使うときに、追加のファイル（約224MB）を配布元の Hugging Face（huggingface.co）からダウンロードします。始める前に確かめる画面が出ます。途中で止まっても、次は続きから始まります</li>
+<li>1枚に10〜30秒ほどかかります。<kbd>中止</kbd>を押せば、すぐ編集に戻れます</li>
+<li><strong class="em">メモリが16GB以上のパソコン向けです。</strong> 切り抜く間に約6.5GB使うので、足りないときは理由を出して始めません。ほかのアプリを閉じてから試してください</li>
+<li>いつもよくなるとは限りません。気に入らなければ<kbd>元に戻す</kbd>で戻せます</li>
+<li>すでに切り抜いた絵も、元の絵から切り抜き直します（手直しした所は消えます）</li>
+<li>追加のファイルは、同じ▼のメニューの<kbd>ていねいに切り抜くためのファイルを削除</kbd>で消せます。消すと<kbd>輪郭を自動で合わせる</kbd>も、次に使うときにダウンロードし直しになります。アプリを消すときは、先に削除してください</li>
+</ul>
+<h4 id="背景も描き足してaiで分ける">背景も描き足して、AIで分ける</h4>
+<p>キャラの後ろの背景も使いたいときの機能です。画像生成モデルが gemini-nano-banana-3 のときに使えます。1回につき、画像2枚分の料金がかかります。</p>
+<ul>
+<li><strong class="term">背景に置いた絵</strong>: 背景の道具の<kbd>AIで分ける</kbd>を押します。キャラが動かせる画像になり、キャラの後ろの背景は描き足されます。背景だけを替えることも、別のキャラを足すこともできます</li>
+<li><strong class="term">上に置いた絵</strong>: 絵を選んで<kbd>AIで分ける</kbd>を押します。キャラだけが残り、描き足した背景はすぐ奥に隠して残ります。その背景を使うときは、一覧で選んで<kbd>背景にする</kbd>を押します</li>
+<li>AIが描き直すので、細部が少し変わることがあります。気に入らなければ<kbd>元に戻す</kbd>で切り出す前に戻せます（もう一度切り出すには、また料金がかかります）</li>
+<li>イベント画像の<kbd>背景とキャラに分ける</kbd>（<a href="#52-オプション">5.2</a>）の結果からは<kbd>イラスト合成で開く</kbd>で、スプライトシートのコマ分けからは<kbd>背景の描かれた絵からキャラを切り抜く</kbd>で、この画面に進めます</li>
+</ul>
+<h4 id="編集内容を保存して後から続きをする-">編集内容を保存して、後から続きをする <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p><kbd>編集内容を保存</kbd>（Ctrl+S）を押して名前を付けると、並べた画像・位置・大きさ・重なりの順がまとめて残ります。<kbd>開く</kbd>で一覧から選ぶと、続きから直せます。</p>
+<figure><a href="images/18c_compose_library.png" target="_blank" rel="noopener"><img src="images/18c_compose_library.png" alt="保存した編集内容の一覧" loading="lazy"></a><figcaption>保存した編集内容の一覧</figcaption></figure>
+<ul>
+<li>2回目からは、同じ名前に上書きします。別に残すときは、右の<kbd>⋮</kbd>から<kbd>別名で保存</kbd>を選びます</li>
+<li>使った画像の写しも一緒に保存するので、元の画像ファイルを動かしたり消したりしても開けます</li>
+<li>名前の変更と削除は、一覧の<kbd>⋮</kbd>からできます。編集内容を消しても、書き出した画像は残ります</li>
+<li>ここで保存するのは編集の続きをするためのデータです。ゲームで使う画像は<kbd>1枚にして保存</kbd>などで書き出してください</li>
+</ul>
+<h3 id="42-コマ分け書き出し-">4.2 コマ分け・書き出し <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h3>
+<p>スプライトシートをコマに分けて背景を透明にし、使いたい形で保存します。はじめに<kbd>書き出し方</kbd>を選びます。途中で切り替えても、分けた結果や手直しは残ります。</p>
+<ul>
+<li><span class="nb"><kbd>コマごと</kbd>:</span> 1コマずつの画像</li>
+<li><span class="nb"><kbd>シート</kbd>:</span> 並びのまま、背景を透明にした1枚</li>
+<li><span class="nb"><kbd>GIF</kbd>:</span> 動かして確かめて、GIF にする</li>
+<li><span class="nb"><kbd>ツクール／ウディタ</kbd>:</span> ゲームでそのまま読み込める、歩行のキャラクター画像（下の「ツクール／ウディタ形式で書き出す」）</li>
+</ul>
 <ol>
-<li>「スプライトシート（必須）」を入れる</li>
-<li>「列数」「行数」を入れ、必要ならグリッド線をドラッグして分割位置を調整する（列数・行数は次に開いたときも残ります）</li>
+<li><kbd>スプライトシート（必須）</kbd>を入れる</li>
+<li><kbd>列数</kbd><kbd>行数</kbd>を入れ、必要ならグリッド線をドラッグして分割位置を調整する（列数・行数は次に開いたときも残ります）</li>
 <li>透明化の設定を選ぶ<ul>
-<li><strong>透明化対象色</strong>: 生成時の背景色（白・マゼンタ・緑など）に合わせます。「画像から拾う」で画像をクリックして選べます</li>
-<li><strong>許容範囲</strong>（0〜80）: 大きいほど背景色に近い色も透明になります（大きすぎるとキャラの薄い色も消えます）。<strong>0</strong> は透明にする色と完全に同じ色だけを抜き、縁のなめらか処理もしません（自分で描いたドット絵など向け）</li>
-<li><strong>周辺のみ透明化</strong>: 画像の端から繋がった背景だけを消し、内側の白は残します</li>
-<li><strong>エッジスムーシング</strong>: キャラの縁に混ざった背景色（白でもマゼンタ・緑でも）を取り除き、縁を半透明にしてなめらかにします。縁の数ドットに残る背景色の照り返しも抑えます</li>
-<li><strong>トリミング</strong>: 透明部分を切り詰めます</li>
+<li><span class="nb"><kbd>透明化対象色</kbd>:</span> 生成時の背景色（白・マゼンタ・緑など）に合わせます。<kbd>画像から拾う</kbd>で画像をクリックして選べます</li>
+<li><kbd>許容範囲</kbd>（0〜80）: 大きいほど背景色に近い色も透明になります（大きすぎるとキャラの薄い色も消えます）。<strong class="em">0</strong> は透明にする色と完全に同じ色だけを抜き、縁のなめらか処理もしません（自分で描いたドット絵など向け）。端からつながっていない内側（腕と体の間など）は、白い服まで抜かないよう、背景とほぼ同じ色だけを抜きます。内側に背景が残ったら、許容範囲を上げるか、コマの手直しの<kbd>抜く</kbd>で消してください</li>
+<li><span class="nb"><kbd>周辺のみ透明化</kbd>:</span> 画像の端から繋がった背景だけを消し、内側の白は残します</li>
+<li><span class="nb"><kbd>エッジスムーシング</kbd>:</span> キャラの縁に混ざった背景色（白でもマゼンタ・緑でも）を取り除き、縁を半透明にしてなめらかにします。縁の数ドットに残る背景色の照り返しも抑えます</li>
+<li><span class="nb"><kbd>トリミング</kbd>:</span> 透明部分を切り詰めます</li>
 </ul></li>
-<li>「分割実行」を押す。コマごと・まとめての保存、左右反転したコピーの保存ができます</li>
+<li><kbd>分割実行</kbd>を押す。<kbd>コマごと</kbd>では1コマずつか<kbd>全保存</kbd>でまとめて（左右反転したコピーも）、<kbd>シート</kbd>では<kbd>シートを保存</kbd>で、<kbd>GIF</kbd>では<kbd>動きを再生して GIF を保存</kbd>で保存します。生成したシートの、絵のない最後のマスは、はじめから<kbd>保存</kbd>のチェックが外れています</li>
+<li>結果の上の<kbd>保存先</kbd>で、コマが入るフォルダを確かめる。<kbd>キャラ名</kbd>を入れると、そのキャラのフォルダに変わります（開いたシートがキャラのフォルダにあるときは、同じキャラのフォルダに決まり、キャラ名の欄は出ません）。保存した後のお知らせの<kbd>フォルダを開く</kbd>で、入れたフォルダを開けます</li>
 </ol>
-<figure><a href="images/17_split.png" target="_blank" rel="noopener"><img src="images/17_split.png" alt="分割・透明化（2×2 のシートを分けた結果）" loading="lazy"></a><figcaption>分割・透明化（2×2 のシートを分けた結果）</figcaption></figure>
-<h4 id="手直し抜く戻す">手直し（抜く・戻す）</h4>
+<figure><a href="images/17_split.png" target="_blank" rel="noopener"><img src="images/17_split.png" alt="コマ分け・書き出し（2×2 のシートを分けた結果）" loading="lazy"></a><figcaption>コマ分け・書き出し（2×2 のシートを分けた結果）</figcaption></figure>
+<h4 id="手直し抜く戻す-">手直し（抜く・戻す） <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
 <p>自動の透明化で残った背景（腕と体の間の隙間など）や、背景といっしょに消えたキャラの白い部分（白い服や鎧など）は、コマをクリックするか、コマの右の杖のボタン（残った背景を抜く・欠けた所を戻す）で開く拡大画面で直せます。</p>
 <ol>
-<li>上のボタンで「<strong>抜く</strong>」（透明にする）か「<strong>戻す</strong>」（元の色に戻す）を選ぶ（「見る」はドラッグで画面を動かすだけ）</li>
-<li><strong>範囲</strong>を選ぶ<ul>
-<li><strong>つながり</strong>: タップした色につながった範囲</li>
-<li><strong>同じ色を全部</strong>: タップした色と同じ色を、離れた所も含めて画像全体から</li>
-<li><strong>1ドット</strong>: タップ・なぞった画素だけ（周りや縁には手を付けません。なぞった分は1回の手直しとして取り消せます）</li>
+<li>上のボタンで<kbd>抜く</kbd>（透明にする）か<kbd>戻す</kbd>（元の色に戻す）を選ぶ<span class="nb">（<kbd>見る</kbd></span>はドラッグで画面を動かすだけ）</li>
+<li><kbd>範囲</kbd>を選ぶ<ul>
+<li><span class="nb"><kbd>つながり</kbd>:</span> タップした色につながった範囲</li>
+<li><span class="nb"><kbd>同じ色を全部</kbd>:</span> タップした色と同じ色を、離れた所も含めて画像全体から</li>
+<li><span class="nb"><kbd>1ドット</kbd>:</span> タップ・なぞった画素だけ（周りや縁には手を付けません。なぞった分は1回の手直しとして取り消せます）</li>
 </ul></li>
-<li>必要なら<strong>許容範囲</strong>（タップした色からどれだけ違う色まで含めるか。0 は完全に同じ色だけ）を変えて、直したい所をタップする</li>
+<li>必要なら<kbd>許容範囲</kbd>（タップした色からどれだけ違う色まで含めるか。0 は完全に同じ色だけ）を変えて、直したい所をタップする</li>
 </ol>
 <ul>
 <li>縁の混ざった色をタップしても、透明化対象色に近ければ自動の透明化と同じ基準で範囲を決めるので、隣の明るい服や輪郭線の向こうのハイライトまでは抜けません</li>
-<li>マウスを載せている画素に枠が出ます。ホイールで拡大できます</li>
-<li><strong>確認用の背景</strong>（市松・マゼンタ・緑・青・黒・白）を選べます。鮮やかな色の上に置くと、抜き残しや半透明の縁、欠けた所が見つけやすくなります</li>
-<li>手直しをしたコマには「手直し N」と表示されます。手直しは、同じ枚数で分割し直しても残ります</li>
+<li>開いたときは画像の全体が見えます。ホイールで拡大・縮小でき、右上の<kbd>全体を表示</kbd>で元に戻ります。マウスを載せている画素には枠が出ます</li>
+<li><kbd>確認用の背景</kbd>（市松・マゼンタ・緑・青・黒・白）を選べます。鮮やかな色の上に置くと、抜き残しや半透明の縁、欠けた所が見つけやすくなります</li>
+<li>手直しをしたコマには「手直し N」と表示されます。手直しは、列数・行数と分割線を変えずに分割し直したときは残ります。どれかを変えて分割し直すと消えます</li>
 </ul>
-<figure><a href="images/17b_spot_edit.png" target="_blank" rel="noopener"><img src="images/17b_spot_edit.png" alt="手直しの画面（確認用の背景をマゼンタにした状態）。白い鎧の一部が背景といっしょに抜けて、マゼンタが見えています。このような所は「戻す」でタップすると元の色に戻ります" loading="lazy"></a><figcaption>手直しの画面（確認用の背景をマゼンタにした状態）。白い鎧の一部が背景といっしょに抜けて、マゼンタが見えています。このような所は「戻す」でタップすると元の色に戻ります</figcaption></figure>
-<h3 id="410-ツクール形式に変換aiなし">4.10 ツクール形式に変換（AIなし）</h3>
-<p>保存済みの歩行シートを、ツクールMV/MZ・VX Ace の1キャラ用キャラクター画像（横3コマ × 縦4方向）に変換します。</p>
+<figure><a href="images/17b_spot_edit.png" target="_blank" rel="noopener"><img src="images/17b_spot_edit.png" alt="手直しの画面（確認用の背景をマゼンタにした状態）。抜き残した白い背景や、いっしょに抜けて欠けた所が見つけやすくなります" loading="lazy"></a><figcaption>手直しの画面（確認用の背景をマゼンタにした状態）。抜き残した白い背景や、いっしょに抜けて欠けた所が見つけやすくなります</figcaption></figure>
+<h4 id="動きを再生-">動きを再生 <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>書き出し方の<kbd>GIF</kbd>を選んで分割した後に、<kbd>動きを再生して GIF を保存</kbd>を押すと、分けたコマを動かして確かめられます。手持ちのスプライトシートでも、ほかのツールで作ったシートでも使えます。</p>
 <ol>
-<li>「歩行シート（4行）」を入れる。シートは上から <strong>正面（下向き）・左向き・右向き・背面（上向き）</strong> の順に並んでいる必要があります（歩行スプライトを「正面・左右・背面」で作ったシートはこの並びです）</li>
-<li>1行のコマ数は画像から自動で判定されます。シートの上に分け方の赤い線が出るので、<strong>1マスに1体ずつ入っているか</strong>確認してください（判定できないときだけ、コマ数を選ぶ欄が出ます）</li>
-<li>「ツクール形式で書き出し」を押し、1コマの大きさを選んで保存する（<a href="#45-歩行スプライト">4.5</a> と同じ画面です）</li>
+<li>動かし方を選ぶ（行と列が、どちらも2つ以上のとき）<ul>
+<li><span class="nb"><kbd>1行ずつ別の動き</kbd>:</span> 行ごとに並べて、同時に再生します。歩行のように、行ごとに向きが違うシートに使います。2〜8行のシートでは、はじめはこちらです</li>
+<li><span class="nb"><kbd>全部で1つの動き</kbd>:</span> 左上から順に、全部のコマを続けて再生します</li>
+</ul></li>
+<li>速さ・使うコマ・順番を決める（使い方は <a href="#58-動きの再生と-gif-保存">5.8</a> と同じ）</li>
+<li>保存する<ul>
+<li><span class="nb"><kbd>この並びでシートを保存</kbd>:</span> 使うコマだけを今の順番で並べた、1枚の PNG を保存します。元の画像は変わりません</li>
+<li><span class="nb"><kbd>GIFで保存</kbd>:</span> 今の速さと順番で繰り返す GIF を保存します。<kbd>1行ずつ別の動き</kbd>では、行ごとに1つずつ保存します</li>
+</ul></li>
 </ol>
-<figure><a href="images/18_rpgmaker_convert.png" target="_blank" rel="noopener"><img src="images/18_rpgmaker_convert.png" alt="ツクール形式に変換（シートの上の赤い線が分け方）" loading="lazy"></a><figcaption>ツクール形式に変換（シートの上の赤い線が分け方）</figcaption></figure>
 <ul>
-<li>背景色は画像の端から塗りつぶして透明にします。キャラクターに囲まれた背景（髪の輪の中など）も、背景とほぼ同じ色なら透明になります</li>
-<li>保存時のファイル名は、読み込んだシートのファイル名の先頭に <code>$</code> を付けたものになります</li>
+<li><kbd>抜く</kbd><kbd>戻す</kbd>の手直しは、再生にも保存にも反映します。<kbd>トリミング</kbd>は使いません（コマごとに切り詰めると、絵の場所がずれて動きが跳ねるためです）</li>
+<li>何も描かれていないコマが最後に続くときは、はじめから<kbd>使わない</kbd>になっています。押せば使えます</li>
+<li>動かし方を切り替えると、使うコマと順番は、はじめに戻ります</li>
+<li>コマが大きいときは、再生と GIF に縮めた絵を使います。シートとコマの保存は、元の大きさのままです</li>
+<li><kbd>背景を透過する</kbd>は、<kbd>背景を透明化</kbd>をオンにして分割したときに選べます</li>
+<li>再生できるのは、2コマから256コマまでです</li>
+<li>保存先は、コマの保存と同じ決め方です。<code>動き_元のファイル名_日時_1行目_透過.gif</code>、<code>シート_元のファイル名_日時_透過.png</code> のような名前になります</li>
+</ul>
+<h4 id="ツクールウディタ形式で書き出す-">ツクール／ウディタ形式で書き出す <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>保存済みの歩行シートを、ツクール MV/MZ・VX Ace や、ウディタ（WOLF RPGエディター）の1キャラ用の画像（横3コマ × 縦4方向）にします。</p>
+<ol>
+<li>歩行シートを入れ、書き出し方で<kbd>ツクール／ウディタ</kbd>を選ぶ。シートは上から 正面（下向き）・左向き・右向き・背面（上向き）の4行が必要です（歩行スプライトを<kbd>正面・左右・背面</kbd>で作ったシートはこの並びです）</li>
+<li>1行のコマ数は画像から自動で判定されます。シートの上に分け方の赤い線が出るので、<strong class="em">1マスに1体ずつ入っているか</strong>確認する</li>
+<li><kbd>背景色</kbd>で、透明にする色を選ぶ</li>
+<li><kbd>ツクール／ウディタ形式で書き出し</kbd>を押し、書き出し先と1コマの大きさを選んで保存する</li>
+</ol>
+<figure><a href="images/18_rpgmaker_convert.png" target="_blank" rel="noopener"><img src="images/18_rpgmaker_convert.png" alt="ツクール／ウディタ形式で書き出す（シートの上の赤い線が分け方）" loading="lazy"></a><figcaption>ツクール／ウディタ形式で書き出す（シートの上の赤い線が分け方）</figcaption></figure>
+<ul>
+<li>先に4行×3〜4列に分割して手直ししておくと、手直ししたコマで書き出します</li>
+<li>ツクール用のファイル名には、先頭に <code>$</code> が付きます。<strong class="em">先頭の <code>$</code> は消さないでください</strong>（1キャラ用の画像として読み込まれます）</li>
+<li>ウディタ用のファイル名には <code>$</code> を付けません。名前の最後を <code>T</code>・<code>TX</code>・<code>$</code> にすると、ウディタが別の並びの画像とみなすので、変えるときは避けてください</li>
+</ul>
+<h3 id="43-ドット化-">4.3 ドット化 <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h3>
+<p>手持ちの絵や生成した絵を、ドットの大きさと色数のそろったドット絵にします。設定を変えると、すぐに作り直して見せます。</p>
+<ol>
+<li><kbd>元の画像（必須）</kbd>を入れる（生成結果からは、<kbd>この画像で次のステップへ</kbd>→<span class="nb"><kbd>ドット化</kbd>）</span></li>
+<li>歩行シートのようにコマを並べた画像なら、<kbd>列</kbd>と<kbd>行</kbd>を合わせる。どのコマも同じ割合で縮め、同じ色を使うので、動かしても大きさや色が変わりません</li>
+<li><kbd>細かさ</kbd><kbd>色数</kbd><kbd>輪郭</kbd>を選ぶ</li>
+<li><kbd>ドット絵を保存</kbd>を押す</li>
+</ol>
+<ul>
+<li><span class="nb"><kbd>細かさ</kbd>:</span> キャラの高さのドット数（32 / 48 / 64 / 96 / 128 / 256 / 512）。等身のある絵柄なら 64〜128、デフォルメなら 32〜64 が目安です。512 はほぼ元の絵のままの細かさです</li>
+<li><span class="nb"><kbd>色数</kbd>:</span> 16 / 32 / 64 / 制限なし。少ない色数でも、肌や目など面積の小さい色が残るようにまとめます</li>
+<li><span class="nb"><kbd>輪郭</kbd>:</span> なし／弱／強 から選びます。<ul>
+<li>弱: キャラの外側に、元の色を暗くした1ドットの輪郭を付けます（柔らかい仕上がり）</li>
+<li>強: 外側の輪郭を黒に近い色にし、元の絵の線（目・髪・服の線など）を消さずに縮めます（ドット絵らしく締まった仕上がり）</li>
+</ul></li>
+<li><span class="nb"><kbd>保存の倍率</kbd>:</span> 等倍（ドット数そのまま。ゲームエンジン用）か、2 / 4 / 8倍（確認・掲載用。ドットの角はぼかしません）</li>
+<li><span class="nb"><kbd>背景を透明にする</kbd>:</span> オンでは、選んだ背景色を抜きます。背景色は、画像の四隅の色から自動で選びます。風景など、背景ごとドット絵にするときはオフにします（このときの細かさは、絵全体の高さです）</li>
+</ul>
+<figure><a href="images/18p_dot_screen.png" target="_blank" rel="noopener"><img src="images/18p_dot_screen.png" alt="歩行シートを、4列×4行の並びのままドット絵にしたところ。透明な部分が分かるよう、緑の上に表示されます" loading="lazy"></a><figcaption>歩行シートを、4列×4行の並びのままドット絵にしたところ。透明な部分が分かるよう、緑の上に表示されます</figcaption></figure>
+<h3 id="44-キャラクター生成">4.4 キャラクター生成</h3>
+<p>文章からキャラクターの画像を作ります。</p>
+<ol>
+<li><kbd>キャラクターの説明</kbd>を入力（例: 青い髪の女性エルフ、魔法使いの衣装、杖を持っている）</li>
+<li><kbd>体の向き</kbd>を選ぶ（正面・斜め前・真横・斜め後ろ・背面の8つ。左右は画面上の左右です）</li>
+<li><kbd>生成</kbd>を押す</li>
+</ol>
+<figure><a href="images/c01_character.png" target="_blank" rel="noopener"><img src="images/c01_character.png" alt="キャラクター生成（左に入力、右に結果）" loading="lazy"></a><figcaption>キャラクター生成（左に入力、右に結果）</figcaption></figure>
+<figure><a href="images/g01_characters.png" target="_blank" rel="noopener"><img src="images/g01_characters.png" alt="文章から作ったキャラクターの例" loading="lazy"></a><figcaption>文章から作ったキャラクターの例</figcaption></figure>
+<ul>
+<li><kbd>体の向き</kbd>のはじめの値は、4方向・歩行の「向き」（<a href="#47-4方向直立画像">4.7</a>）に合わせて決まります。<kbd>正面・左右・背面</kbd>なら<span class="nb"><kbd>正面</kbd>、</span><kbd>斜め4方向</kbd>なら<kbd>斜め前（画面左向き）</kbd>です</li>
+<li>斜め後ろなど、選んだ向きにならないことがあります。そのときは、もう一度生成してください（1回ごとに料金がかかります）</li>
+</ul>
+<h3 id="45-設定画正面背面">4.5 設定画（正面・背面）</h3>
+<p>元絵から、角度のない真正面・真後ろの設定画（左=正面、右=背面の1枚）を作ります。</p>
+<ol>
+<li><kbd>元絵（必須）</kbd>を入れる。背中の作りが分かる画像があれば<kbd>背面参照画像（任意）</kbd>にも入れる</li>
+<li>必要なら<kbd>画風見本</kbd>（<a href="#56-画風見本">5.6</a>）や解像度（標準 / 2K / 4K）を選ぶ</li>
+<li><kbd>設定画を生成</kbd>を押す</li>
+</ol>
+<figure><a href="images/07_design_sheet.png" target="_blank" rel="noopener"><img src="images/07_design_sheet.png" alt="設定画の結果と「正面・背面ごとにやり直す・保存」" loading="lazy"></a><figcaption>設定画の結果と「正面・背面ごとにやり直す・保存」</figcaption></figure>
+<ul>
+<li><kbd>正面・背面ごとにやり直す・保存</kbd>で、片側だけを追加の指示付きで作り直せます（例: リボンを左側に / 背中の編み上げを描く）</li>
+<li>画像を作る回数は1回です。正面と背面の絵が重なっていたときは、自動で1枚ずつ描き直すので、2回増えます</li>
+<li><kbd>この設定画で4方向直立画像へ</kbd><kbd>この設定画で歩行スプライトへ</kbd>で次の画面に進めます</li>
+<li>保存済みの設定画は<kbd>設定画ファイルを読み込む</kbd>で読み込めます</li>
+<li>持ち物の設定画は、入力欄の<kbd>持ち物</kbd>から作ります（<a href="#57-持ち物武器杖鞄など">5.7</a>）</li>
+</ul>
+<h4 id="設定画の切り替え抜刀納刀衣装違いなど">設定画の切り替え（抜刀・納刀・衣装違いなど）</h4>
+<p>設定画を2枚以上作る・読み込むと、この画面の結果の上と、各画面の<kbd>設定画</kbd>欄の下に<kbd>設定画の切り替え</kbd>が出ます。クリックした設定画が、使う設定画になります。</p>
+<figure><a href="images/07c_sheet_switch.png" target="_blank" rel="noopener"><img src="images/07c_sheet_switch.png" alt="刀を納めた設定画と、抜いた設定画を切り替えられるようにしたところ（歩行スプライトの画面）" loading="lazy"></a><figcaption>刀を納めた設定画と、抜いた設定画を切り替えられるようにしたところ（歩行スプライトの画面）</figcaption></figure>
+<ul>
+<li>歩行は刀を納めた設定画、行動は刀を抜いた設定画、のように使い分けられます。鉛筆のボタンで「抜刀」「納刀」などの短い名前を付けておくと見分けやすくなります</li>
+<li>右端のボタンで、使っている設定画を一覧から外せます。保存したファイルは消えません。保存していない設定画を外すときは、確認が出ます</li>
+<li><kbd>設定画</kbd>欄の ✕ は、使うのをやめるだけです。ほかにも設定画があれば一覧に残るので、クリックで選び直せます</li>
+<li>キャラ名も、その設定画で使っていた名前に戻ります。名前を付けたことのない設定画では、今の名前のままです</li>
+<li>一覧はアプリを閉じると消えます。残したい設定画は保存してください。12枚を超えると、ほかのキャラの、ファイルのある古いものから一覧を外します</li>
+</ul>
+<h3 id="46-画風アレンジ">4.6 画風アレンジ</h3>
+<p>元絵か設定画を、別の画風に描き替えます。体の向きも選べます。</p>
+<ol>
+<li><kbd>元絵（必須）</kbd>を入れる（設定画があるときは、元絵の代わりに設定画を使います）</li>
+<li><kbd>画風</kbd>を選ぶ<ul>
+<li><kbd>デフォルメ</kbd>（はじめの値）: 2〜3頭身のかわいい体型にします。<kbd>ドット絵で描く</kbd>をオンにすると、2〜3頭身のドット絵になります</li>
+<li><span class="nb"><kbd>ドット絵</kbd>:</span> 等身はそのままで、レトロゲーム風のドット絵にします</li>
+<li><span class="nb"><kbd>アニメ調</kbd>:</span> 等身はそのままで、はっきりした線と塗りのアニメ調にします</li>
+</ul></li>
+<li><kbd>体の向き</kbd>を選ぶ: 正面／斜め前（画面左向き・画面右向き）／真横（画面左向き・画面右向き）／斜め後ろ（画面左向き・画面右向き）／背面</li>
+<li><kbd>画風をアレンジ</kbd>を押す</li>
+</ol>
+<figure><a href="images/c03_pixel_art.png" target="_blank" rel="noopener"><img src="images/c03_pixel_art.png" alt="画風アレンジの結果" loading="lazy"></a><figcaption>画風アレンジの結果</figcaption></figure>
+<figure><a href="images/g02_styles.png" target="_blank" rel="noopener"><img src="images/g02_styles.png" alt="同じ元絵から作った画風の例" loading="lazy"></a><figcaption>同じ元絵から作った画風の例</figcaption></figure>
+<ul>
+<li>画風は、この画面だけの選択です。右上のスタイル（<a href="#51-スタイル画風">5.1</a>）は変わりません</li>
+<li><kbd>体の向き</kbd>のはじめの値は、4方向・歩行の「向き」（<a href="#47-4方向直立画像">4.7</a>）が<kbd>正面・左右・背面</kbd>なら<span class="nb"><kbd>正面</kbd>、</span><kbd>斜め4方向</kbd>なら<kbd>斜め前（画面左向き）</kbd>です</li>
+<li>手に持っている物は、<kbd>持ち物を残す</kbd>の設定に関係なく、そのまま描くよう頼みます</li>
+<li>背面や真横は、設定画（正面・背面）を使うと、元絵に写っていない側の見た目が安定します</li>
+<li>斜め後ろなど、選んだ向きにならないことがあります。そのときは、もう一度生成してください（1回ごとに料金がかかります）</li>
+<li>画風や向きを変えると、手で直したプロンプトは既定に戻ります</li>
+</ul>
+<h4 id="結果をそのままドット化する-">結果をそのままドット化する <span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span></h4>
+<p>結果がドット絵のとき（画風が<kbd>ドット絵</kbd>か、<kbd>デフォルメ</kbd>の<kbd>ドット絵で描く</kbd>をオンにしたとき）は、結果の下に<kbd>ドット化</kbd>の欄が出ます。AI の描くドット絵はドットの大きさがそろわないので、ここで本物のドット絵に描き直せます。使い方は <a href="#43-ドット化-">4.3</a> と同じです。</p>
+<figure><a href="images/07b_dot_convert.png" target="_blank" rel="noopener"><img src="images/07b_dot_convert.png" alt="結果の下の「ドット化」の欄（64ドット・32色・輪郭 強）" loading="lazy"></a><figcaption>結果の下の「ドット化」の欄（64ドット・32色・輪郭 強）</figcaption></figure>
+<h3 id="47-4方向直立画像">4.7 4方向直立画像</h3>
+<p>4方向の立ち絵を作ります。マネキン（灰色の人形）をキャラクターとして描き直すので、向きが崩れにくくなっています。</p>
+<ol>
+<li>設定画を使うか、<kbd>正面画像</kbd>を入れる。必要なら<kbd>背面参照画像（任意）</kbd>も入れる</li>
+<li>「向き」を選ぶ: <kbd>斜め4方向</kbd>（クォータービュー）／<kbd>正面・左右・背面（ツクール向け）</kbd></li>
+<li><kbd>生成方式</kbd>を選ぶ<ul>
+<li><span class="nb"><kbd>1方向ずつ（4回）</kbd>:</span> 向きごとに作ります。崩れた向きだけやり直せます。<kbd>生成する向き</kbd>で一部の向きだけ作ることもできます</li>
+<li><span class="nb"><kbd>一括（1回）</kbd>:</span> 4方向をまとめて作ります。4方向の色が揃います</li>
+</ul></li>
+<li><kbd>4方向直立画像を生成</kbd>を押す</li>
+</ol>
+<ul>
+<li><kbd>1方向ずつ</kbd>の途中で止まったとき（失敗・キャンセル）は、できた向きが結果に残ります。<kbd>残りの向きを作る</kbd>で、まだの向きだけを作れます</li>
+<li><kbd>向きごとの調整</kbd>で、向きごとに<kbd>やり直す</kbd>（追加の指示付き）、<kbd>反転で代用</kbd>（反対の向きを左右反転して使う。左右対称なキャラ向け）、保存ができます</li>
+<li><kbd>身長と足元をそろえる</kbd>（結果の下。はじめはオフ）: 向きによってキャラの大きさが違うとき、頭から足元までの高さをそろえ、足元を同じ高さに並べます。<span class="local" title="お使いのパソコンの中で処理します（使うたびの料金なし・APIキーなし・画像を送りません）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC内</span><ul>
+<li>元の結果は残るので、外せば戻ります。やり直した向きも、そろえ直します。保存と<kbd>歩行スプライトへ</kbd>には、そろえた画像を使います</li>
+<li>頭より上に出た槍や杖は、身長に数えません。差が2割を超える向きは、大きさを変えずに足元だけをそろえます</li>
+</ul></li>
+<li><kbd>この4方向を基準画像にして歩行スプライトへ</kbd>で、結果を歩行スプライトの基準画像として引き継げます</li>
+<li><kbd>自動チェック</kbd>（オプション。はじめはオフ）: オンにすると、向き・顔の有無をAIで判定します（その分の呼び出しが増えます）。<kbd>1方向ずつ</kbd>では、不合格の向きを最大2回まで自動でやり直します。<kbd>一括</kbd>では印を付けるだけなので、気になる向きを<kbd>やり直す</kbd>で直してください。不合格でも、見て問題がなければ<kbd>目視で合格</kbd>にできます</li>
+</ul>
+<figure><a href="images/08_directional.png" target="_blank" rel="noopener"><img src="images/08_directional.png" alt="4方向直立画像（正面・左右・背面）と「向きごとの調整」" loading="lazy"></a><figcaption>4方向直立画像（正面・左右・背面）と「向きごとの調整」</figcaption></figure>
+<figure><a href="images/08b_directional_align.png" target="_blank" rel="noopener"><img src="images/08b_directional_align.png" alt="「身長と足元をそろえる」をオンにしたところ。小さかった右向きが、ほかの向きと同じ高さになりました" loading="lazy"></a><figcaption>「身長と足元をそろえる」をオンにしたところ。小さかった右向きが、ほかの向きと同じ高さになりました</figcaption></figure>
+<h3 id="48-歩行スプライト">4.8 歩行スプライト</h3>
+<p>4方向 × 4コマの歩行アニメーションを作ります。</p>
+<ol>
+<li>設定画を使うか、<kbd>元絵</kbd>を入れる（設定画を使わないときは、生成する向きの下の<kbd>▼ 向き別の基準画像</kbd>を開いて4方向立ち絵の結果を入れると向きが合いやすくなります）</li>
+<li>「向き」を選ぶ（<a href="#47-4方向直立画像">4.7</a> と共通）</li>
+<li>「動き」を選ぶ: <span class="nb"><kbd>歩き</kbd>／</span><span class="nb"><kbd>小走り</kbd>／</span><span class="nb"><kbd>全力疾走</kbd>／</span><kbd>しとやか歩き</kbd>（背すじを伸ばし、狭い歩幅で歩きます）。切り替えると、今の結果は消えます</li>
+<li><kbd>生成方式</kbd>を選ぶ<ul>
+<li><span class="nb"><kbd>1コマずつ（16回）</kbd>:</span> 1コマごとの完成度が最も高く、崩れたコマだけやり直せます</li>
+<li><span class="nb"><kbd>1方向ずつ（4回）</kbd>:</span> 向きごとに4コマをまとめて作ります。その向きの4コマの色が揃います</li>
+</ul></li>
+<li><kbd>歩行スプライトを生成</kbd>を押す</li>
+</ol>
+<figure><a href="images/09_walking_settings.png" target="_blank" rel="noopener"><img src="images/09_walking_settings.png" alt="歩行スプライトの「向き」「動き」「生成方式」" loading="lazy"></a><figcaption>歩行スプライトの「向き」「動き」「生成方式」</figcaption></figure>
+<ul>
+<li>生成が途中で止まったとき（失敗・キャンセル）は、できた向きが結果に残ります。<kbd>残りの向きを作る</kbd>で、まだの向きだけを作れます</li>
+<li><kbd>向きごとの調整</kbd><kbd>コマごとにやり直す・保存</kbd>で、向き・コマ単位でやり直せます。<kbd>マネキンを並べて表示</kbd>をオンにすると（はじめはオン）、見本のマネキンと並べて見比べられます</li>
+<li><kbd>合成・方向別・コマ別をまとめて保存</kbd>で、シート・向きごと・コマごとの画像を一度に保存できます（背景色のままか、透過PNGかを選べます）</li>
+<li>オプションの<kbd>自動チェック</kbd>（はじめはオフ）をオンにすると、各コマを判定し、不合格のコマだけ自動で作り直します（その分の呼び出しが増えます）。<kbd>1方向ずつ</kbd>では、4コマをまとめて1回で判定し、合格しなかったコマだけを1コマずつ確かめます（判定は向きごとに1〜5回と、作り直した分）</li>
+</ul>
+<figure><a href="images/10_walking_result.png" target="_blank" rel="noopener"><img src="images/10_walking_result.png" alt="コマごとにやり直す・保存（見本のマネキンと並べた表示）" loading="lazy"></a><figcaption>コマごとにやり直す・保存（見本のマネキンと並べた表示）</figcaption></figure>
+<ul>
+<li><span class="nb"><kbd>ツクール／ウディタ形式で書き出し</kbd>:</span> 向きが<kbd>正面・左右・背面</kbd>で4方向そろうと、保存ボタンの並びに出ます<ul>
+<li>ツクールの1コマの大きさ: MV/MZ 標準（48×48）・MV/MZ 縦長（48×64）・VX Ace 標準（32×32）・VX Ace 縦長（32×48）</li>
+<li>ウディタの1コマの大きさ: 24×32・32×48・40×60・48×64</li>
+<li>各向きの1〜3コマ目を使い、背景を透明にした横3コマ × 縦4方向の画像を作ります</li>
+<li>ツクール用のファイル名は、元絵（または設定画）のファイル名の先頭に <code>$</code> を付けたものになります。<strong class="em">先頭の <code>$</code> は消さないでください</strong>（1キャラ用の画像として読み込まれます）</li>
+</ul></li>
+</ul>
+<figure><a href="images/11_rpgmaker_export.png" target="_blank" rel="noopener"><img src="images/11_rpgmaker_export.png" alt="ツクール／ウディタ形式で書き出し（1コマの大きさとプレビュー）" loading="lazy"></a><figcaption>ツクール／ウディタ形式で書き出し（1コマの大きさとプレビュー）</figcaption></figure>
+<h3 id="49-行動スプライト">4.9 行動スプライト</h3>
+<p>キャラの動きを1枚のシートにします（正方形のマスの格子に並びます）。画面のいちばん上で、作り方を選びます。</p>
+<div class="table"><table><thead><tr><th>作り方</th><th>内容</th></tr></thead><tbody><tr><td><kbd>用意された行動から選ぶ</kbd></td><td>91種の一覧から選びます（4・8・12コマ）</td></tr><tr><td><kbd>文章で書く</kbd></td><td>行動を文章で指定します（1〜32コマ）</td></tr><tr><td><kbd>手持ちのコマから中割り</kbd></td><td>気に入ったコマを残し、間だけを描き足します</td></tr></tbody></table></div>
+<p>作り方を替えても、元絵・設定画・オプション・出ている結果は消えません。繰り返す動き・コマ数・追加プロンプトは、用意された行動とほかの作り方とで別に覚えます。</p>
+<h4 id="用意された行動から選ぶ">用意された行動から選ぶ</h4>
+<ol>
+<li>設定画を使うか、<kbd>元絵</kbd>を入れる</li>
+<li>行動を選ぶ（7カテゴリ・91種）</li>
+<li><kbd>コマ数</kbd>を選ぶ（4／8／12）</li>
+<li><kbd>行動スプライトを生成</kbd>を押す</li>
+<li>気になるコマは<kbd>コマごとの調整</kbd>で<kbd>やり直す</kbd>を押し、追加の指示（例: 剣の軌跡のエフェクトを消す）を入れて作り直せます</li>
+</ol>
+<figure><a href="images/12_predefined.png" target="_blank" rel="noopener"><img src="images/12_predefined.png" alt="用意された行動（剣で攻撃）の結果と「コマごとの調整」" loading="lazy"></a><figcaption>用意された行動（剣で攻撃）の結果と「コマごとの調整」</figcaption></figure>
+<ul>
+<li><span class="nb"><kbd>繰り返す動き</kbd>:</span> オンにすると、4コマ目から1コマ目へつながり、くり返し再生できる動きになります（飲む・待機など）。オフにすると始まりから終わりまで1回きりの動きになり、4コマ目が最後のポーズになります（攻撃・倒れるなど）。行動を選ぶと、その行動に合うほうに切り替わります（下の表の＊は1回きりが既定の行動）。変えることもできます</li>
+<li><span class="nb"><kbd>コマ数</kbd>:</span> 4コマは1回で作ります。8・12コマは、まず4コマを作ってそれをキーポーズにし、キーとキーの間のコマを前後の2コマを手本にして描き足します<span class="nb">（<kbd>文章で書く</kbd></span>の<kbd>キーポーズ＋中割りで作る</kbd>と同じ作り方）。繰り返す動きでは、4コマ目から1コマ目へ戻る間も埋めるので、なめらかにくり返せます。1コマの大きさは4コマのときと同じです（間のコマは少し小さく描いたものを拡大します。出力解像度が既定の 2K なら、ほとんど目立ちません）。画像を作る回数は、繰り返す動きなら 8・12コマとも5回、1回きりの動きなら4回です。作っている間は、結果の欄に段取りの進み具合と、埋まっていくコマが出ます。途中で止まったときは、止まった段取りと理由（安全フィルタならその種類）が出て、できたコマも残ります。<kbd>続きから作る</kbd>でできた段取りを飛ばして止まったところから作り直せ、<kbd>できたコマを保存</kbd>でできたコマだけのシート（まだのコマは背景色で空いたまま）を保存できます。<kbd>キャンセル</kbd>で止めたときも、できたコマは残り、同じように続きから作れます。続きは、止まったときの行動・繰り返し・背景色・画風のまま作ります</li>
+<li><span class="nb"><kbd>出力解像度</kbd>:</span> オプションで 標準 / 2K / 4K を選べます（既定 2K。どの作り方でも共通）</li>
+<li>行動ごとに4コマの動きの流れ（例: 剣で攻撃 = 構え → 振りかぶる → 振り抜く → 振り終わり）をAIに伝えています</li>
+<li>行動は画面の左向きで描きます。元絵が右向きのときは、オプションの<kbd>反対向きに反転元画像を使う</kbd>（自動／元画像は左向き／元画像は右向き／使わない）で、元絵を左右反転して渡し向きを揃えます（設定画を使うときは出ません）</li>
+<li><kbd>コマごとの調整</kbd>の<kbd>左右反転</kbd>でそのコマだけ、<kbd>すべて左右反転</kbd>で全コマを反転できます（右向き版を作るとき。AIは使いません）</li>
+<li><kbd>持ち物の描き忘れを調べる</kbd><span class="nb">（<kbd>文章で書く</kbd></span>でも同じ）: 設定画を使って作り、<kbd>持ち物を残す</kbd>が ON のとき、<kbd>コマごとの調整</kbd>に出るボタンです。1コマにつき1回、コマと設定画をチェック用のモデルに見せて、鞘だけで剣がない、などの描き忘れを探します<ul>
+<li>ボタンに判定の回数が出ます。画像は作りませんが、判定の回数分の API の料金がかかります。無料版では、何コマ調べても1回と数えます</li>
+<li>見当たらないコマに印が付きます。後ろ向きなどで<strong class="em">体に隠れているだけのコマにも印が付くことがある</strong>ので、絵を見て、描き忘れなら<kbd>やり直す</kbd>を押してください。自動で作り直すことはありません</li>
+</ul><figure><a href="images/14b_held_items.png" target="_blank" rel="noopener"><img src="images/14b_held_items.png" alt="持ち物の描き忘れを調べたところ。鞘だけになっていたコマ3と4に、印が付きました" loading="lazy"></a><figcaption>持ち物の描き忘れを調べたところ。鞘だけになっていたコマ3と4に、印が付きました</figcaption></figure><ul>
+<li>調べるのは有無だけです。長さや形の違いは調べません。剣で試した機能なので、柄のない物（本・鞄など）では当てにならないことがあります</li>
+</ul></li>
+</ul>
+<div class="table"><table><thead><tr><th>カテゴリ</th><th>行動（＊は1回きりが既定）</th></tr></thead><tbody><tr><td>睡眠</td><td>睡眠 / ベッドで寝る / 布団で寝る / 居眠り / 寝袋で寝る / 目を覚ます＊ / あくび＊</td></tr><tr><td>食事</td><td>食事 / 座って食事 / 軽食 / ディナー / おにぎりを食べる / 麺をすする / 骨付き肉にかぶりつく / スープを飲む / 果物をかじる</td></tr><tr><td>飲む</td><td>コップで飲む / グラスで飲む / ビンで飲む / 盃で飲む / ジョッキで飲む / 樽ジョッキで飲む / 樽で飲む / ティーカップで飲む / 水筒で飲む / ポーションを飲む＊ / ストローで飲む</td></tr><tr><td>日常その他</td><td>会話 / 座る＊ / 手を振る / お辞儀＊ / 拍手 / 指さす＊ / 手招き / ジャンプ＊ / 読書 / ほうきで掃く / ストレッチ</td></tr><tr><td>戦闘</td><td>剣で攻撃＊ / 弓で攻撃＊ / 魔法詠唱 / 防御＊ / 被ダメージ＊ / 倒れる＊ / 槍で突く＊ / 斧を振り下ろす＊ / 殴る＊ / 蹴る＊ / 魔法を放つ＊ / 回復魔法 / 戦闘待機 / 力をためる / 回避＊ / 勝利ポーズ＊ / 拳銃を撃つ＊ / ライフルで狙う＊ / 連射する / 二丁拳銃＊ / リロード＊ / 銃を構えて待機 / 光線銃を撃つ＊ / 光の剣で斬る＊ / エネルギー砲を撃つ＊ / バリアを張る＊ / ジェットパックで浮く / サイバー端末を操作</td></tr><tr><td>育成</td><td>肉体トレーニング / 知的学習 / 美容トレーニング / 瞑想 / 素振り / 腕立て伏せ / ダンスの練習 / 歌の練習 / 楽器の練習 / 料理の練習</td></tr><tr><td>感情</td><td>笑う / 泣く / 喜ぶ / 悲しむ / 怒る / 驚く＊ / 照れる / 考え込む / うなずく / 首を横に振る / 困る / ほっとする＊ / 落ち込む / 得意げ / おびえる</td></tr></tbody></table></div>
+<h4 id="文章で書く">文章で書く</h4>
+<ol>
+<li>設定画を使うか、<kbd>元絵</kbd>を入れる</li>
+<li><kbd>行動の説明</kbd>を入力（例: 剣を振り下ろす攻撃モーション）</li>
+<li><kbd>コマ数</kbd>（1〜32）を入れる。4コマより多いときは作り方を選ぶ<ul>
+<li><kbd>キーポーズ＋中割りで作る</kbd>（既定）: アニメの作り方と同じです。まず動き全体を1回分（始まりから終わりまで。くり返しません）4コマのキーポーズで描き、次に、前後の2コマのあいだに空きマスを並べた1枚を AI に渡し、空きマスを埋めさせて間のコマを描き足します。コマを増やすと、同じ1回の動きが細かく分かれます。1コマの大きさは4コマで作ったときと同じです（間のコマは少し小さく描いたものを拡大します。出力解像度が既定の 2K なら、ほとんど目立ちません）。先に動き全体をコマに割り振る文字だけの問い合わせが1回あります。画像を作る回数は キーポーズ1回＋中割り（キーの間ごとに1回。間が5コマ以上なら4コマずつ）で、12コマなら4回です</li>
+<li><span class="nb"><kbd>まとめて1回で作る</kbd>:</span> 全部のコマを1回で描きます。安く済みますが、コマが多いほど1コマが小さくなります</li>
+</ul><p><kbd>繰り返す動き</kbd>を入れると、最後のコマから1コマ目へそのまま続く1周分を作ります（待機・踊り・演奏など）。1コマ目と同じ姿勢を最後に重ねず、最後のキーから1コマ目へ戻る間も埋めるので、止まらずにくり返せます。その分、中割りが1回増えることがあります（12・16コマなら合わせて5回）。攻撃やジャンプなど1回きりの動きでは切っておきます（既定）。</p><p><kbd>キーポーズを確かめてから中割りへ進む</kbd>（既定で入）では、キーポーズができたところで止まります。動きの方向がよければ<span class="nb"><kbd>中割りへ進む</kbd>、</span>違えば<kbd>キーポーズを全部作り直す</kbd>（1回分）を選びます。止まっている間は、中割りの回数を使いません。用意された行動の8・12コマでも同じです。</p><p>キーポーズや、下に並ぶできあがったコマをクリックすると拡大表示になり、←→キーで前後のコマと見比べられます（Esc で戻る）。中割りを作っている間も同じです。</p><p><strong class="term">1コマだけの描き直し</strong>: 髪型や頭身が揺らいだコマ、姿勢が崩れたコマは、そのコマの下の<kbd>描き直す</kbd>で1コマだけ直せます（画像を1回作ります）。指示を書けばそのとおりに直し、空欄なら姿勢はそのままで、見た目をほかのキーポーズと設定画（なければ元絵）に合わせます。うまくいかなければ何度でもやり直せ、描き直す前の絵には差し替えのボタンから戻せます。間のコマはキーポーズをもとに描くので、ここで直しておくと揺らぎが広がりません。</p><p>その下の小さなボタンでは、順番や絵を変えられます（AI は使いません）。左右の矢印で隣のキーポーズと入れ替え、虫めがねと矢印のボタンでほかのコマの絵に差し替え、もう1つのボタンで左右反転します。作り直す前のキーポーズも選べるので、1回目と2回目のよいほうを組み合わせられます。</p><p><strong class="term">中割りだけのやり直し</strong>: できあがった結果の下にある<kbd>キーポーズに戻って中割りをやり直す</kbd>を押すと、キーポーズはそのままで、中割りだけを作り直せます。やり直すところは「コマ 2〜5」のように選べ、外したところは今のコマを残します。前後のキーポーズを変えたところは必ず作り直します。画像を作る回数は、選んだ中割りの数だけです。新しくできるまで前の結果は残り、<kbd>キャンセル</kbd>で元に戻せます。途中で止まったときは<kbd>キーポーズを直して続ける</kbd>で同じことができます。画面を閉じたり、設定画・元絵を変えたりすると、前の結果のやり直しはできません。</p></li>
+<li><kbd>行動スプライトを生成</kbd>を押す。キーポーズ＋中割りで作るときは、結果の欄に段取り（割り振り → キーポーズ → 中割り）の進み具合と、キーポーズが先にでき間が順に埋まっていくコマが出ます。途中で作れなかったときは、どの段取りで・どんな理由で止まったかがそのまま残ります。<kbd>続きから作る</kbd>でできた段取りを飛ばして止まったところから作り直せ、<kbd>できたコマを保存</kbd>でできたコマだけのシート（まだのコマは背景色で空いたまま）を保存できます。<kbd>キャンセル</kbd>で止めたときも、できたコマは残り、同じように続きから作れます。行動の説明を書き直してから<kbd>続きから作る</kbd>と、残りの中割りは新しい説明で作ります。安全フィルタの理由が IMAGE_SAFETY（できた画像が止められた）のときは、害のない内容でも止まることがあり、そのまま作り直すと通ることもあります</li>
+</ol>
+<h4 id="手持ちのコマから中割りを作る">手持ちのコマから中割りを作る</h4>
+<p>気に入ったコマだけを残して、間を描き足したいときに使います。選んだ絵は描き直さず、そのまま使います。</p>
+<ol>
+<li>画面のいちばん上で<kbd>手持ちのコマから中割り</kbd>を選ぶ</li>
+<li><kbd>シートを読み込む</kbd>で保存したスプライトシートを開く（画面へのドロップ・Ctrl+V でも可）。今の結果を使うなら、結果の下の<kbd>このシートのコマをキーに選んで中割りを作る</kbd>を押す（同じ画面のまま切り替わり、結果も残ります。用意された行動の結果からなら、行動の説明はその行動の名前になり、前に書いた文は、下に出る<kbd>元の文に戻す</kbd>で戻せます）。コマの分かれ方がずれていたら、列・行を直す<ul>
+<li><strong class="term">1コマずつの画像から</strong>: <kbd>コマを読み込む（複数可）</kbd>で、コマ別に保存した画像をまとめて選ぶ。1枚が1コマになり、ファイル名の番号順に並びます。複数の画像や「コマ」の中のフォルダを、画面へまとめてドロップしても同じです</li>
+<li><strong class="term">後から足す</strong>: <kbd>コマを追加（複数可）</kbd>で、シートや今の結果のコマの後ろに別の画像を足せます。8枚までなら、足したコマはそのままキーの最後に加わります</li>
+</ul></li>
+<li>コマを押してキーを選ぶ。押した順に並び、矢印で入れ替え、✕ で外せる</li>
+<li>キーの間に入れるコマ数（1〜4）を選ぶ。初めは全部の間に中割りを作ります。作らない間はチェックを外すと、そのままつなぎます<span class="nb">（<kbd>全部の間に中割りを作る</kbd></span>でまとめて切り替えられます）。<kbd>繰り返す動き</kbd>を入れると、最後のキーから最初のキーへ戻る間も選べる</li>
+<li><kbd>行動の説明</kbd>を入力し、<kbd>中割りを生成</kbd>を押す</li>
+</ol>
+<figure><a href="images/14c_inbetween.png" target="_blank" rel="noopener"><img src="images/14c_inbetween.png" alt="手持ちのコマから中割りを作ったところ（「剣で攻撃」の4コマをキーにした）" loading="lazy"></a><figcaption>手持ちのコマから中割りを作ったところ（「剣で攻撃」の4コマをキーにした）</figcaption></figure>
+<figure><a href="images/g06_inbetween.png" target="_blank" rel="noopener"><img src="images/g06_inbetween.png" alt="できた10コマ。紫の枠がキーにした4コマで、その間に2コマずつ描き足しました（画像を3回生成）" loading="lazy"></a><figcaption>できた10コマ。紫の枠がキーにした4コマで、その間に2コマずつ描き足しました（画像を3回生成）</figcaption></figure>
+<ul>
+<li>画像を作る回数は、コマを入れる間の数だけです（例: 4つのキーをつないで繰り返すなら4回）。ボタンの上に回数が出ます</li>
+<li>元絵は要りません。設定画があれば、見た目の手本として添えます</li>
+<li>できあがりは32コマまでです。コマの大きさと背景は、読み込んだシートに合わせます</li>
+<li>別々の画像を混ぜるときは、キャラの大きさ・背景の色・絵柄がそろったものを使ってください。画像の大きさが違うときは、いちばん大きいコマに合わせて拡大します。大きさや背景が違うときは注意が出ます</li>
+<li>1コマずつの画像を読み込んだ後にシートをドロップすると、シート全体が1コマになります。シートに替えるときは<kbd>シートを読み込む</kbd>を使ってください</li>
+</ul>
+<h4 id="そのほかどの作り方でも共通">そのほか（どの作り方でも共通）</h4>
+<ul>
+<li><kbd>出力解像度</kbd>は、大きいほど1コマが細かくなりますが、料金と時間が増えます。モデルによっては指定より小さく返ることがあり、そのときは結果の欄で知らせます</li>
+<li>コマは正方形のマスの格子に並びます（例: 4コマは2×2、6コマは3×2、8コマは3×3、12コマは4×3、16コマは4×4）</li>
+<li>崩れたコマは<kbd>コマごとの調整</kbd>でやり直せます</li>
+<li>中割りがキーのコマと同じ姿勢を描いてしまったときは、そのコマを<kbd>コマごとの調整</kbd>でやり直してください</li>
+<li>「1回転する」「振り向く」など体の向きが変わる動きでは、キーポーズと中割りで横向き・後ろ向きも描きます。回る向きは、指定がなければ画面の左から（正面 → 左 → 後ろ → 右 → 正面）です。逆に回したいときは「画面の右から回る」のように行動の説明に書いてください。2回転以上は、キーポーズが4つでは表しきれないので、1回転を作って動きの再生でくり返してください</li>
+<li>キーポーズ＋中割りで作るときは、下の「プロンプト」欄の編集は使いません（1回ごとにプロンプトが変わるため）。まとめて1回で作るときだけ使います</li>
+<li>以前の「WAVE数」はなくしました（同じ入力で作り直すだけで、動きの続きにはならなかったため）。動きを細かくしたいときはコマ数を増やしてください</li>
+</ul>
+<figure><a href="images/14_custom.png" target="_blank" rel="noopener"><img src="images/14_custom.png" alt="文章で書いた行動（刀を振り払ってから、静かに一礼する・4コマ）" loading="lazy"></a><figcaption>文章で書いた行動（刀を振り払ってから、静かに一礼する・4コマ）</figcaption></figure>
+<h3 id="410-イベント画像生成">4.10 イベント画像生成</h3>
+<p>ゲームのイベントCG（スチル）を作ります。キャラクターのポーズをマネキンで指定し、画角・寄り・表情・背景を選びます。</p>
+<figure><a href="images/15_illustration.png" target="_blank" rel="noopener"><img src="images/15_illustration.png" alt="イベント画像（横長 16:9・膝上・ポーズ見本「剣を構える」・場面の背景）" loading="lazy"></a><figcaption>イベント画像（横長 16:9・膝上・ポーズ見本「剣を構える」・場面の背景）</figcaption></figure>
+<ul>
+<li><span class="nb"><kbd>画角</kbd>:</span> <kbd>ポーズに合わせる</kbd>（縦長 4:5 / 横長 5:4。マネキンを使わなければ正方形）／<kbd>横長 16:9</kbd>（ノベル・ADV向け）／<kbd>横長 4:3</kbd>（ツクールMV/MZ の画面 816×624 に近い）</li>
+<li><span class="nb"><kbd>寄り</kbd>:</span> <span class="nb"><kbd>全身</kbd>／</span><span class="nb"><kbd>膝上</kbd>／</span><span class="nb"><kbd>バストアップ</kbd>。</span>マネキンを使うときは、マネキンもその寄りで下端を切って渡すので、プレビューのとおりの構図になります（上下反転したポーズでは全身になります）</li>
+<li><strong class="term">参考画像</strong>: 元絵、または設定画</li>
+<li><span class="nb"><kbd>服装参考（任意）</kbd>:</span> 服だけを取る画像です。写っている人物の顔・髪・ポーズは使いません。上半身だけ・下半身だけの差し替えも選べます<ul>
+<li><strong class="term">今の絵のまま服だけ替える</strong>: 元絵と服装参考だけを選び、体の向き・ポーズ見本・ポーズの説明は指定しません。ポーズ・顔・構図・背景は元絵のままになります<span class="nb">（<kbd>背景も元絵のまま</kbd></span>を外すと、背景だけ<kbd>背景</kbd>の指定で描き直します）</li>
+</ul><figure><a href="images/g03_outfits.png" target="_blank" rel="noopener"><img src="images/g03_outfits.png" alt="今の絵のまま、服だけを替えた例（それぞれ左が元絵）" loading="lazy"></a><figcaption>今の絵のまま、服だけを替えた例（それぞれ左が元絵）</figcaption></figure><ul>
+<li><strong class="term">新しいポーズで着せる</strong>: 体の向き・ポーズ見本・ポーズの説明のどれかを指定します。キャラクターは設定画（なければ元絵）から取ります</li>
+<li>長いスカートなどで隠れていた脚は、形が変わることがあります。<kbd>追加プロンプト</kbd>に「前の脚はひざを高く上げている」のように書くと直しやすくなります</li>
+<li>結果の下の<kbd>着せ替えの前後を並べて保存</kbd>で、左に着せ替える前（元絵、または設定画の正面）、右に結果を並べた1枚を保存できます</li>
+<li>衣装違いの素材一式の作り方は <a href="#33-衣装違いの素材を作る">3.3</a> を見てください</li>
+</ul></li>
+<li><span class="nb"><kbd>体の向き</kbd>:</span> 指定すると、元絵の向きより優先します</li>
+<li><span class="nb"><kbd>ポーズ見本（マネキン）</kbd>:</span> プリセットから選ぶか、<kbd>ポーズを作る（マネキンを動かす）</kbd>で自分で作れます。作ったポーズは保存して再利用できます<ul>
+<li>ポーズエディタの<kbd>体全体を回す</kbd>は、ボタン（15° / 45° / 90° ずつ）でもスライダー（前へ倒す・左へ倒す・左へ回る）でも回せます。スライダーは、つかんだときの姿勢から動かした角度だけ回り、離すと0に戻ります</li>
+</ul><figure><a href="images/g05_pose.png" target="_blank" rel="noopener"><img src="images/g05_pose.png" alt="自分で作ったポーズと、そのポーズで生成した絵の例" loading="lazy"></a><figcaption>自分で作ったポーズと、そのポーズで生成した絵の例</figcaption></figure><ul>
+<li>マネキンのすぐ下の<kbd>全体を表示</kbd><kbd>左右を入れ替え</kbd><kbd>直立に戻す</kbd><kbd>最初に戻す</kbd>で、表示や姿勢を元に戻せます</li>
+</ul><figure><a href="images/16_pose_editor.png" target="_blank" rel="noopener"><img src="images/16_pose_editor.png" alt="ポーズエディタ（マネキンを動かしてポーズを作る）" loading="lazy"></a><figcaption>ポーズエディタ（マネキンを動かしてポーズを作る）</figcaption></figure></li>
+<li><kbd>ポーズの説明</kbd>・<kbd>表情</kbd>・<span class="nb"><kbd>追加プロンプト</kbd>:</span> 選択肢から選ぶか自由に入力します</li>
+<li><span class="nb"><kbd>背景</kbd>:</span> 3つから選びます<ul>
+<li><span class="nb"><kbd>単色</kbd>:</span> 指定した色だけの背景にします</li>
+<li><span class="nb"><kbd>シチュエーション</kbd>:</span> 場面を文章で説明して描かせます</li>
+<li><span class="nb"><kbd>背景画像</kbd>:</span> 指定した画像の場所にキャラクターを置きます。同じ場所のイベント画像で、背景をそろえたいときに使います。画像に写っている人物は描きません</li>
+</ul></li>
+<li><span class="nb"><kbd>枚数</kbd>:</span> 1〜4枚。2枚以上にすると、同じ設定で1枚ずつ続けて作り、できるたびに保存先のキャラのフォルダへ自動で保存します。1枚ごとに API の料金がかかります（無料版では1枚を1回と数えます）<ul>
+<li>途中で<kbd>この1枚で止める</kbd><kbd>今すぐ中断</kbd>を押すと止まり、<kbd>続きから作る</kbd>で残りを作れます。失敗した分だけのやり直しや、<kbd>もう1枚作る</kbd>での追加もできます</li>
+</ul><figure><a href="images/15b_illustration_count.png" target="_blank" rel="noopener"><img src="images/15b_illustration_count.png" alt="背景と枚数（3枚を続けて作るとき）" loading="lazy"></a><figcaption>背景と枚数（3枚を続けて作るとき）</figcaption></figure></li>
+<li><span class="nb"><kbd>解像度</kbd>:</span> 標準 / 2K / 4K</li>
+<li>生成後、<kbd>このプロンプトを保存（画像と一緒に）</kbd>で、設定を<kbd>保存したプロンプト</kbd>から呼び出せます。一覧は<kbd>サムネイル</kbd>と<kbd>詳細</kbd>で表示を切り替えられ、タイトルや入力した内容で検索できます</li>
+<li><kbd>画風見本</kbd>を指定していれば、<kbd>画風を合わせ直す</kbd>で結果を見本の画風に描き直せます</li>
+</ul>
+<h4 id="23人の構図を決める">2〜3人の構図を決める</h4>
+<p>2〜3人が出る場面を、マネキンを並べて決めてから、1人ずつ生成します。<kbd>ポーズ見本</kbd>の<kbd>2〜3人の構図を決める</kbd>で開きます。</p>
+<figure><a href="images/15e_staging.png" target="_blank" rel="noopener"><img src="images/15e_staging.png" alt="「見上げ」の見本から、2人の構図を決めているところ" loading="lazy"></a><figcaption>「見上げ」の見本から、2人の構図を決めているところ</figcaption></figure>
+<ol>
+<li><kbd>構図の見本</kbd>（向かい合う・肩越し・見上げ・3人で並ぶ）を選びます。<kbd>画面の形</kbd>と<kbd>背景</kbd>（任意）も決めます</li>
+<li>完成図の上でマネキンを動かします。ドラッグで移動、四隅で大きさ、丸いつまみで傾きを変えます。人物ごとに、ポーズ・向き・見る高さ・重なりの順も変えられます</li>
+<li>人物ごとに<strong class="em">キャラクターの絵</strong>（設定画か元絵）を選び、必要ならポーズの補足と表情を書きます。相手の名前や姿は書かず、「画面の左をにらむ」のように書いてください</li>
+<li><kbd>この構図で1人ずつ生成</kbd>を押します。1人につき AI を1回使い、できた絵は1枚ごとに自動で保存します。1人が失敗しても、途中で止めても、できた人物の絵は残ります。気に入らない人物は<kbd>作り直す</kbd>で1人だけやり直せます。できた絵は、完成図にその場で並びます。<kbd>マネキンを動かす</kbd>に切り替えると、構図を直せます<figure><a href="images/15f_staging_result.png" target="_blank" rel="noopener"><img src="images/15f_staging_result.png" alt="1人ずつ生成した絵が、マネキンの位置に並んだところ" loading="lazy"></a><figcaption>1人ずつ生成した絵が、マネキンの位置に並んだところ</figcaption></figure></li>
+<li><kbd>イラスト合成で開く</kbd>を押すと、マネキンがあった位置・大きさ・重なりの順で、背景と一緒に並びます。色と光・影・ぼけは、<a href="#41-イラスト合成-">イラスト合成</a>で仕上げます</li>
+</ol>
+<ul>
+<li>生成する前でも、マネキンのまま<kbd>イラスト合成で開く</kbd>を使えます。できた絵とマネキンを混ぜても開けます</li>
+<li>できた絵は、マネキンのポーズや大きさと少し違うことがあります。大きさは絵の高さで合わせるので、武器を頭の上に上げた絵などは体が小さく見えます。合成の画面で直してください</li>
+<li>腕や髪に囲まれた所の背景も抜きます。影のない真っ白な服などに穴があいたら、背景色を服にない色に変えて作り直すか、合成の画面で<kbd>囲まれた所の背景も抜く</kbd>を切ってください</li>
+<li>並べた構図だけを保存することはできません。残したいときは、イラスト合成で開いて<kbd>編集内容を保存</kbd>を使ってください</li>
+</ul>
+<h4 id="保存したプロンプトからまとめて作る">保存したプロンプトからまとめて作る</h4>
+<p>元絵や設定画だけを入れ替えて、同じ場面一式を別のキャラクターで続けて作れます。</p>
+<ol>
+<li>画面右上の<kbd>保存したプロンプト</kbd>を開き、<kbd>まとめて生成</kbd>を押す</li>
+<li>作りたいものにチェックを入れて<kbd>次へ</kbd>を押す。検索で絞り込んでも、見えなくなったものの選択は残ります</li>
+</ol>
+<figure><a href="images/15c_batch_select.png" target="_blank" rel="noopener"><img src="images/15c_batch_select.png" alt="保存したプロンプトの複数選択" loading="lazy"></a><figcaption>保存したプロンプトの複数選択</figcaption></figure>
+<ol start="3">
+<li>元絵・設定画・服装参考・キャラ名・1件あたりの枚数・解像度を決める（全件に共通です。ポーズや背景などは、保存したときのままです）</li>
+<li><kbd>生成を始める</kbd>を押し、作る回数とモデルを確認して<kbd>始める</kbd>を押す。できた画像は、1枚ずつ自動で保存します</li>
+</ol>
+<figure><a href="images/15d_batch_setup.png" target="_blank" rel="noopener"><img src="images/15d_batch_setup.png" alt="まとめて生成の準備（別のキャラの元絵に入れ替えたところ）" loading="lazy"></a><figcaption>まとめて生成の準備（別のキャラの元絵に入れ替えたところ）</figcaption></figure>
+<ul>
+<li>1回に作れるのは合計50枚までです。1枚ごとに API の料金がかかります</li>
+<li>利用制限やサーバーのエラーのときは、少し待って自動でやり直します。3枚続けて失敗すると止まります</li>
+<li>背景画像が見つからないなど、作れないものは理由を出して自動で外します</li>
+<li>結果の画面では、保存したときの画像と見比べられます</li>
+</ul>
+<h3 id="411-顔グラ表情差分">4.11 顔グラ（表情差分）</h3>
+<p>会話の場面などで使う顔の画像を、8つの表情まとめて作ります（画像の生成1回）。</p>
+<ol>
+<li>設定画を使うか、<kbd>元絵</kbd>を入れる（設定画があるときは、正面を使います）</li>
+<li>8つの表情を選ぶ。はじめは 真顔・笑顔・満面の笑み・怒り・悲しみ・驚き・照れ・困り顔 です</li>
+<li>顔の向き（正面／斜め）と画風を選ぶ</li>
+<li><kbd>顔グラを生成</kbd>を押す</li>
+<li>使い道に合わせて保存する<ul>
+<li><span class="nb"><kbd>保存</kbd>:</span> 8つを並べた1枚を、そのままの大きさで保存します</li>
+<li><span class="nb"><kbd>すべて保存（8枚）</kbd>:</span> 表情ごとに、1枚ずつの画像で保存します（<code>顔グラ_日時_02_笑顔.png</code> のような名前になります）</li>
+<li><span class="nb"><kbd>透過PNGで保存</kbd>:</span> 背景を透明にします。並べた1枚か、1枚ずつかを選べます</li>
+<li><span class="nb"><kbd>ツクール形式で書き出し</kbd>:</span> ツクール MV/MZ の顔グラ（144×144 を横4×縦2）にします。プロジェクトの <code>img/faces</code> に置きます</li>
+</ul></li>
+</ol>
+<figure><a href="images/23_face_graphics.png" target="_blank" rel="noopener"><img src="images/23_face_graphics.png" alt="顔グラの画面" loading="lazy"></a><figcaption>顔グラの画面</figcaption></figure>
+<figure><a href="images/g07_faces.png" target="_blank" rel="noopener"><img src="images/g07_faces.png" alt="8つの表情を1回で作った例" loading="lazy"></a><figcaption>8つの表情を1回で作った例</figcaption></figure>
+<ul>
+<li>気になる表情は、下の「表情ごとの調整」の<kbd>やり直す</kbd>で、1つだけ描き直せます（生成1回分）</li>
+<li>背景を透明にして使うときは、オプションの背景色を、髪や服にない色（緑など）にしてください。白い背景のままだと、髪の輪の中などに白が残ることがあります</li>
+<li>ウディタや、そのほかのゲームエンジンでは、1枚ずつの画像を使ってください</li>
 </ul>
 <hr>
 <h2 id="5-どの画面にもある設定">5. どの画面にもある設定</h2>
 <h3 id="51-スタイル画風">5.1 スタイル（画風）</h3>
 <p>画面右上のスタイルボタンで切り替えます。選んだスタイルはアプリ全体に保存されます。</p>
 <ul>
-<li><strong>デフォルメ</strong>（既定）: 2〜3頭身のかわいい絵柄</li>
-<li><strong>ベース画像踏襲</strong>: 元絵の画風をそのまま使う</li>
-<li><strong>ドット絵（等身維持）</strong>: 頭身を保ったドット絵</li>
-<li><strong>アニメ調</strong></li>
-<li><strong>ドット絵で描く</strong>: オンにすると、選んだスタイルをドット絵で描きます</li>
+<li><kbd>デフォルメ</kbd>（既定）: 2〜3頭身のかわいい絵柄</li>
+<li><span class="nb"><kbd>ベース画像踏襲</kbd>:</span> 元絵の画風をそのまま使う</li>
+<li><span class="nb"><kbd>ドット絵（等身維持）</kbd>:</span> 頭身を保ったドット絵</li>
+<li><kbd>アニメ調</kbd></li>
+<li><span class="nb"><kbd>ドット絵で描く</kbd>:</span> オンにすると、選んだスタイルをドット絵で描きます</li>
 </ul>
+<p><kbd>画風アレンジ</kbd>の画風は、その画面の中だけの選択です。ここでの設定とは別で、変えてもほかの画面には影響しません（<a href="#46-画風アレンジ">4.6</a>）。</p>
 <figure><a href="images/20_style_menu.png" target="_blank" rel="noopener"><img src="images/20_style_menu.png" alt="スタイルのメニュー" loading="lazy"></a><figcaption>スタイルのメニュー</figcaption></figure>
 <h3 id="52-オプション">5.2 オプション</h3>
-<p>各画面の「オプション」を開くと設定できます。</p>
+<p>各画面の<kbd>オプション</kbd>を開くと設定できます。</p>
 <ul>
-<li><strong>背景色</strong>: 白・緑・黒、または任意の色。透明にしたいときは、キャラクターに使われていない色を選ぶと抜きやすくなります</li>
-<li><strong>足元の装飾を除去</strong>: 影・グリッド・床を描かせません</li>
-<li><strong>保存サイズ（1コマ）</strong>: 保存するときに1コマがこの高さになるよう縮小して保存します（原寸 / 640 / 320 / 160）。画面の表示や次の機能へ渡す画像は、生成されたままの大きさです</li>
+<li><span class="nb"><kbd>背景色</kbd>:</span> 白・緑・黒、または任意の色。透明にしたいときは、キャラクターに使われていない色を選ぶと抜きやすくなります<ul>
+<li><kbd>透過</kbd>（市松模様の見本）: 背景のない PNG をそのまま作ります。色を抜く処理をしないので、白い服や銀髪が欠けず、髪の毛先や腕のすき間もきれいに抜けます。画像生成モデルが <code>gemini-nano-banana-3</code> のときに使えます（設定 → 詳細設定 → モデル名）。ほかのモデルでは、これまでどおり背景色を選んで透明化してください</li>
+</ul></li>
+<li><kbd>背景とキャラに分ける</kbd>（イベント画像の結果）: 背景付きの絵を、背景（人物の後ろまで描き足したもの）と、透過のキャラクターの2枚に分けて保存します。2枚とも元の絵と同じ大きさなので、重ねると元の位置に戻ります。<code>gemini-nano-banana-3</code> のときに使え、画像2枚分の料金がかかります。描き直しになるため、細部や光の当たり方が少し変わることがあります</li>
+<li><span class="nb"><kbd>足元の装飾を除去</kbd>:</span> 影・グリッド・床を描かせません</li>
+<li><span class="nb"><kbd>保存サイズ（1コマ）</kbd>:</span> 保存するときに1コマがこの高さになるよう縮小して保存します（原寸 / 640 / 320 / 160）。画面の表示や次の機能へ渡す画像は、生成されたままの大きさです</li>
 </ul>
-<figure><a href="images/19_options.png" target="_blank" rel="noopener"><img src="images/19_options.png" alt="「オプション」を開いた状態（定型行動の画面）" loading="lazy"></a><figcaption>「オプション」を開いた状態（定型行動の画面）</figcaption></figure>
+<figure><a href="images/19_options.png" target="_blank" rel="noopener"><img src="images/19_options.png" alt="「オプション」を開いた状態（行動スプライトの画面）" loading="lazy"></a><figcaption>「オプション」を開いた状態（行動スプライトの画面）</figcaption></figure>
 <h3 id="53-プロンプトの確認編集製品版のみ">5.3 プロンプトの確認・編集（製品版のみ）</h3>
-<p>各画面の「▼ プロンプト」を開くと、AIに送る指示文を確認・編集できます。編集すると「（カスタム）」と表示され、「リセット」で元に戻せます。スタイルを変えると自動で元に戻ります。</p>
+<p>各画面の<kbd>▼ プロンプト</kbd>を開くと、AIに送る指示文を確認・編集できます。編集すると「（カスタム）」と表示され、<kbd>リセット</kbd>で元に戻せます。イベント画像の画面では確認だけです<span class="nb">（<kbd>プロンプト（確認用）</kbd>）。</span>変えたいときは、<kbd>ポーズの説明</kbd><kbd>表情</kbd><kbd>追加プロンプト</kbd>に書いてください。</p>
+<p>スタイル・生成方式・<kbd>持ち物を残す</kbd>などを切り替えると、プロンプトは新しい設定の既定に戻ります。編集していたときは画面下に「プロンプトを既定に戻しました」と出るので、すぐに<kbd>元に戻す</kbd>を押すと編集した内容に戻せます。</p>
+<p><span class="nb"><kbd>追加プロンプト（任意）</kbd>:</span> 設定画・4方向・歩行・行動・顔グラの画面では、自動で組み立てる指示文の最後に、指示を付け足せます。スタイルを変えたり、向き・コマごとにやり直したりしても消えません。行動スプライトでは、用意された行動とほかの作り方とで別に残ります。</p>
 <h3 id="54-やり直しの追加の指示">5.4 やり直しの追加の指示</h3>
-<p>「やり直す」を押すと、追加の指示を入力できます（空欄なら通常どおり作り直します）。色・小物・顔の有無など見た目の修正に向いています。歩行の足の前後や向きはマネキンで決まるため、指示では変わりにくいです。</p>
+<p><kbd>やり直す</kbd>を押すと、追加の指示を入力できます（空欄なら通常どおり作り直します）。色・小物・顔の有無など見た目の修正に向いています。歩行の足の前後や向きはマネキンで決まるため、指示では変わりにくいです。</p>
 <figure><a href="images/13_retry_note.png" target="_blank" rel="noopener"><img src="images/13_retry_note.png" alt="やり直しの追加の指示" loading="lazy"></a><figcaption>やり直しの追加の指示</figcaption></figure>
 <h3 id="55-拡大表示での見比べ">5.5 拡大表示での見比べ</h3>
 <p>コマ・向きのサムネイルをダブルクリックすると拡大表示になり、←→キーで前後のコマに移りながら、そのまま作り直せます。</p>
 <h3 id="56-画風見本">5.6 画風見本</h3>
-<p>設定画とイベント画像の画面で、画風（線・塗り・陰影）を揃えたい画像を「画風見本」として指定できます。キャラクターの見た目と色は設定画・元絵から取ります。見本はアプリを閉じても残ります。</p>
+<p>設定画とイベント画像の画面で、画風（線・塗り・陰影）を揃えたい画像を<kbd>画風見本</kbd>として指定できます。キャラクターの見た目と色は設定画・元絵から取ります。見本はアプリを閉じても残ります。</p>
+<h3 id="57-持ち物武器杖鞄など">5.7 持ち物（武器・杖・鞄など）</h3>
+<p>設定画・4方向・歩行・行動・イベント画像の画面では、元絵の画像欄の下にある<kbd>▼ 持ち物</kbd>で、キャラが手に持つ物の扱いを決めます。閉じていても、今の設定（ON/OFF・持ち物の設定画の有無・持ち手）が見出しの下に出ます。</p>
+<ul>
+<li><span class="nb"><kbd>持ち物を残す</kbd>:</span> ON にすると、元絵・設定画でキャラが持っている物を同じ手に持たせたまま描きます。OFF（既定）では持ち物を描きません（設定画のマネキンは手ぶらなので、元絵の持ち物は消えます）。全画面で共通です。OFF のあいだは、下の項目は灰色になり使われません</li>
+<li><span class="nb"><kbd>持ち物の設定画</kbd>:</span> 持ち物だけを正面・横から描いた1枚です。生成のたびに形・飾り・色の手本として添え、コマごとの持ち物のぶれを抑えます<ul>
+<li>作るのは設定画の画面です。設定画を作ってから<kbd>持ち物の設定画を作る</kbd>を押します<span class="nb">（<kbd>描く持ち物</kbd></span>に「剣と盾」などと書くとその物だけを描きます）。ファイルに保存・読み込みできるので、別のキャラでも使い回せます</li>
+<li>4方向・歩行・行動の画面では、保存したファイルを指定するか、設定画の画面で作ったものがそのまま使われます（アプリを閉じるまで）</li>
+<li>イベント画像では使いません</li>
+</ul><figure><a href="images/g04_held_items.png" target="_blank" rel="noopener"><img src="images/g04_held_items.png" alt="同じ銃を持たせ続けた例（狙撃手）。行動には持ち物の設定画を、イベント画像には設定画だけを添えています" loading="lazy"></a><figcaption>同じ銃を持たせ続けた例（狙撃手）。行動には持ち物の設定画を、イベント画像には設定画だけを添えています</figcaption></figure></li>
+<li><kbd>持ち物は後から描き足す</kbd>（4方向の<span class="nb"><kbd>1方向ずつ</kbd>、</span>歩行の<kbd>1方向ずつ</kbd>のとき）: 持ち物なしで姿勢を作ってから、持ち物だけを描き足します（向きごとに呼び出しが1回増えます）。持ち物と一緒に描かせると、持ち物を見せるために姿勢が崩れやすいためです。既定は ON です</li>
+<li><kbd>持ち手（キャラから見て）</kbd>（4方向・歩行）: 持ち物を持つ手です。右手・左手は<strong class="em">キャラ自身から見た左右</strong>で、正面を向いた絵ではキャラの右手は画面の左側に見えます。<kbd>自動</kbd>は生成の開始時に設定画（なければ元絵）から判定します。読み違えたときは右手・左手を指定してください。<kbd>確かめない</kbd>を選ぶと、持つ手の左右は確かめません。自動チェックで逆の手に持ったコマを作り直すときと、後から描き足すときに使います</li>
+</ul>
+<p>持ち物を残す・後から描き足す・持ち手の指定は、アプリを閉じても残ります。</p>
+<blockquote><p>持ち物を目立たせようと追加の指示に「剣をしっかり見せて」などと書くと、姿勢が崩れやすくなります。持ち物がずれたコマは、自動チェックややり直しで直すのがおすすめです。行動では、「<a href="#49-行動スプライト">持ち物の描き忘れを調べる</a>」で、持ち物が抜けたコマを探せます。</p></blockquote>
+<h3 id="58-動きの再生と-gif-保存">5.8 動きの再生と GIF 保存</h3>
+<p>歩行・行動の結果の下にある<kbd>動きを再生</kbd>で、できたシートをその場で動かして確かめられます。足の運びのぎこちなさや、コマのあいだで顔・服がぶれていないかが、並んだ静止画より見つけやすくなります。<kbd>コマ分け・書き出し</kbd>で分けたコマも、同じ画面で動かせます（シートの作り直しの代わりに<kbd>この並びでシートを保存</kbd>が出ます。違いは <a href="#42-コマ分け書き出し-">4.2</a> の<span class="nb"><kbd>動きを再生</kbd>）。</span></p>
+<ul>
+<li><strong class="term">歩行</strong>: 向きごと（正面・左向き・右向き・背面など）に並べて同時に再生します。3コマの歩行はツクールと同じ 1-2-3-2 の順に、4コマは順に繰り返します</li>
+<li><strong class="term">行動</strong>: シートのコマを順に繰り返します</li>
+<li><strong class="term">速さ</strong>: 「ゆっくり・ふつう・はやい」（1秒に4・6・10コマ）から選びます</li>
+<li><strong class="term">一時停止・コマ送り</strong>: 絵のすぐ下のボタンで、止めたり、1コマずつ進めたり戻したりできます（コマ送りすると止まります）。キーボードでは Space で再生・一時停止、←→ でコマ送りです。今出しているコマは、下に並ぶコマの番号に色が付くので、崩れたコマを見つけたらそのまま押して抜けます</li>
+<li><span class="nb"><kbd>使うコマ</kbd>:</span> 再生の下にコマが並びます。押すと「使う・使わない」が切り替わり、使わないコマ（暗くなって ⊘ が付きます）は再生にも GIF にも入りません。崩れたコマや、動きが行き来するコマを抜くときに使います。歩行は向きごとに選べ、3コマの往復（1-2-3-2）でコマ2を抜くと 1-3 の往復になります。<kbd>全部使う</kbd>で元に戻ります。どの動きも1コマは残します</li>
+<li><strong class="term">順番の入れ替え</strong>: 並んだコマをドラッグすると、離した場所へ順番が動きます（間のコマは1つずつずれます）。行動では、止めて<kbd>使うコマ</kbd>の右の « » を押すと、今出しているコマを1つずつ前後へ動かせます。番号は元のコマの番号のままです。歩行は向きごとに入れ替えます。<kbd>並びを戻す</kbd>で元の順に戻ります</li>
+<li><kbd>この並びでシートを作り直す</kbd>（生成した結果のとき）: 使うコマだけを今の順番で並べ直したシートに置き換えます（AI は使いません）。画像の保存・透過PNG・下の<kbd>コマごとの調整</kbd>・コマごとの保存も、この順とコマ数にそろいます。思っていたのと違えば、結果の下の<kbd>並べ替える前に戻す</kbd>で戻せます（作り直した後にコマをやり直すなどして絵を変えると、戻せなくなります）。行動でコマ数が変わると、<kbd>キーポーズに戻って中割りをやり直す</kbd>は使えなくなります。歩行はどの向きも同じコマ数にするため、順番の入れ替えだけを反映でき、使わないコマがあると作り直せません</li>
+<li><span class="nb"><kbd>GIFで保存</kbd>:</span> 今の速さと順番で、使うコマだけを、ずっと繰り返す GIF を保存先フォルダに保存します（歩行は向きごとに1つずつ、<code>歩行_日時_正面.gif</code> などの名前で保存します）。<kbd>背景を透過する</kbd>にすると、生成時の背景色を抜いた GIF になります（分割したコマでは、透明にした所がそのまま透明になります）。GIF は半透明を表せないため、輪郭はくっきり透明か不透明のどちらかになります。SNS やブログでの紹介、仲間への確認に使えます</li>
+</ul>
+<blockquote><p>使うコマの選択と順番の入れ替えは、<kbd>この並びでシートを作り直す</kbd>（または<span class="nb"><kbd>この並びでシートを保存</kbd>）</span>を押すまでは再生と GIF だけに効き、画面を閉じると元に戻ります。  再生と GIF は確認・紹介用です。ゲームに読み込む素材は、PNG（透過PNG・ツクール／ウディタ形式・分割・<span class="nb"><kbd>この並びでシートを保存</kbd>）</span>で保存してください。</p></blockquote>
 <hr>
 <h2 id="6-設定画面">6. 設定画面</h2>
-<div class="table"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>接続先</td><td>Gemini API (AI Studio) / Vertex AI (GCP)</td></tr><tr><td>APIキー・ベースURL・モデル名</td><td>Gemini API の設定（通常はAPIキーだけ入れれば使えます）</td></tr><tr><td>プロジェクトID・リージョン・サービスアカウントJSON</td><td>Vertex AI の設定（Google Cloud のサービスアカウントが必要。上級者向け）</td></tr><tr><td>高品質モデル名（任意）</td><td>「高品質」スイッチをオンにしたときに使うモデル</td></tr><tr><td>チェック用モデル名（任意）</td><td>自動チェックに使うモデル（空欄なら生成用モデル）</td></tr><tr><td>保存先フォルダ</td><td>生成画像の保存先（未設定時: ピクチャ\CharaRig）。「フォルダを開く」で開けます</td></tr><tr><td>スプライトスタイル・ドット絵で描く</td><td><a href="#51-スタイル画風">5.1</a> と同じ</td></tr><tr><td>参照タイル画像</td><td>クォータービューの角度の基準にするタイル画像（全生成に使います。4方向・歩行の向きが「正面・左右・背面」のときは使いません）</td></tr><tr><td>利用上の注意</td><td>初回起動時の注意事項</td></tr><tr><td>不適切な生成の報告</td><td>報告フォームを開きます</td></tr></tbody></table></div>
-<p>変更したら右上の「保存」を押してください。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td><kbd>APIキー</kbd></td><td>Google AI Studio で取得したキー（通常はこれだけ入れれば使えます）</td></tr><tr><td><kbd>接続テスト</kbd></td><td>キーが使えるか、課金が設定されているかを確かめます。画像は作りません</td></tr><tr><td><kbd>接続先</kbd></td><td>Gemini API (AI Studio) / Vertex AI (GCP)</td></tr><tr><td><kbd>ベースURL</kbd>・<kbd>モデル名</kbd></td><td>Gemini API の設定（通常は変更不要です）</td></tr><tr><td><kbd>プロジェクトID</kbd>・<kbd>リージョン</kbd>・<kbd>サービスアカウントJSON</kbd></td><td>Vertex AI の設定（Google Cloud のサービスアカウントが必要。上級者向け）</td></tr><tr><td><kbd>高品質モデル名（任意）</kbd></td><td><kbd>高品質</kbd>スイッチをオンにしたときに使うモデル</td></tr><tr><td><kbd>チェック用モデル名（任意）</kbd></td><td>自動チェックに使うモデル（空欄なら生成用モデル）</td></tr><tr><td><kbd>保存先フォルダ</kbd></td><td>生成画像の保存先（未設定時: ピクチャ\CharaRig）。<kbd>選択</kbd>で変えられます。変えた後は<kbd>フォルダを開く</kbd>で開けます</td></tr><tr><td><kbd>ファイル名の種類</kbd></td><td>保存するファイル名の先頭に付ける種類を、日本語（歩行・設定画など）か英語（walk・design など）にします。日本語のファイル名を扱いにくいゲームエンジンで使うときは英語にしてください</td></tr><tr><td><kbd>スプライトスタイル</kbd>・<kbd>ドット絵で描く</kbd></td><td><a href="#51-スタイル画風">5.1</a> と同じ</td></tr><tr><td><kbd>4方向の向き</kbd></td><td>4方向直立画像・歩行スプライトを開いたときの向きです（はじめは<span class="nb"><kbd>斜め4方向</kbd>）。</span>ツクール・ウディタ向けに作るなら<kbd>正面・左右・背面（ツクール向け）</kbd>を選びます。各画面で切り替えた向きも、次からの既定値になります。4方向直立画像・歩行スプライトの画面を開いている間に、ここや<kbd>ドット絵で描く</kbd>を替えたときは、その画面を閉じてから使います</td></tr><tr><td><kbd>背景色の既定値</kbd></td><td>生成画面を開いたときの背景色です。各画面で選んだ色も、次からの既定値になります</td></tr><tr><td><kbd>参照タイル画像</kbd></td><td>クォータービューの角度の基準にするタイル画像です。画風アレンジ・4方向・歩行では、斜めの向きのときだけ使います。行動でも使います</td></tr><tr><td><kbd>利用上の注意</kbd></td><td>初回起動時の注意事項</td></tr><tr><td><kbd>不適切な生成の報告</kbd></td><td>報告フォームを開きます</td></tr></tbody></table></div>
+<p>接続先・Vertex AI・ベースURL・モデル名・自動チェック・参照タイル画像は<kbd>詳細設定</kbd>の中にあります。ふだんは変更不要です。</p>
+<p>変更したら右上の<kbd>保存</kbd>を押してください。</p>
 <hr>
 <h2 id="7-無料版について">7. 無料版について</h2>
 <p>無料版は、購入前に品質を確かめるための版です。ウィンドウとホーム画面のタイトルに「無料版」と表示されます。無料版は BOOTH（https://est-ake.booth.pm/items/9052211）で配布しています。製品版の購入先は、公式サイト（https://makeaiestake.github.io/chararig/）をご覧ください。</p>
 <ul>
-<li><strong>AIを使う操作は通算10回まで</strong>試せます（生成・やり直し・画風の合わせ直しなど、1回の操作ごとに1回分）。残り回数はホーム画面の先頭に表示されます<ul>
+<li><strong class="em">AIを使う操作は通算10回まで</strong>試せます（生成・やり直し・画風の合わせ直しなど、1回の操作ごとに1回分）。残り回数はホーム画面の先頭に表示されます<ul>
 <li>失敗した操作も1回と数えます。ただし、安全のための仕組み（<a href="#81-生成の前後の安全チェック">8.1</a>）で止まり、画像が1枚もできなかった操作は数えません</li>
 </ul></li>
-<li><strong>分割・透明化、ツクール形式に変換は、回数の制限なく</strong>使えます</li>
+<li><strong class="em">イラスト合成<span class="nb">（<kbd>AIで分ける</kbd></span>を除く）、コマ分け・書き出し（動きの再生・GIF・ツクール／ウディタ形式を含む）、ドット化は、回数の制限なく</strong>使えます。APIキーも要りません</li>
 <li>プロンプトの確認・編集欄は表示されません</li>
-<li>生成は、ご自身のAPIキーで行います（Google の料金はご自身の契約に従います）</li>
+<li>AIの生成は、ご自身のAPIキーで行います。無料版でも、キーに課金（Billing）の設定が必要です（Gemini API の画像生成には無料枠がありません）。Google の料金はご自身の契約に従います</li>
 </ul>
 <figure><a href="images/21_trial_banner.png" target="_blank" rel="noopener"><img src="images/21_trial_banner.png" alt="無料版のホーム画面（残り回数の案内）" loading="lazy"></a><figcaption>無料版のホーム画面（残り回数の案内）</figcaption></figure>
 <hr>
@@ -506,47 +1035,49 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 <li>同じ内容で何度も試すと、APIキーやGoogleアカウントの制限につながることがあります。表現を変えてください</li>
 </ul>
 <h3 id="82-不適切な結果の報告">8.2 不適切な結果の報告</h3>
-<p>生成結果の「報告」（または設定画面の「不適切な生成の報告」）を押すと、ブラウザで報告フォームが開きます。機能名・モデル名・アプリのバージョンは自動で入ります。製品版では「プロンプトをコピー」でプロンプトをフォームに貼り付けられます。<strong>画像は送られません。</strong></p>
+<p>生成結果の<kbd>報告</kbd>（または設定画面の<span class="nb"><kbd>不適切な生成の報告</kbd>）</span>を押すと、ブラウザで報告フォームが開きます。機能名・モデル名・アプリのバージョンは自動で入ります。製品版では<kbd>プロンプトをコピー</kbd>でプロンプトをフォームに貼り付けられます。<strong class="em">画像は送られません。</strong></p>
 <figure><a href="images/22_report.png" target="_blank" rel="noopener"><img src="images/22_report.png" alt="報告のダイアログ" loading="lazy"></a><figcaption>報告のダイアログ</figcaption></figure>
 <hr>
 <h2 id="9-困ったときは">9. 困ったときは</h2>
-<div class="table"><table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody><tr><td>起動時に「WindowsによってPCが保護されました」と出る</td><td>「詳細情報」→「実行」で起動できます（別紙「起動時の警告への案内」）</td></tr><tr><td>「APIキーが設定されていません」</td><td>設定画面でAPIキーを入れて「保存」</td></tr><tr><td>別の PC に移った・Windows のユーザーを変えたら、APIキーが空になった</td><td>APIキーは、その PC のその Windows ユーザーでしか読めないように暗号化して保存しています。設定画面でAPIキーを入れ直してください</td></tr><tr><td>「APIキーが無効か、アクセス権限がありません」</td><td>設定画面でAPIキーを確認してください（前後の空白などがないか）</td></tr><tr><td>「リクエスト制限に達しました」</td><td>利用量の上限（無料枠など）に達しました。しばらく待ってから試すか、有料枠を検討してください</td></tr><tr><td>「サーバーエラーが発生しました」</td><td>Google 側の一時的なエラーです。しばらく待ってから試してください</td></tr><tr><td>「リクエストが不正です」</td><td>指定した解像度や画像がモデルに合わない可能性があります。解像度を「標準」に戻す・画像を変えるなどして試してください</td></tr><tr><td>「エンドポイントまたはモデルが見つかりません」（Vertex AI）</td><td>リージョンを「global」にしてみてください</td></tr><tr><td>「エラーが発生しました: …」（SocketException など）</td><td>インターネット接続を確認してください</td></tr><tr><td>「利用できない表現が含まれています」</td><td>説明文・追加の指示から不適切と取られる表現を外してください</td></tr><tr><td>「安全フィルタにより生成されませんでした」</td><td>表現を変えて試してください（露出の多い衣装などで起きることがあります）</td></tr><tr><td>「画像を生成できませんでした」</td><td>説明やプロンプトを変えて、もう一度試してください</td></tr><tr><td>向きや足の前後が崩れる</td><td>設定画を作って使う／生成方式を「1コマずつ」にする／崩れたコマだけ「やり直す」</td></tr><tr><td>コマが隣のコマにはみ出す（行動）</td><td>「コマごとの調整」で、はみ出したコマを指示付きでやり直す（例: エフェクトを消す）</td></tr><tr><td>分割・透明化で背景の白が残る／キャラの白い部分まで消える</td><td>コマをクリックして拡大し、「抜く」「戻す」で手直ししてください（4.9）</td></tr><tr><td>ツクールで1マスに複数のキャラが表示される</td><td>「ツクール形式に変換」の赤い線で、1マスに1体ずつ入っているか確認してください</td></tr><tr><td>2K・4K を選んでも小さい画像が返る</td><td>使っているモデルが対応していない可能性があります（Vertex AI の一部のモデルなど）</td></tr><tr><td>無料版で「AI生成（10回）を使い切りました」</td><td>製品版をご購入ください。分割・透明化とツクール形式への変換は引き続き使えます</td></tr></tbody></table></div>
-<p>設定やログは <code>ドキュメント\CharaRig</code> フォルダにあります（自動チェックのログ: <code>logs\check_log.txt</code>）。</p>
+<div class="table"><table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody><tr><td>起動時に「WindowsによってPCが保護されました」と出る</td><td><kbd>詳細情報</kbd>→<kbd>実行</kbd>で起動できます（別紙「起動時の警告への案内」）</td></tr><tr><td>「APIキーが設定されていません」</td><td>設定画面でAPIキーを入れて<span class="nb"><kbd>保存</kbd>。</span>ホーム画面の<kbd>手元の PC で仕上げる</kbd>の3つは、APIキーなしで使えます（<a href="#34-apiキーなしで絵を切り抜いて重ねる-">3.4</a>）</td></tr><tr><td>別の PC に移った・Windows のユーザーを変えたら、APIキーが空になった</td><td>APIキーは、その PC のその Windows ユーザーでしか読めないように暗号化して保存しています。設定画面でAPIキーを入れ直してください</td></tr><tr><td>「APIキーが無効か、アクセス権限がありません」</td><td>設定画面でAPIキーを確認してください（前後の空白などがないか）</td></tr><tr><td>「リクエスト制限に達しました」</td><td>利用量の上限に達したか、APIキーに課金（Billing）が設定されていません。初めての生成で出るときは、<a href="#付録-apiキーの取得">付録</a>の課金の設定を確かめてください</td></tr><tr><td>「サーバーエラーが発生しました」</td><td>Google 側の一時的なエラーです。しばらく待ってから試してください</td></tr><tr><td>「リクエストが不正です」</td><td>指定した解像度や画像がモデルに合わない可能性があります。解像度を<kbd>標準</kbd>に戻す・画像を変えるなどして試してください</td></tr><tr><td>「読み込めない形式の画像か、壊れた画像のため、送信しませんでした」</td><td>iPhone の写真（HEIC）などは使えません。PNG か JPEG に変換してから選び直してください</td></tr><tr><td>「エンドポイントまたはモデルが見つかりません」（Vertex AI）</td><td>リージョンを「global」にしてみてください</td></tr><tr><td>「通信エラーが発生しました」</td><td>インターネット接続を確かめて、もう一度試してください。生成の途中で切れたときは、画像が届かなくても料金がかかっている場合があります</td></tr><tr><td>「時間内に応答がなかったため、通信を打ち切りました」</td><td>10分待っても応答がなかったときに出ます。しばらく待ってから試してください。画像が届かなくても料金がかかっている場合があります</td></tr><tr><td>「利用できない表現が含まれています」</td><td>説明文・追加の指示から不適切と取られる表現を外してください</td></tr><tr><td>「安全フィルタにより生成されませんでした」</td><td>表現を変えて試してください（露出の多い衣装などで起きることがあります）</td></tr><tr><td>「画像を生成できませんでした」</td><td>説明やプロンプトを変えて、もう一度試してください</td></tr><tr><td>向きや足の前後が崩れる</td><td>設定画を作って使う／生成方式を<kbd>1コマずつ</kbd>にする／崩れたコマだけ<kbd>やり直す</kbd></td></tr><tr><td>コマが隣のコマにはみ出す（行動）</td><td><kbd>コマごとの調整</kbd>で、はみ出したコマを指示付きでやり直す（例: エフェクトを消す）</td></tr><tr><td><kbd>コマ分け・書き出し</kbd>で背景の白が残る／キャラの白い部分まで消える</td><td>コマをクリックして拡大し、<kbd>抜く</kbd><kbd>戻す</kbd>で手直ししてください（<a href="#42-コマ分け書き出し-">4.2</a>）</td></tr><tr><td>ツクールで1マスに複数のキャラが表示される</td><td><kbd>コマ分け・書き出し</kbd>の<kbd>ツクール／ウディタ</kbd>に出る赤い線で、1マスに1体ずつ入っているか確認してください</td></tr><tr><td>2K・4K を選んでも小さい画像が返る</td><td>使っているモデルが対応していない可能性があります（Vertex AI の一部のモデルなど）</td></tr><tr><td>無料版で「AI生成（10回）を使い切りました」</td><td>製品版をご購入ください。イラスト合成、コマ分け・書き出し、ドット化は引き続き使えます</td></tr></tbody></table></div>
+<p>設定やログは <code>ドキュメント\CharaRig</code> フォルダにあります（自動チェックなどのログ: <code>logs\check_log.txt</code>）。</p>
+<p>使い方の動画と更新履歴は、公式サイト（https://makeaiestake.github.io/chararig/）にあります。</p>
 <hr>
 <h2 id="付録-apiキーの取得">付録. APIキーの取得</h2>
-<p>CharaRig で画像を生成するには、Google の APIキーが必要です。取得は<strong>無料</strong>で、<strong>約5分</strong>で終わります。</p>
+<p>CharaRig で画像を生成するには、Google の APIキーが必要です。取得は<strong class="em">無料</strong>です。課金の設定を含めて、<strong class="em">約10分</strong>で終わります。</p>
 <h3 id="apiキーとは">APIキーとは</h3>
 <p>Google の画像生成AI（Gemini）を使うための「あなた専用の鍵」です。</p>
 <ul>
-<li>CharaRig はこの鍵を使って、<strong>あなたの Google アカウントから直接</strong>画像を生成します</li>
-<li>生成の回数や料金（有料枠を使う場合）は、すべてあなたと Google の間で完結します</li>
+<li>CharaRig はこの鍵を使って、<strong class="em">あなたの Google アカウントから直接</strong>画像を生成します</li>
+<li>生成の回数や料金は、すべてあなたと Google の間で完結します</li>
 <li>開発者が、あなたの鍵や生成した内容を見ることはありません</li>
 </ul>
 <h3 id="取得の手順">取得の手順</h3>
 <ol>
-<li>ブラウザで <strong>https://aistudio.google.com/apikey</strong> を開き、Google アカウントでログインします</li>
-<li>「APIキーを作成」（Create API key）を押します。プロジェクトの選択を求められたら、新しく作るか、そのまま進みます</li>
+<li>ブラウザで <strong class="em">https://aistudio.google.com/apikey</strong> を開き、Google アカウントでログインします</li>
+<li><kbd>APIキーを作成</kbd>（Create API key）を押します。プロジェクトの選択を求められたら、新しく作るか、そのまま進みます</li>
 <li><code>AIza</code> で始まる文字列が表示されます。これがあなたの APIキーです。コピーボタンでコピーします</li>
-<li>CharaRig を起動し、右上の ⚙️（設定）を開きます</li>
-<li>「接続先」が <strong>Gemini API (AI Studio)</strong> になっていることを確かめ、「APIキー」欄に貼り付けて、右上の「保存」を押します</li>
+<li>同じ Google AI Studio の画面で、作ったキーのプロジェクトに <strong class="em">課金（Billing）を設定</strong> します。キーの一覧にある課金（Billing）の設定から、画面の案内に従ってクレジットカードなどを登録します</li>
+<li>CharaRig を起動し、<kbd>APIキー</kbd>欄に貼り付けます。初回は<kbd>APIキーの設定</kbd>が開くので<kbd>保存して接続テスト</kbd>を、設定画面（右上の ⚙️）では右上の<kbd>保存</kbd>を押してから<kbd>接続テスト</kbd>を押します</li>
 </ol>
-<p>これで、ホーム画面から各機能が使えるようになります（設定画面は <a href="#12-apiキーの設定">1.2</a> の画像も参照）。</p>
-<h3 id="無料枠と有料枠">無料枠と有料枠</h3>
-<div class="table"><table><thead><tr><th></th><th>無料枠（最初はこちら）</th><th>有料枠</th></tr></thead><tbody><tr><td>料金</td><td>0円</td><td>生成1枚あたり数円〜十数円程度</td></tr><tr><td>制限</td><td>1日・1分あたりの生成回数に上限があります。混み合うと「リクエスト制限に達しました」が出やすくなります</td><td>上限が大きく緩和されます</td></tr><tr><td>送ったデータの扱い</td><td><strong>送ったプロンプトと画像が Google の AI の改善に使われ、人が確認することがあります</strong></td><td>学習には使われません</td></tr></tbody></table></div>
+<p>これで、ホーム画面の<kbd>AIで画像を生成する</kbd>の機能も使えるようになります（設定画面は <a href="#12-apiキーの設定">1.2</a> の画像も参照）。</p>
+<h3 id="料金について">料金について</h3>
 <ul>
-<li><strong>まずは無料枠で十分です。</strong> 本格的に作るようになったら、Google AI Studio の課金設定（Billing）から有料枠に切り替えられます</li>
-<li>有料枠でも、キャラクター1体ぶんの素材一式で <strong>数十円〜百円程度</strong> が目安です（作り直しの回数や解像度で変わります）</li>
-<li>無料枠で、他人の顔写真など扱いに注意が必要な画像を使うのは避けてください（上のとおり Google に送られ、使われるため）</li>
-<li>欧州経済領域（EEA）・英国・スイスでは、無料枠が使えません（有料枠のみ）</li>
+<li><strong class="em">Gemini API の画像生成には無料枠がありません。</strong> APIキーの取得は無料ですが、画像を生成するにはキーのプロジェクトに課金（Billing）の設定が必要です。課金を設定していないキーでは「リクエスト制限に達しました」と出て、画像は生成されません</li>
+<li>料金は使った分だけの従量課金で、生成1枚あたり数円〜十数円程度です。キャラクター1体ぶんの素材一式で <strong class="em">数十円〜百円程度</strong> が目安です（作り直しの回数や解像度で変わります）</li>
+<li>料金はお客様の Google アカウントに請求されます。CharaRig の代金には含まれません</li>
+<li>使いすぎが心配なときは、Google Cloud の「予算とアラート」で上限の通知を設定できます</li>
+<li>課金を設定したキーでは、送ったプロンプトと画像は Google の AI の学習には使われません</li>
+<li>Gemini アプリ（Web 版・スマホ版）の無料の画像生成は、APIキーとは別のサービスです。CharaRig からは使えません</li>
 </ul>
 <h3 id="注意">注意</h3>
 <ul>
-<li><strong>APIキーは他人に教えないでください。</strong> キーを知っている人は、あなたの枠（有料枠なら料金）で生成できてしまいます。SNS やスクリーンショットでの公開にも気をつけてください</li>
+<li><strong class="em">APIキーは他人に教えないでください。</strong> キーを知っている人は、あなたの料金で生成できてしまいます。SNS やスクリーンショットでの公開にも気をつけてください</li>
 <li>キーが漏れたときは、Google AI Studio でそのキーを削除し、新しいキーを作ってください</li>
-<li>性的・暴力的・差別的な画像や、実在の人物を偽る画像の生成は、Google のポリシーで禁止されています。<strong>違反する生成を繰り返すと、あなたの APIキーや Google アカウントが制限されることがあります</strong></li>
+<li>性的・暴力的・差別的な画像や、実在の人物を偽る画像の生成は、Google のポリシーで禁止されています。<strong class="em">違反する生成を繰り返すと、あなたの APIキーや Google アカウントが制限されることがあります</strong></li>
 </ul>
 <h3 id="うまくいかないとき">うまくいかないとき</h3>
-<div class="table"><table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody><tr><td>「APIキーが無効か、アクセス権限がありません」</td><td>キーの前後に余分な空白が入っていないか確かめ、キー全体（AIza〜）をコピーし直してください</td></tr><tr><td>「リクエスト制限に達しました」</td><td>無料枠の上限です。数分〜翌日まで待つか、有料枠への切り替えを検討してください</td></tr><tr><td>「エラーが発生しました: …」（SocketException など）</td><td>インターネット接続を確かめてください</td></tr><tr><td>「安全フィルタにより生成されませんでした」</td><td>Google の安全フィルタによるものです。表現を変えて試してください</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody><tr><td>「APIキーが無効か、アクセス権限がありません」</td><td>キーの前後に余分な空白が入っていないか確かめ、キー全体（AIza〜）をコピーし直してください</td></tr><tr><td>「リクエスト制限に達しました」</td><td>初めての生成で出るときは、キーに課金（Billing）が設定されていないことが多いです。上の手順 4 を確かめてください。使っている途中で出るときは、数分待ってから試してください</td></tr><tr><td>「通信エラーが発生しました」</td><td>インターネット接続を確かめて、もう一度試してください。生成の途中で切れたときは、画像が届かなくても料金がかかっている場合があります</td></tr><tr><td>「時間内に応答がなかったため、通信を打ち切りました」</td><td>10分待っても応答がなかったときに出ます。しばらく待ってから試してください。画像が届かなくても料金がかかっている場合があります</td></tr><tr><td>「安全フィルタにより生成されませんでした」</td><td>Google の安全フィルタによるものです。表現を変えて試してください</td></tr></tbody></table></div>
 <p>解決しないときは、makeai.estake@gmail.com までご連絡ください。</p>
 </main>
 </div>

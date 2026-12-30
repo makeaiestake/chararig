@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新履歴 | CharaRig</title>
+<style>
+:root {
+  --bg: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
+  --accent: #6639ba; --accent-soft: #f3eefc; --code: #eff1f3; --band: #5b34a6; --key: #f6f8fa; --key-line: #9aa4af; --mark: #f0a94b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15131a; --text: #e6e3ec; --muted: #a8a2b3; --line: #39343f; --soft: #1e1b24;
+    --accent: #b99cf2; --accent-soft: #2a2236; --code: #26222c; --band: #4c3a78; --key: #2b2633; --key-line: #6f667e; --mark: #c9853a;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.8;
+}
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+nav.toc {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 16px 28px 24px;
+  border-right: 1px solid var(--line); font-size: 14px; line-height: 1.6;
+}
+nav.toc .title { font-weight: 700; margin-bottom: 12px; color: var(--accent); }
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0; }
+nav.toc a:hover { color: var(--accent); }
+nav.toc a.l3 { padding-left: 14px; font-size: 13px; }
+main { padding: 28px 40px 80px; min-width: 0; }
+h1 { font-size: 30px; margin: 0 0 8px; color: var(--accent); }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 17px; margin: 28px 0 6px; }
+/* 操作説明書だけ: 章・節・小見出しを、帯・縦線・色で見分ける */
+.manual h2 { padding: 8px 16px; border: none; border-radius: 6px; background: var(--band); color: #fff; }
+.manual h3 { padding: 2px 0 2px 12px; border-left: 6px solid var(--accent); }
+.manual h4 { color: var(--accent); padding-bottom: 2px; border-bottom: 1px dashed var(--line); }
+/* 画面に出る名前（ボタン・項目・機能） */
+kbd {
+  font-family: inherit; font-size: 0.92em; font-weight: 500; line-height: 1.5; padding: 1px 6px; margin: 0 2px;
+  border: 1px solid var(--key-line); border-radius: 5px; background: var(--key); display: inline-block; max-width: 100%;
+}
+/* 狭い画面でも名前がはみ出さないよう、枠の中では折り返す */
+.nb { white-space: nowrap; }
+.nb kbd { white-space: normal; }
+/* 文中の強調 */
+strong.em { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+p, ul, ol { margin: 8px 0; }
+.local {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); font-size: 12px; font-weight: 700; line-height: 20px; vertical-align: 2px; white-space: nowrap;
+}
+.local svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+ul, ol { padding-left: 1.6em; }
+li { margin: 2px 0; }
+a { color: var(--accent); }
+code { background: var(--code); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; font-family: Consolas, monospace; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 12px 0; padding: 8px 16px; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; }
+.table { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+tr > :first-child { min-width: 5.2em; }
+figure { margin: 16px 0 20px; }
+figure img, p img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+figcaption { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+.print-toc { display: none; }
+@media (max-width: 900px) {
+  .layout { display: block; }
+  nav.toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 16px; }
+  main { padding: 20px 16px 60px; }
+  h1 { font-size: 24px; }
+}
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #444; --line: #ccc; --soft: #f4f4f4; --accent: #4b2a91; --accent-soft: #f3eefc; --code: #eee; --band: #4b2a91; --key: #f6f6f6; --key-line: #888; --mark: #e09a3a; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-size: 11pt; line-height: 1.65; }
+  .layout { display: block; }
+  nav.toc { display: none; }
+  .print-toc { display: block; margin-top: 8mm; padding-top: 4mm; border-top: 1px solid var(--line); font-size: 10.5pt; line-height: 1.5; columns: 2; column-gap: 10mm; }
+  .print-toc .title { font-weight: 700; color: var(--accent); margin-bottom: 2mm; column-span: all; }
+  .print-toc a { display: block; color: #000; text-decoration: none; padding: 1px 0; break-inside: avoid; }
+  .print-toc a.l3 { padding-left: 5mm; font-size: 9.5pt; }
+  main { padding: 0; }
+  h2 { break-before: page; margin-top: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  figure, table, pre, blockquote { break-inside: avoid; }
+  figure img { max-height: 100mm; width: auto; max-width: 100%; }
+  a { color: #000; text-decoration: none; }
+}
+
+.page { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+header.site { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+header.site .brand { font-weight: 700; font-size: 20px; color: var(--accent); text-decoration: none; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.key-visual { margin: 0 0 24px; }
+.key-visual img { border: none; border-radius: 12px; }
+.catch { font-size: clamp(22px, 4vw, 32px); line-height: 1.4; margin: 0 0 16px; text-wrap: balance; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0; }
+.pillars section { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; }
+.pillars h2 { margin: 0 0 4px; font-size: 19px; border: none; padding: 0; }
+.pillars p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.pillars ul { margin: 0; padding-left: 1.2em; }
+.note { font-size: 13px; color: var(--muted); }
+/* 操作説明書は別の見た目で作ってあるので、ここの指定だけを足して使う */
+.preparing { margin: 0 0 24px; padding: 12px 16px; border: 2px solid var(--mark); border-radius: 10px; background: var(--soft); color: var(--text); }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 24px 0; }
+.links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); text-decoration: none; color: var(--text); }
+.links a strong { display: block; color: var(--accent); }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 16px; margin: 16px 0 24px; }
+.videos figure { margin: 0; }
+.videos figure:only-child { grid-column: 1 / -1; }
+.videos video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; }
+.videos figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); text-align: left; }
+.videos figcaption strong { display: block; color: var(--text); }
+footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="brand" href="index.html">CharaRig</a><nav><a href="index.html">トップ</a><a href="manual/index.html">操作説明書</a><a href="updates.html">更新履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav></header>
+<main><h1>更新履歴</h1>
+<p class="preparing"><strong>バージョン 1.1 は公開の準備中です。</strong>現在 Microsoft Store と BOOTH で配布しているのは 1.0.0 で、このサイトで紹介している「イラスト合成」「顔グラ」「ドット化」など、1.1 の機能はまだ入っていません。1.0.0 をお使いの方は、<a href="manual/CharaRig_操作説明書_1.0.0.pdf">1.0.0 の操作説明書（PDF）</a>をご覧ください。</p>
+<h2 id="110">1.1.0</h2>
+<p><strong>生成AIで素材を作るアプリから、手元の PC で1枚の絵に仕上げるところまでできるアプリになりました。</strong></p>
+<p>1.1 でいちばん大きく変わったのは、新しい画面「イラスト合成」です。1.0 の切り抜きは、1色の背景を抜くことまででした。1.1 では、背景の描かれた絵からキャラを切り抜き、別の背景に重ね、色と影を合わせて、1枚の絵として保存できます。</p>
+<p>手持ちのスプライトシートを分けて、その場で動かし、GIF にすることもできるようになりました。</p>
+<p>どちらもクラウドの AI を使いません（「イラスト合成」の「AIで分ける」を除く）。<strong>使うたびの料金はかからず、APIキーも要らず、画像を送ることもありません。</strong> 無料版でも、回数の制限なく使えます。</p>
+<h3 id="新しい画面-イラスト合成">新しい画面: イラスト合成</h3>
+<p><strong>切り抜く</strong></p>
+<ul>
+<li><strong>キャラを切り抜く</strong>: 背景の描かれた絵から、ボタン1つでキャラを抜き出します。描き直さないので、元の線と色のままです。残った背景や欠けた所は、クリックで直せます</li>
+<li><strong>ていねいに切り抜く</strong>: 厚塗りの絵や、人以外の絵に向いています（※1）</li>
+<li><strong>物を手前に</strong>: 背景に描かれた机や壁を大まかに囲み、「輪郭を自動で合わせる」を押すと、中の物の輪郭に合わせます（※1）。切り出した物を手前に重ねれば、キャラを物の後ろに立たせられます</li>
+</ul>
+<p><strong>重ねる</strong></p>
+<ul>
+<li>背景・キャラ・小物を、別々のレイヤーのまま、何枚も重ねられます。動かす・大きさを変える・回す・順番を入れ替える・隠すのは、いつでもできます</li>
+<li><strong>差し替え</strong>: 位置と大きさはそのままで、表情や衣装の違う絵に替えられます</li>
+<li><strong>トリミング</strong>: 切り落としても元の絵は残るので、後から広げ直せます</li>
+</ul>
+<p><strong>なじませる</strong></p>
+<ul>
+<li><strong>色替え</strong>: 着物や袴など、選んだ色の所だけを、陰影と線を残して別の色にします。6色まで重ねられます（色の近い所がほかにあると、そこも替わることがあります）</li>
+<li><strong>色と光</strong>: 「なじませる」を押すと、背景の色と明るさにキャラを合わせます。強さや光の向きは、つまみで直せます</li>
+<li><strong>影</strong>: 足元だけの影と、体の形の影の2種類です。体の形の影は、向きと長さを絵の上で決められます</li>
+<li><strong>奥行きのぼけ</strong>: ピントを合わせたキャラと足元の地面はくっきり、手前と奥は距離に合わせてぼかします。奥と手前の強さは別々に選べます</li>
+</ul>
+<p><strong>仕上げる</strong></p>
+<ul>
+<li><strong>拡大</strong>: 線をくっきりさせたまま、絵を2倍か4倍にします</li>
+<li><strong>範囲を選んで保存</strong>: 1つの場面から、範囲を変えて何枚でも保存できます。背景を除いて、キャラだけを透過PNGにすることもできます</li>
+<li><strong>編集内容を保存</strong>: 並べた絵・位置・順番を残して、後から続きを編集できます</li>
+</ul>
+<h3 id="新しい画面-顔グラ表情差分">新しい画面: 顔グラ（表情差分）</h3>
+<ul>
+<li><strong>8つの表情を、1回の生成でまとめて作ります。</strong> 会話の場面で使う、胸から上の顔の画像です。表情は入れ替えられ、気になる1つだけの描き直しもできます</li>
+<li>並べた1枚でも、表情ごとの1枚ずつでも、背景を透明にしても保存できます。ツクール MV/MZ の顔グラの形にも書き出せます</li>
+</ul>
+<h3 id="新しい画面-ドット化">新しい画面: ドット化</h3>
+<ul>
+<li>手持ちの絵や生成した絵を、ドットの大きさと色数のそろったドット絵にします。クラウドの AI は使いません。無料版でも、回数の制限なく使えます</li>
+<li>歩行シートのようにコマを並べた画像は、どのコマも同じ割合・同じ色でドット絵にするので、動かしてもちらつきません</li>
+</ul>
+<h3 id="キャラを保存して次に続きから作る">キャラを保存して、次に続きから作る</h3>
+<ul>
+<li>元絵・設定画・持ち物・画風などを、キャラごとに1つにまとめて保存できます。次にアプリを開いたとき、選び直さずに続きから作れます</li>
+</ul>
+<h3 id="コマ分け書き出し">コマ分け・書き出し</h3>
+<ul>
+<li>「分割・透明化」と「ツクール形式に変換」を、<strong>コマ分け・書き出し</strong>の1つの画面にまとめました。コマごと・シート・GIF・ツクール／ウディタから、書き出し方を選びます</li>
+<li><strong>ウディタ（WOLF RPGエディター）のキャラチップ</strong>の大きさでも書き出せるようになりました</li>
+</ul>
+<h3 id="動きの再生と-gif">動きの再生と GIF</h3>
+<ul>
+<li><strong>手持ちのスプライトシートを動かせます。</strong> 「コマ分け・書き出し」で分けたコマを再生し、使うコマと順番を選んで、GIF や、並べ直した1枚のシートに保存できます。APIキーは要りません</li>
+<li>生成した歩行と行動も、結果の画面からそのまま動かせます</li>
+<li>歩行のように行ごとに向きが違うシートは、行ごとに並べて再生します。全部のコマを1つの動きとして再生することもできます</li>
+<li>GIF は背景の透過もできます。再生と書き出しに、追加の料金はかかりません</li>
+</ul>
+<h3 id="歩行行動">歩行・行動</h3>
+<ul>
+<li>歩行に<strong>小走り・全力疾走・しとやか歩き</strong>が加わりました</li>
+<li>「定型行動」と「自由行動」を、<strong>行動スプライト</strong>の1つの画面にまとめました。作り方を「用意された行動から選ぶ」「文章で書く」「手持ちのコマから中割り」から選びます</li>
+<li>行動のコマ数を <strong>4・8・12</strong> から選べます。大事な4コマを先に描き、間のコマをつなぐように描き足します。気になるコマだけの描き直しもできます</li>
+<li>手持ちのコマの間だけを作ることもできます</li>
+<li><strong>持ち物の設定画</strong>で、剣や杖の形がコマごとに変わりにくくなりました</li>
+<li>行動の結果で、<strong>持ち物の描き忘れ</strong>（鞘だけで剣がない、など）を調べられます。調べるコマの数だけ、AIへの問い合わせの料金がかかります。答えは目安です</li>
+</ul>
+<h3 id="4方向の立ち絵">4方向の立ち絵</h3>
+<ul>
+<li>いつもの向き（斜め4方向か、正面・左右・背面か）を、設定画面で決めておけます</li>
+<li><strong>身長と足元をそろえる</strong>: 向きによってキャラの大きさが違うとき、チェック1つで、身長と足元の高さをそろえられます。料金はかからず、いつでも元に戻せます</li>
+</ul>
+<h3 id="画風アレンジキャラクター生成">画風アレンジ・キャラクター生成</h3>
+<ul>
+<li>1.0 の「ピクセルアート化」が、<strong>画風アレンジ</strong>になりました。ドット絵に加えて、<strong>デフォルメ</strong>（2〜3頭身。ドット絵にもできます）と<strong>アニメ調</strong>にも描き替えられます</li>
+<li><strong>体の向き</strong>を、正面・斜め前・真横・斜め後ろ・背面の8つから選べます。キャラクター生成でも選べます</li>
+<li>斜め後ろなど、選んだ向きにならないことがあります。そのときは、もう一度生成してください</li>
+</ul>
+<h3 id="イベント画像">イベント画像</h3>
+<ul>
+<li><strong>服装参考</strong>の欄を分け、元の絵のポーズのまま、服だけを替えられるようになりました（全身・上半身だけ・下半身だけ）</li>
+<li>服を替える前と後を、左右に並べた1枚で保存できます</li>
+<li>同じ設定で <strong>1〜4枚</strong>を続けて作れます。保存したプロンプトを複数選んで、<strong>まとめて生成</strong>することもできます</li>
+<li>保存したプロンプトの一覧に、サムネイルと検索が付きました</li>
+<li><strong>2〜3人の構図を決める</strong>: マネキンを並べて構図を決め、1人ずつ生成して、同じ並びのまま「イラスト合成」で開けます。1人だけの作り直しもできます。できた絵はマネキンと少しずれることがあるので、合成の画面で直してください</li>
+</ul>
+<h3 id="使いやすさ">使いやすさ</h3>
+<ul>
+<li><strong>APIキーがなくても、すぐに始められます。</strong> 初回の「APIキーの設定」で「APIキーなしで始める」を選ぶと、イラスト合成、コマ分け・書き出し、ドット化を使えます</li>
+<li>ホーム画面を「手元の PC で仕上げる」（料金なし・APIキー不要）と「AIで画像を生成する」（APIキーと料金が必要）に分けました</li>
+<li>画面の文字のフォントを同梱しました。起動時などにフォントをダウンロードすることは、もうありません</li>
+<li>AIで生成するための設定は、順に案内します。APIキーが使えるかは「接続テスト」で確かめられます</li>
+<li>生成ボタンをいつも見える所に置き、押す前に、画像を何回作るかを出します</li>
+<li>失敗したときに、次にできることのボタン（もう一度・設定を開くなど）を出すようにしました</li>
+<li>歩行の自動チェックを、向きごとにまとめて行うようにしました。AIへの問い合わせの回数が減ります</li>
+<li>キャラ名を付けて、キャラごとのフォルダにまとめて保存できます</li>
+<li><strong>設定画の切り替え</strong>: 抜刀・納刀・衣装違いなど、何枚かの設定画に名前を付けて、クリックで使い分けられます（アプリを閉じるまで）</li>
+<li>新しいモデル（gemini-nano-banana-3）を選ぶと、背景のない画像を直接作れます</li>
+</ul>
+<h3 id="安全のための変更">安全のための変更</h3>
+<ul>
+<li><strong>写真に付いている撮影場所などの情報を、AIへ送る前に取り除くようにしました。</strong> 1.0 では、写真の撮影場所（GPS）や撮影日時などが、画像といっしょに Google へ送られることがありました</li>
+<li>APIキーを、Windows の仕組みで暗号化して保存するようにしました</li>
+</ul>
+<h3 id="直した不具合">直した不具合</h3>
+<ul>
+<li>Visual C++ のランタイムが入っていない PC で、zip 版が起動できない（必要なファイルを同梱しました）</li>
+<li>「終了」で閉じるときに、アプリが落ちることがある</li>
+<li>共有ボタンを押しても、共有画面が開かない</li>
+<li>2K などの大きい画像で、設定画・4方向・歩行の画面が数秒固まることがある</li>
+<li>設定を続けて変えると、ほかの設定が失われることがある</li>
+<li>歩行と4方向立ち絵の生成が途中で止まると、できていた向きまで失われる（できた向きを残し、残りの向きだけを作れるようにしました）</li>
+<li>歩行と4方向立ち絵で、一部の向きだけを作り直して失敗・キャンセルすると、残すはずのほかの向きまで消える</li>
+<li>生成の途中で元絵や画風を替えると、1枚のシートに別のキャラや画風が混ざる</li>
+<li>書き換えたプロンプトが、欄をスクロールで画面の外に出すと使われない</li>
+<li>ウィンドウの幅が狭いとき、保存していない画像が、確かめる画面も出ずに失われることがある</li>
+<li>自動チェックで見つかったコマの作り直しに失敗すると、できていた絵まで失われる</li>
+<li>イベント画像の「保存して続ける」で保存に失敗すると、画像が失われる</li>
+<li>画面を開き進めた後に画像をドロップすると、後ろの画面の画像まで替わることがある</li>
+<li>画像をクリックして色を選ぶと、隣のドットの色になることがある</li>
+<li>APIキーを入れていないと、保存先などの設定も保存できない</li>
+<li>白黒の PNG や 16bit の PNG をコマ分けすると、色が化けて背景も抜けない</li>
+<li>斜め4方向の歩行シートからも、ツクール形式の書き出しに進めた（書き出すと向きが合わない）</li>
+<li>コマ分けで、2K・4K の大きなコマが画面に収まらない</li>
+<li>コマ分けで、白い服や剣など、体の内側の白い所まで透明になる</li>
+<li>正面4方向の歩行で、正面だけ中間のコマが踏み出しのコマと同じ絵に見える（後ろ向きと同じように、両足がそろうコマにしました）。中間のコマの片方だけ腕が広がることがあったのも直しました</li>
+<li>歩行と4方向立ち絵で、AIへの指示の一部が手本のマネキンの姿勢や向きと食い違っていた</li>
+<li>イベント画像のポーズ見本「腕組み」「椅子で脚を組む」「体育座り」「仰向けで寝る」で、見本の顔が、見る人と反対の方を向いていた</li>
+<li>絵を少しだけ縮めると、輪郭がギザギザになる</li>
+<li>通信が切れたときと、時間切れのときの案内が、キャンセルと区別できない</li>
+</ul>
+<h3 id="10-から更新する方へ">1.0 から更新する方へ</h3>
+<ul>
+<li>設定・保存したポーズ・APIキーは、そのまま引き継がれます。更新した後で 1.0 に戻すと、APIキーの入れ直しが必要です</li>
+<li>ホーム画面の並びと番号が変わりました。「イラスト合成」「コマ分け・書き出し」「ドット化」が 1〜3、「キャラクター生成」から「顔グラ（表情差分）」までが 4〜11 です</li>
+<li>画面の名前が変わりました。1.0 でできたことは、そのまま使えます<ul>
+<li>「分割・透明化」と「ツクール形式に変換」→「コマ分け・書き出し」</li>
+<li>「定型行動スプライト」と「自由行動スプライト」→「行動スプライト」</li>
+<li>「ピクセルアート化」→「画風アレンジ」。1.0 と同じ斜め向きのドット絵を作るには、画風で「ドット絵」、体の向きで「斜め前（画面左向き）」を選んでください</li>
+</ul></li>
+<li>コマ分けの透明化は、体の内側の白を残すようになりました。腕と体の間などに背景が残ったら、許容範囲を上げるか、コマの手直しの「抜く」で消してください</li>
+<li>保存するファイルの名前とフォルダの分け方が変わりました（例: <code>歩行_日時.png</code>）。これまでに保存した画像は、そのまま残ります</li>
+<li>自由行動の「WAVE数」はなくなりました。動きを細かくしたいときは、コマ数を増やしてください</li>
+<li>切り抜きを PC の中で処理するためのファイルを入れたので、アプリの容量が大きくなりました（zip は約200MB）</li>
+</ul>
+<p>※1 「ていねいに切り抜く」と「輪郭を自動で合わせる」は、初めて使うときに約224MBのファイルをダウンロードします（確認の画面が出ます）。メモリ 16GB 以上の PC 向けです。</p></main>
+<footer class="site">© 2026 Est-ake　お問い合わせ: <a href="mailto:makeai.estake@gmail.com">makeai.estake@gmail.com</a></footer>
+</div>
+</body>
+</html>

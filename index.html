@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CharaRig — マネキンでポーズを決める、自作キャラのゲーム素材工房</title>
+<title>CharaRig — 切り抜きも、合成も、仕上げも、手元の PC で。</title>
 <style>
 :root {
   --bg: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa;
-  --accent: #6639ba; --accent-soft: #f3eefc; --code: #eff1f3;
+  --accent: #6639ba; --accent-soft: #f3eefc; --code: #eff1f3; --band: #5b34a6; --key: #f6f8fa; --key-line: #9aa4af; --mark: #f0a94b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #15131a; --text: #e6e3ec; --muted: #a8a2b3; --line: #39343f; --soft: #1e1b24;
-    --accent: #b99cf2; --accent-soft: #2a2236; --code: #26222c;
+    --accent: #b99cf2; --accent-soft: #2a2236; --code: #26222c; --band: #4c3a78; --key: #2b2633; --key-line: #6f667e; --mark: #c9853a;
   }
 }
 * { box-sizing: border-box; }
@@ -33,10 +33,29 @@ nav.toc a:hover { color: var(--accent); }
 nav.toc a.l3 { padding-left: 14px; font-size: 13px; }
 main { padding: 28px 40px 80px; min-width: 0; }
 h1 { font-size: 30px; margin: 0 0 8px; color: var(--accent); }
-h2 { font-size: 23px; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
-h3 { font-size: 19px; margin: 32px 0 8px; }
-h4 { font-size: 16px; margin: 24px 0 6px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 17px; margin: 28px 0 6px; }
+/* 操作説明書だけ: 章・節・小見出しを、帯・縦線・色で見分ける */
+.manual h2 { padding: 8px 16px; border: none; border-radius: 6px; background: var(--band); color: #fff; }
+.manual h3 { padding: 2px 0 2px 12px; border-left: 6px solid var(--accent); }
+.manual h4 { color: var(--accent); padding-bottom: 2px; border-bottom: 1px dashed var(--line); }
+/* 画面に出る名前（ボタン・項目・機能） */
+kbd {
+  font-family: inherit; font-size: 0.92em; font-weight: 500; line-height: 1.5; padding: 1px 6px; margin: 0 2px;
+  border: 1px solid var(--key-line); border-radius: 5px; background: var(--key); display: inline-block; max-width: 100%;
+}
+/* 狭い画面でも名前がはみ出さないよう、枠の中では折り返す */
+.nb { white-space: nowrap; }
+.nb kbd { white-space: normal; }
+/* 文中の強調 */
+strong.em { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 p, ul, ol { margin: 8px 0; }
+.local {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); font-size: 12px; font-weight: 700; line-height: 20px; vertical-align: 2px; white-space: nowrap;
+}
+.local svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 ul, ol { padding-left: 1.6em; }
 li { margin: 2px 0; }
 a { color: var(--accent); }
@@ -48,6 +67,7 @@ blockquote { margin: 12px 0; padding: 8px 16px; background: var(--accent-soft); 
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 th { background: var(--soft); }
+tr > :first-child { min-width: 5.2em; }
 figure { margin: 16px 0 20px; }
 figure img, p img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
 figcaption { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
@@ -60,7 +80,8 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
   h1 { font-size: 24px; }
 }
 @media print {
-  :root { --bg: #fff; --text: #000; --muted: #444; --line: #ccc; --soft: #f4f4f4; --accent: #4b2a91; --accent-soft: #f3eefc; --code: #eee; }
+  :root { --bg: #fff; --text: #000; --muted: #444; --line: #ccc; --soft: #f4f4f4; --accent: #4b2a91; --accent-soft: #f3eefc; --code: #eee; --band: #4b2a91; --key: #f6f6f6; --key-line: #888; --mark: #e09a3a; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4; margin: 16mm 14mm; }
   body { font-size: 11pt; line-height: 1.65; }
   .layout { display: block; }
@@ -81,34 +102,80 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 header.site { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 header.site .brand { font-weight: 700; font-size: 20px; color: var(--accent); text-decoration: none; }
 header.site nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
-/* 題名は画像に入っているので、文字の見出しは読み上げ・検索用に隠す */
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .key-visual { margin: 0 0 24px; }
 .key-visual img { border: none; border-radius: 12px; }
+.catch { font-size: clamp(22px, 4vw, 32px); line-height: 1.4; margin: 0 0 16px; text-wrap: balance; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0; }
+.pillars section { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; }
+.pillars h2 { margin: 0 0 4px; font-size: 19px; border: none; padding: 0; }
+.pillars p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.pillars ul { margin: 0; padding-left: 1.2em; }
+.note { font-size: 13px; color: var(--muted); }
+/* 操作説明書は別の見た目で作ってあるので、ここの指定だけを足して使う */
+.preparing { margin: 0 0 24px; padding: 12px 16px; border: 2px solid var(--mark); border-radius: 10px; background: var(--soft); color: var(--text); }
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 24px 0; }
 .links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); text-decoration: none; color: var(--text); }
 .links a strong { display: block; color: var(--accent); }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 16px; margin: 16px 0 24px; }
+.videos figure { margin: 0; }
+.videos figure:only-child { grid-column: 1 / -1; }
+.videos video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; }
+.videos figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); text-align: left; }
+.videos figcaption strong { display: block; color: var(--text); }
 footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="page">
-<header class="site"><a class="brand" href="index.html">CharaRig</a><nav><a href="index.html">トップ</a><a href="manual/index.html">操作説明書</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav></header>
+<header class="site"><a class="brand" href="index.html">CharaRig</a><nav><a href="index.html">トップ</a><a href="manual/index.html">操作説明書</a><a href="updates.html">更新履歴</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav></header>
 <main class="hero">
-<h1 class="visually-hidden">CharaRig — マネキンでポーズを決める、自作キャラのゲーム素材工房</h1>
-<figure class="key-visual"><img src="images/chararig_hero_title_1920.png" alt="CharaRig — マネキンでポーズを決める、自作キャラのゲーム素材工房。マスコットが操るマネキンのポーズから、自作キャラのゲーム素材ができる様子"></figure>
-<p>自作キャラのイラストから、ゲーム用の素材（設定画・4方向の立ち絵・歩行・行動モーション・イベントCG）を段階的に作る Windows 用のツールです。
-手足の位置や向きは、文章ではなくマネキン（灰色の人形）で指定します。</p>
-<p>画像の生成には Google の画像生成AI（Gemini）を使います。生成には、ご自身で取得した Google AI Studio の APIキーが必要です。18歳以上の方を対象としています。</p>
+<figure class="key-visual"><img src="images/chararig_hero_title_1920.png" alt="CharaRig — マネキンでポーズを決める、自作キャラのゲーム素材工房。人形遣いが操るマネキンのポーズから、自作キャラのゲーム素材ができる様子"></figure>
+<h1 class="catch">切り抜きも、合成も、仕上げも、手元の PC で。</h1>
+<p class="preparing"><strong>バージョン 1.1 は公開の準備中です。</strong>現在 Microsoft Store と BOOTH で配布しているのは 1.0.0 で、このサイトで紹介している「イラスト合成」「顔グラ」「ドット化」など、1.1 の機能はまだ入っていません。1.0.0 をお使いの方は、<a href="manual/CharaRig_操作説明書_1.0.0.pdf">1.0.0 の操作説明書（PDF）</a>をご覧ください。</p>
+<p>CharaRig は、自作キャラの絵をゲームの素材に仕上げる Windows 用のツールです。絵からキャラを切り抜き、別の背景に重ね、色と影を合わせて1枚の絵にするまで、クラウドの AI を使わずにできます。設定画・歩行・行動・イベントCGを、生成AIで作ることもできます。</p>
+<div class="pillars">
+<section><h2>仕上げる</h2><p>手元の PC で処理。使うたびの料金なし・APIキーなし・画像を送りません。無料版でも回数の制限はありません。</p>
+<ul><li>背景の描かれた絵から、ボタン1つでキャラを切り抜く</li><li>背景の物を囲むと輪郭を合わせて切り出し、キャラを後ろに立たせる（※1）</li><li>背景・キャラ・小物をレイヤーで重ね、順番の入れ替えや差し替え</li><li>背景の色と光になじませ、足元や体の形の影を落とす</li><li>線をくっきりさせたまま、2倍・4倍に拡大</li><li>選んだ範囲だけの保存、続きからの編集</li><li>手持ちのスプライトシートを分けて動かし、GIF に</li><li>歩行シートを、ツクールやウディタの形式に</li><li>手持ちの絵やシートを、ドット絵に</li></ul></section>
+<section><h2>作る</h2><p>あなたが操り、Gemini が描く。顔と衣装は設定画で、ポーズはマネキンで伝え、指示文はアプリが組み立てます。ご自身の APIキーと、Google の料金が必要です。</p>
+<ul><li>マネキン（灰色の人形）でポーズを決めて、イベントCG</li><li>設定画と、4方向の立ち絵・歩行シート</li><li>91種から選ぶか、文章で指定する行動</li><li>8つの表情の顔グラ</li><li>衣装の着せ替え</li><li>作った動きをその場で再生して GIF に</li></ul></section>
+</div>
+<p class="note">※1 「輪郭を自動で合わせる」と、厚塗りの絵向きの「ていねいに切り抜く」は、初回に約224MBのダウンロードが必要です。メモリ16GB以上のPC向けです。「イラスト合成」の画面の「AIで分ける」だけは、生成AIを使います。</p>
+<p class="note">画像の生成には、インターネット接続と、Google AI Studio の APIキー、そのキーへの課金の設定が必要です（Gemini API の画像生成には無料枠がなく、Google の従量課金でキャラ1体ぶん数十円〜百円程度が目安です）。18歳以上の方を対象としています。</p>
 <div class="links">
 <a href="https://apps.microsoft.com/detail/9N2CZVG3HS2Q" target="_blank" rel="noopener"><strong>Microsoft Store で購入</strong>製品版（Microsoft の署名つき・自動更新）</a>
 <a href="https://est-ake.booth.pm/items/9053182" target="_blank" rel="noopener"><strong>BOOTH で購入</strong>製品版（zip・インストール不要）</a>
-<a href="https://est-ake.booth.pm/items/9052211" target="_blank" rel="noopener"><strong>無料版をダウンロード（BOOTH）</strong>AI生成を10回まで試せます</a>
-<a href="manual/index.html#付録-apiキーの取得"><strong>APIキーの取得</strong>はじめに（無料・約5分）</a>
+<a href="https://est-ake.booth.pm/items/9052211" target="_blank" rel="noopener"><strong>無料版をダウンロード（BOOTH）</strong>現在は 1.0.0。1.1 からは切り抜き・合成も回数の制限なし。AI生成は10回まで</a>
+<a href="manual/index.html#34-apiキーなしで絵を切り抜いて重ねる-"><strong>APIキーなしで始める</strong>切り抜きと合成の手順</a>
+<a href="manual/index.html#付録-apiキーの取得"><strong>APIキーの取得</strong>生成AIを使う方へ（課金の設定が必要・約10分）</a>
 <a href="manual/index.html"><strong>操作説明書</strong>使い方（HTML版）</a>
 <a href="manual/CharaRig_操作説明書.pdf"><strong>操作説明書（PDF）</strong>印刷・保存用</a>
+<a href="updates.html"><strong>更新履歴</strong>1.1 で加わった機能</a>
 <a href="terms.html"><strong>利用規約</strong>ライセンス・生成物の扱い</a>
 <a href="privacy.html"><strong>プライバシーポリシー</strong>送信される情報と保存される情報</a>
+</div>
+<h2 id="videos">動画</h2>
+<p>実際の画面を操作した動画です。処理の待ち時間は短くしてあります。</p>
+<h3>まとめ</h3>
+<div class="videos">
+<figure><video src="videos/digest.mp4" poster="videos/digest.png" controls playsinline preload="none" aria-label="CharaRig 1.1の動画"></video><figcaption><strong>CharaRig 1.1</strong>切り抜き・合成・仕上げと、生成AIでできること</figcaption></figure>
+</div>
+<h3>仕上げる</h3>
+<p>クラウドAI不使用。手元の PC で処理します。</p>
+<div class="videos">
+<figure><video src="videos/studio.mp4" poster="videos/studio.png" controls playsinline preload="none" aria-label="1枚の絵ができるまでの動画"></video><figcaption><strong>1枚の絵ができるまで</strong>切り抜いて、重ねて、色と影を合わせて、保存する</figcaption></figure>
+<figure><video src="videos/cutout.mp4" poster="videos/cutout.png" controls playsinline preload="none" aria-label="キャラを切り抜くの動画"></video><figcaption><strong>キャラを切り抜く</strong>背景の描かれた絵からキャラを抜き出し、別の背景へ</figcaption></figure>
+<figure><video src="videos/layers.mp4" poster="videos/layers.png" controls playsinline preload="none" aria-label="物の後ろに立たせるの動画"></video><figcaption><strong>物の後ろに立たせる</strong>背景の物を囲んで切り出し、レイヤーを重ねる。同じ構図で、キャラだけを差し替える（輪郭を自動で合わせる機能は、初回に約224MBのダウンロードが必要。メモリ16GB以上のPC向け）</figcaption></figure>
+<figure><video src="videos/finish.mp4" poster="videos/finish.png" controls playsinline preload="none" aria-label="色と影を合わせて、拡大するの動画"></video><figcaption><strong>色と影を合わせて、拡大する</strong>背景の色と光になじませ、影と奥行きのぼけを付け、2倍・4倍に拡大する</figcaption></figure>
+<figure><video src="videos/motion.mp4" poster="videos/motion.png" controls playsinline preload="none" aria-label="シートを分けて動かすの動画"></video><figcaption><strong>シートを分けて動かす</strong>スプライトシートをコマに分けて再生し、使うコマを選んで GIF にする</figcaption></figure>
+</div>
+<h3>作る</h3>
+<p>生成AI（Google Gemini）を使います。APIキーと Google の料金が必要です。</p>
+<div class="videos">
+<figure><video src="videos/gemini.mp4" poster="videos/gemini.png" controls playsinline preload="none" aria-label="Geminiで、キャラを動かすの動画"></video><figcaption><strong>Geminiで、キャラを動かす</strong>設定画とマネキンで伝えて、歩行・行動・顔グラ・ドット絵・着せ替えまで</figcaption></figure>
+<figure><video src="videos/walking.mp4" poster="videos/walking.png" controls playsinline preload="none" aria-label="歩行スプライトの動画"></video><figcaption><strong>歩行スプライト</strong>設定画から4方向の歩行シートを作り、ツクール形式で書き出す</figcaption></figure>
+<figure><video src="videos/action.mp4" poster="videos/action.png" controls playsinline preload="none" aria-label="行動スプライトの動画"></video><figcaption><strong>行動スプライト</strong>91種から選ぶか、文章で動きを書いて、行動のシートを作る</figcaption></figure>
+<figure><video src="videos/event.mp4" poster="videos/event.png" controls playsinline preload="none" aria-label="イベント画像の動画"></video><figcaption><strong>イベント画像</strong>マネキンを動かして、ポーズを決める</figcaption></figure>
+<figure><video src="videos/outfit.mp4" poster="videos/outfit.png" controls playsinline preload="none" aria-label="衣装の着せ替えの動画"></video><figcaption><strong>衣装の着せ替え</strong>顔と髪型はそのまま、衣装だけを替える</figcaption></figure>
 </div>
 </main>
 <footer class="site">© 2026 Est-ake　お問い合わせ: <a href="mailto:makeai.estake@gmail.com">makeai.estake@gmail.com</a></footer>
